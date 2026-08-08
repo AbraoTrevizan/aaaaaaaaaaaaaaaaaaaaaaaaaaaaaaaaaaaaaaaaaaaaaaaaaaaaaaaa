@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>Central Master | TSII SaaS</title>
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
+        body { background-color: #f1f5f9; color: #334155; }
+        .dashboard-container { display: flex; height: 100vh; overflow: hidden; }
+
+        .sidebar { width: 280px; background: #0f172a; color: white; display: flex; flex-direction: column; padding: 24px; border-right: 1px solid #1e293b; }
+        .logo-area h2 { font-size: 20px; font-weight: 700; margin-bottom: 40px; color: white; }
+        .logo-area span { color: #38bdf8; }
+        .menu { display: flex; flex-direction: column; gap: 8px; flex: 1; }
+        .menu a { display: flex; align-items: center; gap: 12px; color: #94a3b8; text-decoration: none; padding: 12px 16px; border-radius: 8px; font-weight: 500; font-size: 14px; transition: 0.2s; cursor: pointer; }
+        .menu a:hover, .menu a.active { background: #1e293b; color: #38bdf8; }
+
+        .main-content { flex: 1; overflow-y: auto; padding: 40px; background: #f8fafc; }
+        .top-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; background: white; padding: 20px 30px; border-radius: 12px; border: 1px solid #e2e8f0; }
+        .header-titles h1 { font-size: 22px; color: #0f172a; font-weight: 700; }
+        .header-titles p { font-size: 13px; color: #64748b; margin-top: 4px; }
+
+        .grid-duplo { display: grid; grid-template-columns: 1fr 1.5fr; gap: 30px; }
+        .card-formulario, .card-tabela { background: white; padding: 30px; border-radius: 12px; border: 1px solid #e2e8f0; }
+        .card-formulario h3, .card-tabela h3 { font-size: 18px; color: #0f172a; margin-bottom: 20px; }
+        .form-group { margin-bottom: 16px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; color: #334155; margin-bottom: 6px; }
+        .form-group input, .form-group textarea { width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 14px; outline: none; }
+        .btn-primario { background: #0284c7; color: white; border: none; padding: 12px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: 0.2s; width: 100%; }
+        .btn-primario:hover { background: #0369a1; }
+        .tema-preview { background: linear-gradient(135deg, var(--preview-primaria, #0f172a), var(--preview-secundaria, #38bdf8)); color: white; border-radius: 12px; padding: 18px; margin-top: 12px; border: 1px solid rgba(15,23,42,0.08); }
+        .tema-preview .mini-chip { display: inline-block; background: rgba(255,255,255,0.15); padding: 6px 10px; border-radius: 999px; font-size: 11px; margin-top: 8px; }
+        .drag-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+        .drag-item { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 8px; padding: 10px 12px; color: #0f172a; display: flex; align-items: center; justify-content: space-between; cursor: grab; }
+        .drag-item:active { cursor: grabbing; }
+
+        table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
+        th { background: #f8fafc; color: #475569; padding: 12px; font-weight: 600; border-bottom: 1px solid #e2e8f0; }
+        td { padding: 12px; border-bottom: 1px solid #e2e8f0; color: #334155; }
+
+        #tela-login { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0f172a; display: flex; justify-content: center; align-items: center; z-index: 9999; }
+        .login-card { background: white; padding: 40px; border-radius: 16px; width: 100%; max-width: 400px; text-align: center; }
+        .login-card h2 { color: #0f172a; margin-bottom: 8px; font-size: 24px; }
+        .login-card span { color: #38bdf8; }
+        
+        .switch { position: relative; display: inline-block; width: 50px; height: 24px; }
+        .switch input { opacity: 0; width: 0; height: 0; }
+        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; transition: .3s; border-radius: 24px; }
+        .slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; transition: .3s; border-radius: 50%; }
+        input:checked + .slider { background-color: #0284c7; }
+        input:checked + .slider:before { transform: translateX(26px); }
+    </style>
+</head>
+<body>
+
+    <div id="tela-login">
+        <div class="login-card">
+            <h2>TSII <span>Master</span></h2>
+            <p style="color:#64748b; font-size:14px; margin-bottom:20px;">Painel Global de Controle SaaS</p>
+            <div class="form-group" style="text-align:left; margin-bottom:15px;">
+                <label>Senha de Administrador</label>
+                <input type="password" id="senha-admin" placeholder="Senha..." style="width:100%; padding:10px; border:1px solid #cbd5e1; border-radius:6px; margin-top:5px;" onkeypress="if(event.key === 'Enter') fazerLogin()">
+            </div>
+            <button class="btn-primario" onclick="fazerLogin()">Acessar Central</button>
+        </div>
+    </div>
+
+    <div id="painel-principal" class="dashboard-container" style="display: none;">
+        <aside class="sidebar">
+            <div class="logo-area"><h2>TSII <span>Master</span></h2></div>
+            <nav class="menu">
+                <a class="active" onclick="mudarAba('aba-permissoes', this)"><i class="ph ph-sliders"></i> Permissões & Módulos</a>
+                <a onclick="mudarAba('aba-clientes', this)"><i class="ph ph-users"></i> Gestão de Clientes</a>
+                <a onclick="fazerLogout()" style="color: #ef4444; margin-top: auto;"><i class="ph ph-sign-out"></i> Sair</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+            <section id="aba-permissoes">
+                <header class="top-header">
+                    <div class="header-titles">
+                        <h1>Permissões & Configuração do Cliente</h1>
+                        <p>Ative módulos (ON/OFF), ajuste dados do escritório e acesse o CMS.</p>
+                    </div>
+                    <div class="cliente-selector">
+                        <label style="font-weight:600; font-size:13px; margin-right:8px;">Cliente:</label>
+                        <select id="seletor-cliente" onchange="mudarClientePermissao()" style="padding:8px; border-radius:6px; border:1px solid #cbd5e1; min-width: 220px;">
+                            <option value="" disabled selected>Carregando...</option>
+                        </select>
+                    </div>
+                </header>
+
+                <div id="painel-config-cliente" style="display:none; display:grid; grid-template-columns: 1fr 1fr; gap:30px;">
+                    <div class="card-formulario">
+                        <h3><i class="ph ph-gear"></i> Dados e Portfólio PDF</h3>
+                        <div class="form-group"><label>Nome da Empresa</label><input type="text" id="cfg-nome"></div>
+                        <div class="form-group"><label>Slogan</label><input type="text" id="cfg-slogan"></div>
+                        <div class="form-group"><label>Texto Sobre</label><textarea id="cfg-sobre" style="width:100%; height:70px; padding:10px; border-radius:8px; border:1px solid #cbd5e1;"></textarea></div>
+                        <div class="form-group"><label>Telefone</label><input type="text" id="cfg-telefone"></div>
+                        <div class="form-group"><label>WhatsApp</label><input type="text" id="cfg-whatsapp"></div>
+                        <div class="form-group"><label>URL da Imagem do Hero</label><input type="text" id="cfg-hero-url"></div>
+                        <div class="form-group"><label>Imagem do Carrossel 1</label><input type="text" id="cfg-carrossel-1"></div>
+                        <div class="form-group"><label>Imagem do Carrossel 2</label><input type="text" id="cfg-carrossel-2"></div>
+                        <div class="form-group"><label>Imagem do Carrossel 3</label><input type="text" id="cfg-carrossel-3"></div>
+                        <div class="form-group"><label>URL do PDF</label><input type="text" id="cfg-pdf-url"></div>
+                        <div class="form-group"><label>Nome do Botão PDF</label><input type="text" id="cfg-pdf-nome"></div>
+                        <div class="form-group"><label>Logo do Cliente (URL ou upload)</label><input type="text" id="cfg-logo-url" placeholder="https://... ou use upload abaixo"></div>
+                        <div class="form-group"><label>Upload da logo</label><input type="file" id="cfg-logo-upload" accept="image/*"></div>
+                        <div class="form-group"><label>Cor primária</label><input type="color" id="cfg-cor-primaria" value="#0f172a"></div>
+                        <div class="form-group"><label>Cor secundária</label><input type="color" id="cfg-cor-secundaria" value="#38bdf8"></div>
+                        <div id="tema-preview" class="tema-preview">
+                            <strong>Preview do tema</strong>
+                            <div style="margin-top: 8px; font-size: 13px; opacity: 0.9;">Logo, header e botões da marca</div>
+                            <span class="mini-chip">Visual em tempo real</span>
+                        </div>
+                        <div class="form-group" style="display:flex; align-items:center; gap:12px;">
+                            <label class="switch" style="margin:0;">
+                                <input type="checkbox" id="cfg-painel-adm-ativo">
+                                <span class="slider"></span>
+                            </label>
+                            <label for="cfg-painel-adm-ativo" style="margin:0; font-weight:700;">Ativar painel ADM do cliente</label>
+                        </div>
+                        <div class="form-group"><label>Senha do painel ADM do cliente</label><input type="text" id="cfg-painel-adm-senha"></div>
+                        <div class="form-group">
+                            <label>Organização visual do site</label>
+                            <ul id="layout-list" class="drag-list"></ul>
+                        </div>
+                        <button class="btn-primario" onclick="salvarConfigMaster()" style="margin-bottom:12px;">Salvar Configurações</button>
+                        <button class="btn-primario" onclick="abrirPainelClienteSeguro()" style="background:#0284c7;"><i class="ph ph-browser"></i> Abrir CMS do Cliente</button>
+                    </div>
+
+                    <div class="card-formulario">
+                        <h3><i class="ph ph-toggle-left"></i> Ativação de Módulos (ON/OFF)</h3>
+                        <div id="lista-modulos" style="display:flex; flex-direction:column; gap:15px;"></div>
+                    </div>
+                </div>
+
+                <div id="aviso-selecione-cliente" style="background:white; padding:40px; border-radius:12px; text-align:center; color:#64748b; border:1px solid #e2e8f0;">
+                    <i class="ph ph-cursor-click" style="font-size:36px; color:#0284c7; margin-bottom:10px;"></i>
+                    <p>Selecione um cliente no topo direito para gerenciar.</p>
+                </div>
+            </section>
+
+            <section id="aba-clientes" style="display: none;">
+                <header class="top-header">
+                    <div class="header-titles">
+                        <h1>Gestão de Clientes</h1>
+                        <p>Cadastre novas empresas no SaaS.</p>
+                    </div>
+                </header>
+                <div class="grid-duplo">
+                    <div class="card-formulario">
+                        <h3>Novo Cliente</h3>
+                        <div class="form-group"><label>Nome</label><input type="text" id="nome-cliente"></div>
+                        <div class="form-group"><label>Domínio</label><input type="text" id="dominio-cliente"></div>
+                        <button class="btn-primario" onclick="cadastrarClienteDireto()">Cadastrar Novo Cliente</button>
+                    </div>
+                    <div class="card-tabela">
+                        <h3>Clientes Cadastrados</h3>
+                        <table id="tabela-clientes">
+                            <thead><tr><th>ID</th><th>Nome</th><th>Domínio</th><th>Ações</th></tr></thead>
+                            <tbody></tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script>
+        const API_URL = 'http://127.0.0.1:8002';
+        let clienteSelecionadoId = null;
+
+        async function fazerLogin() {
+            if(document.getElementById('senha-admin').value === "tsii2026") {
+                document.getElementById('tela-login').style.display = 'none';
+                document.getElementById('painel-principal').style.display = 'flex';
+                await carregarDadosGlobais();
+            } else { alert("Senha incorreta!"); }
+        }
+
+        function fazerLogout() { location.reload(); }
+
+        function mudarAba(id, el) {
+            document.querySelectorAll('.main-content section').forEach(s => s.style.display = 'none');
+            document.getElementById(id).style.display = 'block';
+            document.querySelectorAll('.menu a').forEach(a => a.classList.remove('active'));
+            el.classList.add('active');
+        }
+
+        async function carregarDadosGlobais() {
+            await carregarTabelaClientes();
+            await carregarClientesSeletor();
+        }
+
+        async function carregarTabelaClientes() {
+            try {
+                const res = await fetch(`${API_URL}/clientes`);
+                const lista = await res.json();
+                const tbody = document.querySelector('#tabela-clientes tbody');
+                tbody.innerHTML = '';
+                lista.forEach(c => {
+                    tbody.innerHTML += `<tr><td>${c.id}</td><td>${c.nome}</td><td>${c.dominio}</td><td><button onclick="deletar(${c.id})" style="background:#ef4444;color:white;border:none;padding:6px 12px;border-radius:6px;cursor:pointer;">Excluir</button></td></tr>`;
+                });
+            } catch(e) { console.error("Erro tabela:", e); }
+        }
+
+        async function carregarClientesSeletor() {
+            try {
+                const res = await fetch(`${API_URL}/clientes`);
+                const lista = await res.json();
+                const sel = document.getElementById('seletor-cliente');
+                if (!lista || lista.length === 0) {
+                    sel.innerHTML = '<option value="" disabled selected>Nenhum cliente cadastrado</option>';
+                } else {
+                    sel.innerHTML = '<option value="" disabled selected>Selecione um cliente...</option>';
+                    lista.forEach(c => { 
+                        sel.innerHTML += `<option value="${c.id}">${c.nome}</option>`; 
+                    });
+                }
+            } catch(e) { 
+                document.getElementById('seletor-cliente').innerHTML = '<option value="" disabled selected>Erro de conexão</option>';
+            }
+        }
+
+        async function cadastrarClienteDireto() {
+            const nome = document.getElementById('nome-cliente').value.trim();
+            const dominio = document.getElementById('dominio-cliente').value.trim();
+            
+            if(!nome || !dominio) {
+                alert("⚠️ Preencha o nome e o domínio!");
+                return;
+            }
+            
+            try {
+                const res = await fetch(`${API_URL}/clientes`, {
+                    method: 'POST', 
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({ nome, dominio })
+                });
+
+                if(res.ok) {
+                    document.getElementById('nome-cliente').value = '';
+                    document.getElementById('dominio-cliente').value = '';
+                    alert("✅ Cliente cadastrado com sucesso!");
+                    await carregarDadosGlobais();
+                } else {
+                    alert("⚠️ Erro ao cadastrar no servidor.");
+                }
+            } catch (err) {
+                alert("❌ Erro de rede ao cadastrar.");
+            }
+        }
+
+        function renderLayoutList(order) {
+            const layoutMap = {
+                sobre: 'Quem Somos',
+                portfolio: 'Portfólio / PDF',
+                mod_noticias: 'Notícias',
+                mod_transparencia: 'Transparência',
+                mod_trabalhe_conosco: 'Trabalhe Conosco',
+                mod_ouvidoria: 'Ouvidoria',
+                mod_nps: 'Avaliação',
+                mod_intranet: 'Intranet',
+                contato: 'Contato'
+            };
+            const list = document.getElementById('layout-list');
+            list.innerHTML = '';
+            const items = order && order.length ? order : Object.keys(layoutMap);
+            items.forEach((key, index) => {
+                const li = document.createElement('li');
+                li.className = 'drag-item';
+                li.draggable = true;
+                li.dataset.key = key;
+                li.innerHTML = `<span>${index + 1}. ${layoutMap[key] || key}</span><span>⋮⋮</span>`;
+                li.addEventListener('dragstart', (ev) => {
+                    ev.dataTransfer.setData('text/plain', key);
+                });
+                li.addEventListener('dragover', (ev) => ev.preventDefault());
+                li.addEventListener('drop', (ev) => {
+                    ev.preventDefault();
+                    const dragged = ev.dataTransfer.getData('text/plain');
+                    const targetKey = key;
+                    if (!dragged || dragged === targetKey) return;
+                    const arr = [...document.querySelectorAll('#layout-list .drag-item')].map(el => el.dataset.key);
+                    const from = arr.indexOf(dragged);
+                    const to = arr.indexOf(targetKey);
+                    arr.splice(from, 1);
+                    arr.splice(to, 0, dragged);
+                    renderLayoutList(arr);
+                });
+                list.appendChild(li);
+            });
+        }
+
+        function getLayoutOrder() {
+            const arr = [...document.querySelectorAll('#layout-list .drag-item')].map(el => el.dataset.key);
+            return arr.length ? arr : ["sobre","portfolio","mod_noticias","mod_transparencia","mod_trabalhe_conosco","mod_ouvidoria","mod_nps","mod_intranet","contato"];
+        }
+
+        async function mudarClientePermissao() {
+            clienteSelecionadoId = document.getElementById('seletor-cliente').value;
+            if(!clienteSelecionadoId) return;
+
+            document.getElementById('aviso-selecione-cliente').style.display = 'none';
+            document.getElementById('painel-config-cliente').style.display = 'grid';
+
+            try {
+                const resConfig = await fetch(`${API_URL}/cliente/${clienteSelecionadoId}/config-site`);
+                const config = await resConfig.json();
+                document.getElementById('cfg-nome').value = config.nome_empresa || config.nome || '';
+                document.getElementById('cfg-slogan').value = config.slogan || '';
+                document.getElementById('cfg-sobre').value = config.texto_sobre || '';
+                document.getElementById('cfg-telefone').value = config.telefone || '';
+                document.getElementById('cfg-whatsapp').value = config.whatsapp || '';
+                document.getElementById('cfg-hero-url').value = config.hero_imagem_url || '';
+                document.getElementById('cfg-carrossel-1').value = config.carrossel_1 || '';
+                document.getElementById('cfg-carrossel-2').value = config.carrossel_2 || '';
+                document.getElementById('cfg-carrossel-3').value = config.carrossel_3 || '';
+                document.getElementById('cfg-pdf-url').value = config.pdf_url || '';
+                document.getElementById('cfg-pdf-nome').value = config.pdf_nome || '';
+                document.getElementById('cfg-logo-url').value = config.logo_url || '';
+                document.getElementById('cfg-cor-primaria').value = config.cor_primaria || '#0f172a';
+                document.getElementById('cfg-cor-secundaria').value = config.cor_secundaria || '#38bdf8';
+                document.getElementById('cfg-painel-adm-ativo').checked = Boolean(config.painel_adm_ativo == 1 || config.painel_adm_ativo === true);
+                document.getElementById('cfg-painel-adm-senha').value = config.painel_adm_senha || '';
+                const ordem = config.layout_order ? JSON.parse(config.layout_order) : ["sobre","portfolio","mod_noticias","mod_transparencia","mod_trabalhe_conosco","mod_ouvidoria","mod_nps","mod_intranet","contato"];
+                renderLayoutList(ordem);
+                atualizarPreviewTema();
+            } catch(e) {}
+
+            try {
+                const res = await fetch(`${API_URL}/cliente/${clienteSelecionadoId}/permissoes`);
+                const json = await res.json();
+                const data = json.modulos_liberados;
+                const container = document.getElementById('lista-modulos');
+                container.innerHTML = '';
+
+                data.forEach(mod => {
+                    const isChecked = parseInt(mod.status_ativo) === 1 ? 'checked' : '';
+                    container.innerHTML += `
+                        <div style="background:#f8fafc; padding:15px; border-radius:8px; border:1px solid #cbd5e1; display:flex; justify-content:space-between; align-items:center;">
+                            <div>
+                                <h4 style="color:#0f172a; font-size:14px;">${mod.nome_exibicao}</h4>
+                                <span style="font-size:11px; color:#64748b;">${mod.chave_tecnica}</span>
+                            </div>
+                            <label class="switch">
+                                <input type="checkbox" ${isChecked} onchange="toggleModulo(${mod.modulo_id}, this.checked)">
+                                <span class="slider"></span>
+                            </label>
+                        </div>
+                    `;
+                });
+            } catch(e) {}
+        }
+
+        function atualizarPreviewTema() {
+            const primaria = document.getElementById('cfg-cor-primaria')?.value || '#0f172a';
+            const secundaria = document.getElementById('cfg-cor-secundaria')?.value || '#38bdf8';
+            const preview = document.getElementById('tema-preview');
+            if (!preview) return;
+            preview.style.setProperty('--preview-primaria', primaria);
+            preview.style.setProperty('--preview-secundaria', secundaria);
+            preview.style.background = `linear-gradient(135deg, ${primaria}, ${secundaria})`;
+        }
+
+        async function salvarConfigMaster() {
+            if(!clienteSelecionadoId) return;
+            const payload = {
+                nome_empresa: document.getElementById('cfg-nome').value || "",
+                slogan: document.getElementById('cfg-slogan').value || "",
+                texto_sobre: document.getElementById('cfg-sobre').value || "",
+                telefone: document.getElementById('cfg-telefone').value || "",
+                whatsapp: document.getElementById('cfg-whatsapp').value || "",
+                hero_imagem_url: document.getElementById('cfg-hero-url').value || "",
+                carrossel_1: document.getElementById('cfg-carrossel-1').value || "",
+                carrossel_2: document.getElementById('cfg-carrossel-2').value || "",
+                carrossel_3: document.getElementById('cfg-carrossel-3').value || "",
+                pdf_url: document.getElementById('cfg-pdf-url').value || "",
+                pdf_nome: document.getElementById('cfg-pdf-nome').value || "",
+                logo_url: document.getElementById('cfg-logo-url').value || "",
+                cor_primaria: document.getElementById('cfg-cor-primaria').value || '#0f172a',
+                cor_secundaria: document.getElementById('cfg-cor-secundaria').value || '#38bdf8',
+                painel_adm_ativo: document.getElementById('cfg-painel-adm-ativo').checked,
+                painel_adm_senha: document.getElementById('cfg-painel-adm-senha').value || "",
+                layout_order: JSON.stringify(getLayoutOrder()),
+                tema: "tema-moderno"
+            };
+
+            const res = await fetch(`${API_URL}/cliente/${clienteSelecionadoId}/config-site`, {
+                method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload)
+            });
+
+            if(res.ok) {
+                atualizarPreviewTema();
+                alert("✅ Configurações salvas!");
+            }
+        }
+
+        async function toggleModulo(moduloId, status) {
+            if(!clienteSelecionadoId) return;
+            await fetch(`${API_URL}/cliente/${clienteSelecionadoId}/permissoes`, {
+                method: 'PUT', headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ modulo_id: moduloId, status_ativo: status ? 1 : 0 })
+            });
+        }
+
+        async function deletar(id) {
+            if(confirm("Deseja excluir este cliente?")) {
+                await fetch(`${API_URL}/clientes/${id}`, { method: 'DELETE' });
+                await carregarDadosGlobais();
+                document.getElementById('painel-config-cliente').style.display = 'none';
+                document.getElementById('aviso-selecione-cliente').style.display = 'block';
+            }
+        }
+
+        async function abrirPainelClienteSeguro() {
+            if(!clienteSelecionadoId) return alert("Selecione um cliente primeiro!");
+            const res = await fetch(`${API_URL}/cliente/${clienteSelecionadoId}/gerar-token-admin`, { method: 'POST' });
+            const json = await res.json();
+            if(json.token) {
+                window.open(`cliente/index.html?cliente_id=${clienteSelecionadoId}&token=${json.token}`, '_blank');
+            }
+        }
+
+        document.getElementById('cfg-logo-upload')?.addEventListener('change', async function (event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function () {
+                document.getElementById('cfg-logo-url').value = reader.result;
+            };
+            reader.readAsDataURL(file);
+        });
+
+        ['cfg-cor-primaria', 'cfg-cor-secundaria'].forEach((id) => {
+            const input = document.getElementById(id);
+            if (input) {
+                input.addEventListener('input', atualizarPreviewTema);
+                input.addEventListener('change', atualizarPreviewTema);
+            }
+        });
+    </script>
+</body>
+</html>
