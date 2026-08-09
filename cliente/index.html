@@ -6,265 +6,456 @@
     <title id="page-title">Corporate Solutions</title>
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
-        /* VARIÁVEIS INTELIGENTES - SAAS */
+        /* ================= DESIGN SYSTEM ENTERPRISE ================= */
         :root { 
             --cor-primaria: #0a192f; 
             --cor-secundaria: #0ea5e9;
-            --text-on-primaria: #ffffff; /* Ajustado dinamicamente via JS */
+            --cor-secundaria-light: rgba(14, 165, 233, 0.12);
+            --text-on-primaria: #ffffff;
             --cor-fundo: #f8fafc;
+            --cor-card: #ffffff;
             --cor-texto: #334155;
             --cor-texto-claro: #64748b;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 4px 12px rgba(0,0,0,0.03);
+            --shadow-md: 0 8px 24px rgba(0,0,0,0.06);
+            --shadow-lg: 0 16px 32px rgba(0,0,0,0.1);
         }
         * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; scroll-behavior: smooth; }
         body { background: var(--cor-fundo); color: var(--cor-texto); line-height: 1.6; overflow-x: hidden; }
 
-        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+        /* ================= ANIMAÇÕES DE SCROLL ================= */
+        .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s cubic-bezier(0.25, 0.8, 0.25, 1), transform 0.8s cubic-bezier(0.25, 0.8, 0.25, 1); }
         .reveal.active { opacity: 1; transform: translateY(0); }
 
-        header { position: sticky; top: 0; width: 100%; background: rgba(255,255,255,0.92); z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 18px 5%; box-shadow: 0 4px 30px rgba(0,0,0,0.04); backdrop-filter: blur(10px); transition: 0.3s; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        /* ================= NAVBAR PÚBLICA (MINIMALISTA - HAMBÚRGUER GLOBAL) ================= */
+        #header-public { position: sticky; top: 0; width: 100%; background: rgba(255,255,255,0.95); z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 18px 5%; box-shadow: var(--shadow-sm); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(0,0,0,0.04); transition: 0.3s; }
         .logo-area { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 900; color: var(--cor-primaria); letter-spacing: -0.5px; text-transform: uppercase; }
-        .logo-area img { width: 45px; height: 45px; object-fit: contain; border-radius: 8px; }
+        .logo-area img { width: auto; height: 45px; object-fit: contain; border-radius: 4px; }
         
-        .menu-toggle { display: none; font-size: 28px; cursor: pointer; color: var(--cor-primaria); background: none; border: none; }
-        nav { display: flex; gap: 28px; align-items: center; }
-        nav a { text-decoration: none; color: var(--cor-texto); font-weight: 600; font-size: 14px; transition: color 0.2s; position: relative; display: none; }
-        nav a.active-mod { display: inline-block; }
-        nav a:hover { color: var(--cor-secundaria); }
-        
-        /* BOTÕES MÁGICOS CONTRASTADOS */
-        .btn-cta, .btn-salvar-cms, .btn-primario { background-color: var(--cor-primaria); color: var(--text-on-primaria); padding: 16px 32px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 16px; display: inline-flex; align-items: center; justify-content:center; gap: 10px; transition: filter 0.2s, transform 0.2s; border: none; cursor: pointer; }
-        .btn-cta:hover, .btn-salvar-cms:hover, .btn-primario:hover { filter: brightness(1.2); transform: translateY(-2px); }
-        .btn-cta:active, .btn-salvar-cms:active, .btn-primario:active { filter: brightness(0.9); transform: translateY(0); }
+        /* Menu Hambúrguer Elegante Sempre Visível */
+        .menu-toggle { display: flex; align-items: center; justify-content: center; font-size: 32px; cursor: pointer; color: var(--cor-primaria); background: none; border: none; z-index: 1002; transition: transform 0.3s ease, color 0.3s ease; }
+        .menu-toggle:hover { color: var(--cor-secundaria); transform: scale(1.05); }
 
-        .btn-login-menu { background: transparent !important; color: var(--cor-primaria) !important; font-weight: 700 !important; border: 2px solid var(--cor-primaria); border-radius: 6px !important; padding: 8px 20px !important; display: inline-flex; align-items: center; gap: 8px; transition: 0.3s !important; }
-        .btn-login-menu:hover { background: var(--cor-primaria) !important; color: var(--text-on-primaria) !important; }
+        .nav-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.5); backdrop-filter: blur(4px); z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; display: block; }
+        .nav-overlay.active { opacity: 1; pointer-events: all; }
+
+        .nav-links { position: fixed; top: 0; right: -400px; width: 100%; max-width: 320px; height: 100vh; background: #ffffff; flex-direction: column; padding: 80px 30px 40px 30px; box-shadow: -15px 0 50px rgba(0,0,0,0.1); transition: right 0.4s cubic-bezier(0.25, 0.8, 0.25, 1); z-index: 1001; display: flex; overflow-y: auto; align-items: flex-start; gap: 0; }
+        .nav-links.mobile-menu-active { right: 0; }
         
-        #btn-meu-painel { background: #10b981 !important; color: white !important; border-radius: 6px !important; gap: 8px; font-weight: 700 !important; padding: 10px 20px !important; transition: 0.3s; box-shadow: 0 4px 15px rgba(16,185,129,0.3); border:none; display:none; align-items:center; cursor:pointer;}
+        .nav-links a { width: 100%; padding: 16px 0; border-bottom: 1px solid #f1f5f9; font-size: 16px; color: var(--cor-primaria); text-align: left; text-decoration: none; font-weight: 700; transition: all 0.2s; display: none; }
+        .nav-links a.active-mod { display: block; }
+        .nav-links a:hover { padding-left: 10px; border-bottom-color: var(--cor-secundaria); color: var(--cor-secundaria); background: transparent; }
         
-        .hero-carousel { position: relative; width: 100%; min-height: 85vh; display: flex; align-items: center; padding: 0 5%; overflow: hidden; background: var(--cor-primaria); }
-        .hero-bg-slider { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; transition: background-image 1.5s ease-in-out; z-index: 0; opacity: 0.6; }
-        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(90deg, rgba(10,25,47,0.95) 0%, rgba(10,25,47,0.3) 100%); z-index: 1; }
-        .hero-inner { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; width: 100%; color: var(--text-on-primaria); display: flex; flex-direction: column; align-items: flex-start; }
+        /* ================= BOTÕES PREMIUM ================= */
+        .btn-outline { background: transparent; color: var(--cor-primaria); font-weight: 700; border: 2px solid var(--cor-primaria); border-radius: 8px; padding: 14px 24px; display: inline-flex; align-items: center; justify-content:center; gap: 8px; transition: background-color 0.3s, color 0.3s, transform 0.3s; cursor: pointer; font-size: 15px; text-decoration: none; width: 100%; }
+        .btn-outline:hover { background: var(--cor-primaria); color: var(--text-on-primaria); box-shadow: var(--shadow-sm); transform: translateY(-2px);}
         
-        .hero-slogan { font-size: 14px; color: var(--cor-secundaria); font-weight: 800; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 20px; border-left: 3px solid var(--cor-secundaria); padding-left: 15px; }
-        .hero-carousel h1 { font-size: clamp(3rem, 5vw, 5rem); font-weight: 900; margin-bottom: 25px; line-height: 1.1; letter-spacing: -1.5px; max-width: 800px; }
+        .btn-primary { background: var(--cor-primaria); color: var(--text-on-primaria); font-weight: 700; border: none; border-radius: 8px; padding: 14px 28px; display: inline-flex; align-items: center; justify-content:center; gap: 8px; transition: transform 0.2s, filter 0.2s, box-shadow 0.2s; cursor: pointer; font-size: 15px; text-decoration: none; box-shadow: var(--shadow-sm); width: 100%; }
+        .btn-primary:hover { filter: brightness(1.15); transform: translateY(-2px); box-shadow: var(--shadow-md);}
+
+        .nav-btn-container { width: 100%; margin-left: 0; margin-top: auto; display: flex; flex-direction: column; gap: 12px; padding-top: 30px; border-top: none; }
+        .nav-btn-container .btn-outline, .nav-btn-container .btn-primary { width: 100%; margin: 0; justify-content: center; }
         
-        .container { max-width: 1200px; margin: 0 auto; padding: 100px 5%; display: flex; flex-direction: column; gap: 100px; }
+        .btn-ghost-dark { background: #f1f5f9; color: #0f172a; font-weight: 700; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px 20px; display: inline-flex; align-items: center; justify-content:center; gap: 8px; transition: background-color 0.3s, transform 0.3s; cursor: pointer; font-size: 14px; text-decoration: none;}
+        .btn-ghost-dark:hover { background: #e2e8f0; transform: translateY(-2px); box-shadow: var(--shadow-sm);}
+        
+        .btn-solid-dark { background: #0f172a; color: #ffffff; font-weight: 700; border: none; border-radius: 8px; padding: 12px 20px; display: inline-flex; align-items: center; justify-content:center; gap: 8px; transition: background-color 0.3s, transform 0.3s; cursor: pointer; font-size: 14px; text-decoration: none;}
+        .btn-solid-dark:hover { background: #1e293b; transform: translateY(-2px); box-shadow: var(--shadow-md);}
+
+        .btn-hero-cta { background: var(--cor-secundaria); color: #ffffff; font-weight: 800; border: none; border-radius: 8px; padding: 16px 36px; font-size: 16px; display: inline-flex; align-items: center; gap: 12px; cursor: pointer; transition: transform 0.3s, box-shadow 0.3s, filter 0.3s; box-shadow: 0 10px 25px rgba(14, 165, 233, 0.4); text-decoration: none; text-transform: uppercase; letter-spacing: 0.5px; width: auto; margin-top: 15px;}
+        .btn-hero-cta i { transition: transform 0.3s ease; font-size: 20px; }
+        .btn-hero-cta:hover { transform: translateY(-3px); box-shadow: 0 15px 35px rgba(14, 165, 233, 0.5); filter: brightness(1.1); }
+        .btn-hero-cta:hover i { transform: translateX(5px); }
+
+        /* Botão Elegante de Voltar no Painel CMS */
+        .btn-cms-voltar { background: rgba(255,255,255,0.1); color: #ffffff; border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; padding: 10px 20px; font-weight: 700; font-size: 14px; cursor: pointer; transition: all 0.2s; display: inline-flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; backdrop-filter: blur(5px); margin:0;}
+        .btn-cms-voltar:hover { background: rgba(255,255,255,0.25); border-color: #ffffff; transform: translateY(-1px); }
+
+        /* ================= NAVBAR CMS (PAINEL CLIENTE) ================= */
+        #header-cms { position: sticky; top: 0; width: 100%; background: #0f172a; z-index: 1000; display: none; justify-content: space-between; align-items: center; padding: 15px 5%; box-shadow: var(--shadow-md); border-bottom: 2px solid var(--cor-secundaria);}
+        .cms-logo { color: #ffffff; font-size: 20px; font-weight: 900; display: flex; align-items: center; gap: 10px; }
+        .cms-logo span { color: var(--cor-secundaria); }
+
+        /* ================= BANNER HERO ================= */
+        .hero-carousel-container { position: relative; width: 100%; min-height: 85vh; background: var(--cor-primaria); overflow: hidden; display: flex; align-items: center;}
+        .hero-slide { position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 0.8s ease-in-out; display: flex; align-items: center; justify-content: flex-start; padding: 0 5%; z-index: 1;}
+        .hero-slide.active { opacity: 1; z-index: 2;}
+        .hero-bg { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.35; z-index: -1; }
+        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(90deg, rgba(10,25,47,0.95) 0%, rgba(10,25,47,0.2) 100%); z-index: -1; }
+        .hero-content { position: relative; z-index: 3; max-width: 800px; color: var(--text-on-primaria); }
+        .hero-slogan { font-size: 14px; color: var(--cor-secundaria); font-weight: 800; letter-spacing: 3px; text-transform: uppercase; margin-bottom: 15px; border-left: 3px solid var(--cor-secundaria); padding-left: 15px; display: inline-block;}
+        .hero-title { font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 900; margin-bottom: 20px; line-height: 1.1; letter-spacing: -1.5px; }
+        .hero-desc { font-size: 18px; opacity: 0.9; margin-bottom: 35px; line-height: 1.6; max-width: 600px; font-weight: 400;}
+        
+        .hero-indicators { position: absolute; bottom: 30px; left: 5%; z-index: 10; display: flex; gap: 8px; }
+        .hero-dot { width: 10px; height: 10px; border-radius: 50%; background: rgba(255,255,255,0.3); cursor: pointer; transition: 0.3s; }
+        .hero-dot.active { background: var(--cor-secundaria); width: 30px; border-radius: 5px; }
+
+        /* ================= CONTAINERS & HEADERS ================= */
+        .container { max-width: 1300px; margin: 0 auto; padding: 100px 5%; display: flex; flex-direction: column; gap: 100px; }
         .card-secao { display: none; } .card-secao.active-mod { display: block; }
+        .section-header { margin-bottom: 45px; }
+        .section-header h2 { font-size: 38px; color: var(--cor-primaria); font-weight: 900; letter-spacing: -1px; display: flex; align-items: center; gap: 12px; }
+        .section-header p { color: var(--cor-texto-claro); font-size: 18px; margin-top: 10px; max-width: 700px; }
         
-        .section-header { margin-bottom: 50px; }
-        .section-header h2 { font-size: 36px; color: var(--cor-primaria); font-weight: 800; letter-spacing: -1px; display: flex; align-items: center; gap: 15px; }
-        .section-header p { color: var(--cor-texto-claro); font-size: 18px; margin-top: 15px; max-width: 700px; }
-        .section-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; } 
+        /* ================= CARROSSEL INTELIGENTE ================= */
+        .smart-carousel { position: relative; width: 100%; padding: 10px 0; }
+        .carousel-track { display: flex; gap: 24px; overflow-x: auto; scroll-snap-type: x mandatory; padding: 10px 5px 30px 5px; scroll-behavior: smooth; -ms-overflow-style: none; scrollbar-width: none; cursor: grab; }
+        .carousel-track:active { cursor: grabbing; }
+        .carousel-track::-webkit-scrollbar { display: none; }
+        
+        .carousel-track.dragging { scroll-snap-type: none !important; }
+        .carousel-track.dragging > * { pointer-events: none !important; }
+        
+        .carousel-arrow { position: absolute; top: calc(50% - 25px); width: 50px; height: 50px; background: #ffffff; border: 1px solid var(--border-color); border-radius: 50%; box-shadow: var(--shadow-md); display: flex; justify-content: center; align-items: center; font-size: 24px; color: #0f172a; cursor: pointer; z-index: 10; transition: transform 0.2s, background-color 0.2s, color 0.2s; opacity: 0; pointer-events: none;}
+        .carousel-arrow.visible { opacity: 1; pointer-events: all; }
+        .carousel-arrow:hover { background: #0f172a; color: #ffffff; border-color: #0f172a; transform: scale(1.1); box-shadow: var(--shadow-lg);}
+        .carousel-arrow.left { left: -20px; } .carousel-arrow.right { right: -20px; }
 
-        .grid-servicos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
-        .card-solucao { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.04); transition: 0.4s; position: relative; overflow: hidden; z-index: 1; }
-        .card-solucao::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--cor-secundaria); transition: 0.4s; z-index: -1; }
-        .card-solucao:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
-        .card-solucao:hover::before { width: 100%; opacity: 0.05; }
-        .card-solucao h3 { font-size: 22px; color: var(--cor-primaria); margin-bottom: 15px; display:flex; align-items:center; gap:10px; }
-        .card-solucao p { color: var(--cor-texto-claro); font-size: 15px; line-height: 1.8; }
+        /* CARDS PADRÃO (Soluções) */
+        .std-card { flex: 0 0 calc(33.333% - 16px); scroll-snap-align: start; background: var(--cor-card); border-radius: 16px; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); overflow: hidden; transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s; display: flex; flex-direction: column; user-select: none;}
+        .std-card:hover { transform: translateY(-8px); box-shadow: var(--shadow-lg); border-color: var(--cor-secundaria); }
+        .card-img-wrapper { width: 100%; height: 220px; overflow: hidden; background: linear-gradient(135deg, #f1f5f9, #e2e8f0); position: relative; display: flex; align-items: center; justify-content: center;}
+        .card-img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; pointer-events: none; -webkit-user-drag: none;}
+        .std-card:hover .card-img { transform: scale(1.08); }
+        .card-body { padding: 30px; display: flex; flex-direction: column; flex-grow: 1; }
+        .card-title { font-size: 20px; font-weight: 800; color: #0f172a; margin-bottom: 12px; line-height: 1.3; letter-spacing: -0.5px;}
+        .card-desc { font-size: 15px; color: #475569; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; line-height: 1.6;}
 
-        .noticias-wrapper { display: flex; gap: 30px; overflow-x: auto; padding-bottom: 20px; scroll-snap-type: x mandatory; }
-        .noticias-wrapper::-webkit-scrollbar { height: 8px; }
-        .noticias-wrapper::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
-        .noticia-card { min-width: 350px; max-width: 350px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; transition: 0.3s; overflow: hidden; display: flex; flex-direction: column; scroll-snap-align: start; }
-        .noticia-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.08); }
-        .noticia-img { width: 100%; height: 220px; object-fit: cover; border-bottom: 3px solid var(--cor-secundaria); }
-        .noticia-conteudo { padding: 30px; flex: 1; display: flex; flex-direction: column; }
+        /* CARDS COVERFLOW (Hub de Mídia) */
+        .cover-card { flex: 0 0 65%; max-width: 450px; scroll-snap-align: center; background: var(--cor-card); border-radius: 20px; border: 1px solid var(--border-color); box-shadow: var(--shadow-md); overflow: hidden; transition: transform 0.4s ease, opacity 0.4s ease, box-shadow 0.4s ease, border-color 0.4s ease; opacity: 0.4; transform: scale(0.85); display: flex; flex-direction: column; user-select: none;}
+        .cover-card.active-slide { opacity: 1; transform: scale(1); z-index: 2; box-shadow: 0 25px 50px rgba(0,0,0,0.12); border-color: var(--cor-secundaria);}
+        .cover-card .card-img-wrapper { height: 320px; }
+        .cover-card .card-img { -webkit-user-drag: none; }
+        .cat-tag { display: inline-block; padding: 6px 16px; background: #0f172a; color: #ffffff; font-size: 12px; font-weight: 800; border-radius: 6px; margin-bottom: 15px; text-transform: uppercase; letter-spacing: 0.5px; align-self: flex-start; box-shadow: 0 2px 5px rgba(0,0,0,0.1);}
 
-        .grid-docs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
-        .doc-card { background: white; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 15px rgba(0,0,0,0.03); transition: 0.3s; display:flex; flex-direction:column; }
-        .doc-card:hover { transform: translateY(-5px); border-color: var(--cor-secundaria); }
-        .doc-capa { height: 180px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 48px; color: #94a3b8; }
+        .card-placeholder { width: 100%; height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: center; color: #94a3b8; }
+        .card-placeholder i { font-size: 56px; margin-bottom: 10px; opacity: 0.3; color: var(--cor-secundaria); }
+
+        /* ================= DOCUMENTOS (TRANSPARÊNCIA) ================= */
+        .grid-docs { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .doc-card { background: var(--cor-card); border-radius: 16px; overflow: hidden; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s; display:flex; flex-direction:column; }
+        .doc-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-lg); border-color: var(--cor-secundaria); }
+        .doc-capa { height: 180px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 56px; color: #cbd5e1; border-bottom: 1px solid var(--border-color);}
         .doc-capa img { width: 100%; height: 100%; object-fit: cover; }
-        .doc-info { padding: 25px; display:flex; flex-direction:column; flex:1; justify-content:space-between;}
-        .doc-actions { display:flex; gap:10px; margin-top:20px; }
-        .doc-actions a { flex:1; display:flex; align-items:center; justify-content:center; gap:5px; padding:10px; border-radius:6px; font-weight:700; font-size:12px; text-decoration:none; text-transform:uppercase; transition:0.3s; }
-        .doc-actions a.view { border: 2px solid var(--cor-secundaria); color: var(--cor-secundaria); }
-        .doc-actions a.view:hover { background: var(--cor-secundaria); color: white; }
-        .doc-actions a.down { background: var(--cor-primaria); color: var(--text-on-primaria); }
-
-        .avaliacoes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
-        .comentario-card { background: white; padding: 30px; border-radius: 12px; border: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 15px; position: relative; }
-        .comentario-card i.quote { position: absolute; top: 20px; right: 20px; font-size: 40px; color: #f1f5f9; }
-        .comentario-nome { font-weight: 800; color: var(--cor-primaria); font-size: 16px; display: flex; align-items: center; gap: 10px; z-index: 1; }
-        .comentario-nome img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--cor-secundaria); }
-        .comentario-estrelas { color: #f59e0b; font-size: 16px; letter-spacing: 2px; z-index: 1;}
-
-        .form-tech { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.04); border-top: 4px solid var(--cor-secundaria); display: flex; flex-direction: column; gap: 20px; }
-        .form-tech input, .form-tech textarea, .form-tech select { width: 100%; padding: 18px 20px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 15px; background: #f8fafc; outline: none; transition: 0.3s; }
-        .form-tech input:focus, .form-tech textarea:focus { border-color: var(--cor-secundaria); background: white; box-shadow: 0 0 0 4px rgba(14,165,233,0.1); }
+        .doc-info { padding: 30px; flex:1; display:flex; flex-direction:column; justify-content:space-between;}
         
+        .doc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 25px; }
+
+        /* AVALIAÇÕES NPS */
+        .avaliacoes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .comentario-card { background: var(--cor-card); padding: 30px; border-radius: 16px; border: 1px solid var(--border-color); display: flex; flex-direction: column; gap: 15px; position: relative; transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s; box-shadow: var(--shadow-sm);}
+        .comentario-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-md); border-color: var(--cor-secundaria);}
+        .comentario-card i.quote { position: absolute; top: 20px; right: 20px; font-size: 40px; color: #f1f5f9; }
+        .comentario-nome { font-weight: 800; color: var(--cor-primaria); font-size: 16px; display: flex; align-items: center; gap: 12px; z-index: 1; }
+        .comentario-nome img { width: 45px; height: 45px; border-radius: 50%; object-fit: cover; border: 2px solid var(--cor-secundaria); }
+        .comentario-estrelas { color: #f59e0b; font-size: 18px; letter-spacing: 2px; z-index: 1;}
+
+        /* FORMS PÚBLICOS E CONTATO */
+        .section-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; } 
+        
+        .contact-info-box { background: var(--cor-card); padding: 40px; border-radius: 16px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color); }
+        .contact-item { display: flex; align-items: center; gap: 20px; margin-bottom: 30px; }
+        .contact-icon { width: 60px; height: 60px; background: #f1f5f9; border-radius: 12px; display: flex; align-items: center; justify-content: center; color: #0ea5e9; font-size: 28px; border: 1px solid #e2e8f0;}
+        .contact-text span { display: block; font-size: 12px; color: var(--cor-texto-claro); font-weight: 800; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 4px;}
+        .contact-text strong { font-size: 18px; color: #0f172a; font-weight: 800;}
+
         .rating { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 5px; }
         .rating input { display: none; }
         .rating label { font-size: 32px; color: #cbd5e1; cursor: pointer; transition: 0.2s; }
         .rating input:checked ~ label, .rating label:hover, .rating label:hover ~ label { color: #f59e0b; }
 
-        .chat-widget { position: fixed; bottom: 100px; right: 30px; width: 380px; background: white; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.2); display: none; flex-direction: column; overflow: hidden; z-index: 998; border: 1px solid rgba(0,0,0,0.05); }
-        .chat-header { background: var(--cor-primaria); color: var(--text-on-primaria); padding: 20px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 16px; }
-        .chat-body { padding: 20px; height: 350px; overflow-y: auto; background: var(--cor-fundo); display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
-        .chat-msg { padding: 14px 18px; border-radius: 12px; max-width: 85%; line-height: 1.5; }
-        .chat-msg.bot { background: white; color: var(--cor-texto); border: 1px solid #e2e8f0; align-self: flex-start; border-bottom-left-radius: 4px; }
-        .chat-msg.user { background: var(--cor-primaria); color: var(--text-on-primaria); align-self: flex-end; border-bottom-right-radius: 4px; }
-        .chat-option-btn { background: white; color: var(--cor-primaria); border: 1px solid var(--cor-secundaria); padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; text-align: left; transition: 0.2s; margin-top: 5px; }
-        .chat-option-btn:hover { background: var(--cor-secundaria); color: white; transform:translateX(5px);}
-        .chat-input-area { display: flex; border-top: 1px solid #e2e8f0; padding: 10px; background: white; }
-        .chat-input-area input { flex: 1; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; outline: none; }
-        .chat-input-area button { background: var(--cor-primaria); color: var(--text-on-primaria); border: none; padding: 10px 15px; border-radius: 6px; margin-left: 5px; cursor: pointer; transition: filter 0.2s; }
-        .btn-chat-toggle { position: fixed; bottom: 30px; right: 110px; background: var(--cor-primaria); color: var(--text-on-primaria); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; cursor: pointer; z-index: 999; border: none; box-shadow: 0 10px 25px rgba(0,0,0,0.3); display: none; transition: 0.3s; }
-        .btn-chat-toggle:hover { filter: brightness(1.2); transform: scale(1.1); }
-        .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; z-index: 999; text-decoration: none; box-shadow: 0 10px 25px rgba(37,211,102,0.3); display:none; transition: 0.3s; }
-        .whatsapp-float:hover { transform: scale(1.1); }
-
-        /* MODAL LOGIN E PAINEL CLIENTE */
-        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 25, 47, 0.8); backdrop-filter: blur(10px); z-index: 9999; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s; }
-        .modal-overlay.active { display: flex; opacity: 1; }
-        .modal-content { background: white; padding: 50px; border-radius: 12px; width: 100%; max-width: 450px; text-align: center; position: relative; transform: translateY(-30px); transition: transform 0.3s; }
-        .modal-overlay.active .modal-content { transform: translateY(0); }
-        .close-modal { position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 24px; color: #94a3b8; cursor: pointer; }
-        
-        #painel-admin-cliente { display: none; background: #f1f5f9; min-height: 100vh; padding: 110px 5% 60px 5%; }
-        .admin-wrapper { max-width: 1000px; margin: 0 auto; }
-        .cms-nav { display: flex; gap: 10px; margin-bottom: 30px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; overflow-x: auto; }
-        .cms-tab-btn { background: none; border: none; font-weight: 700; color: #64748b; padding: 12px 20px; cursor: pointer; border-radius: 8px; transition: 0.2s; white-space: nowrap; font-size: 15px; display: none;}
-        .cms-tab-btn.active-tab { display: inline-block; }
-        .cms-tab-btn.active { background: var(--cor-primaria); color: var(--text-on-primaria); }
-        .cms-tab-content { display: none; }
-        .cms-tab-content.active { display: block; animation: fadein 0.3s; }
-        @keyframes fadein { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-
-        .admin-box { background: white; padding: 35px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); margin-bottom: 30px; border: 1px solid #e2e8f0; }
-        .admin-box-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
-        .form-group { margin-bottom: 20px; }
-        .form-group label { display: block; font-weight: 700; font-size: 13px; color: #334155; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
-        
-        /* PAGE BUILDER CMS ACCORDIONS */
-        .drag-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
-        .drag-item { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; color: #0f172a; display: flex; flex-direction: column; transition: 0.2s; overflow: hidden; }
-        .drag-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; font-weight: 700; font-size: 16px; background: white; cursor: default; }
-        .drag-handle { cursor: grab; font-size: 26px; color: #94a3b8; margin-right: 12px; transition: 0.2s; }
-        .btn-acc { background: none; border: none; cursor: pointer; color: #64748b; padding: 8px; transition: 0.3s; border-radius: 50%; display: flex; align-items:center; justify-content:center;}
-        .btn-acc i { transition: transform 0.3s ease; }
-        .btn-acc:hover { background: #f1f5f9; color: var(--cor-secundaria); }
-        .btn-acc.open i { transform: rotate(180deg); color: var(--cor-primaria); }
-        .drag-body { background: #f8fafc; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; padding: 0 20px; border-top: 1px solid transparent; }
-        .drag-body.open { max-height: 1000px; padding: 20px; border-top-color: #e2e8f0; }
-
-        .lista-adm-item { background:#f1f5f9; padding:12px 15px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:14px; border:1px solid #cbd5e1;}
-        .lista-acoes { display:flex; gap:10px; }
-        .btn-editar, .btn-excluir { background:none; border:none; cursor:pointer; font-size:18px; transition:transform 0.2s; }
-        .btn-editar { color:#0ea5e9; } .btn-excluir { color:#ef4444; }
-        .btn-editar:hover, .btn-excluir:hover { transform:scale(1.2); }
-
         footer { background: var(--cor-primaria); color: var(--text-on-primaria); padding: 60px 5%; text-align: center; border-top: 4px solid var(--cor-secundaria); }
-        .status-badge { padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform:uppercase; margin-right:10px; }
-        .status-publicado { background: #dcfce7; color: #166534; }
-        .status-rascunho { background: #e2e8f0; color: #475569; }
+        
+        /* ================= WIDGETS CHAT & WHATSAPP ================= */
+        .whatsapp-float { position: fixed; bottom: 30px; left: 30px; background: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; z-index: 999; text-decoration: none; box-shadow: 0 10px 25px rgba(37,211,102,0.3); display:none; transition: 0.3s; }
+        .whatsapp-float:hover { transform: scale(1.1); }
+        
+        .btn-chat-toggle { position: fixed; bottom: 30px; right: 30px; background: #0f172a; color: #ffffff; width: 65px; height: 65px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 30px; cursor: pointer; z-index: 999; border: none; box-shadow: 0 10px 25px rgba(0,0,0,0.3); display: none; transition: transform 0.3s, background-color 0.3s; animation: pulseChat 2s infinite; }
+        .btn-chat-toggle:hover { transform: scale(1.1); animation: none; background: var(--cor-secundaria);}
+        @keyframes pulseChat { 0% { box-shadow: 0 0 0 0 rgba(15, 23, 42, 0.4); } 70% { box-shadow: 0 0 0 15px rgba(15, 23, 42, 0); } 100% { box-shadow: 0 0 0 0 rgba(15, 23, 42, 0); } }
 
+        .chat-widget { position: fixed; bottom: 110px; right: 30px; width: 380px; background: white; border-radius: 16px; box-shadow: 0 20px 50px rgba(0,0,0,0.2); display: none; flex-direction: column; overflow: hidden; z-index: 998; border: 1px solid var(--border-color); transform: translateY(20px); opacity: 0; transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), opacity 0.3s; }
+        .chat-widget.active { transform: translateY(0); opacity: 1; }
+        
+        .chat-header { background: #0f172a; color: #ffffff; padding: 20px; display: flex; justify-content: space-between; align-items: center; border-bottom: 3px solid var(--cor-secundaria);}
+        .chat-header-info { display: flex; align-items: center; gap: 12px; }
+        .chat-avatar { width: 45px; height: 45px; background: var(--cor-secundaria); border-radius: 50%; display: flex; justify-content: center; align-items: center; font-size: 24px; color: white; border: 2px solid rgba(255,255,255,0.2);}
+        .chat-status { font-size: 12px; opacity: 0.9; display: flex; align-items: center; gap: 6px; font-weight: 500;}
+        .chat-status::before { content: ''; width: 8px; height: 8px; background: #22c55e; border-radius: 50%; display: inline-block; animation: blink 1.5s infinite; }
+        @keyframes blink { 50% { opacity: 0.4; } }
+        
+        .chat-body { padding: 20px; height: 420px; overflow-y: auto; background: #f8fafc; display: flex; flex-direction: column; gap: 14px; font-size: 14px; scroll-behavior: smooth;}
+        .chat-msg { padding: 14px 18px; border-radius: 14px; max-width: 85%; line-height: 1.5; animation: slideIn 0.3s ease; box-shadow: var(--shadow-sm);}
+        @keyframes slideIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .chat-msg.bot { background: white; color: #334155; border: 1px solid var(--border-color); align-self: flex-start; border-bottom-left-radius: 4px; }
+        .chat-msg.user { background: #0f172a; color: #ffffff; align-self: flex-end; border-bottom-right-radius: 4px; }
+        
+        .typing-indicator span { display: inline-block; width: 6px; height: 6px; background: #94a3b8; border-radius: 50%; margin: 0 2px; animation: typeBounce 1.4s infinite ease-in-out both; }
+        .typing-indicator span:nth-child(1) { animation-delay: -0.32s; }
+        .typing-indicator span:nth-child(2) { animation-delay: -0.16s; }
+        @keyframes typeBounce { 0%, 80%, 100% { transform: scale(0); } 40% { transform: scale(1); } }
+
+        .chat-option-btn { background: white; color: #0f172a; border: 1px solid #cbd5e1; padding: 12px 16px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; text-align: left; transition: transform 0.2s, background-color 0.2s, border-color 0.2s; margin-top: 5px; width: 100%; box-shadow: var(--shadow-sm);}
+        .chat-option-btn:hover { background: #f1f5f9; color: var(--cor-secundaria); border-color: var(--cor-secundaria); transform:translateX(5px);}
+        
+        .chat-input-area { display: flex; border-top: 1px solid var(--border-color); padding: 15px; background: white; align-items: center;}
+        .chat-input-area input { flex: 1; padding: 14px 16px; border: 1px solid #cbd5e1; border-radius: 8px; outline: none; font-size: 14px; transition: border-color 0.3s; background: #f8fafc; color: #334155;}
+        .chat-input-area input:focus { border-color: var(--cor-secundaria); background: white;}
+        .chat-input-area button { background: #0f172a; color: #ffffff; border: none; width: 48px; height: 48px; border-radius: 8px; margin-left: 10px; cursor: pointer; transition: background-color 0.2s; display:flex; align-items:center; justify-content:center; font-size: 20px;}
+        .chat-input-area button:hover { background: var(--cor-secundaria); }
+
+        /* ================= MODAL LOGIN ================= */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(15, 23, 42, 0.85); backdrop-filter: blur(10px); z-index: 9999; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s; }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .modal-content { background: white; padding: 50px; border-radius: 20px; width: 100%; max-width: 450px; text-align: center; position: relative; transform: translateY(-30px); transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1); box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);}
+        .modal-overlay.active .modal-content { transform: translateY(0); }
+        .close-modal { position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 24px; color: #94a3b8; cursor: pointer; transition: color 0.2s;}
+        .close-modal:hover { color: #ef4444; }
+
+        /* ================= PAINEL CMS CLIENTE ================= */
+        #painel-admin-cliente { display: none; background: #f1f5f9; min-height: 100vh; padding: 40px 5% 60px 5%; }
+        .admin-wrapper { max-width: 1100px; margin: 0 auto; }
+        
+        .admin-header-card { background: linear-gradient(135deg, #0f172a, #1e293b); color: #ffffff; border-radius: 16px; padding: 35px 40px; display: flex; justify-content: space-between; align-items: center; box-shadow: var(--shadow-md); margin-bottom: 30px; border-bottom: 4px solid var(--cor-secundaria);}
+        .admin-header-card h2 { font-size: 28px; font-weight: 900; margin-bottom: 5px; display: flex; align-items: center; gap: 10px; letter-spacing: -0.5px;}
+        .admin-header-card p { color: #cbd5e1; font-size: 15px; }
+
+        .cms-nav-pills { display: flex; background: #e2e8f0; padding: 6px; border-radius: 12px; gap: 5px; margin-bottom: 30px; overflow-x: auto; max-width: 100%; }
+        .cms-tab-btn { background: transparent; border: none; font-weight: 700; color: #475569; padding: 12px 24px; cursor: pointer; border-radius: 8px; transition: background-color 0.2s, color 0.2s, box-shadow 0.2s; white-space: nowrap; font-size: 14px; display: none; align-items: center; gap: 8px; }
+        .cms-tab-btn.active-tab { display: flex; }
+        .cms-tab-btn:hover { color: #0f172a; }
+        .cms-tab-btn.active { background: white; color: #0f172a; box-shadow: 0 2px 10px rgba(0,0,0,0.05); }
+        
+        .cms-tab-content { display: none; }
+        .cms-tab-content.active { display: block; animation: fadein 0.4s ease-out; }
+        @keyframes fadein { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* ================= FORMULÁRIOS ESTILO SAAS (CMS) ================= */
+        .form-tech { background: var(--cor-card); padding: 40px; border-radius: 16px; box-shadow: var(--shadow-md); border-top: 4px solid var(--cor-secundaria); display: flex; flex-direction: column; gap: 20px; border-left: 1px solid var(--border-color); border-right: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color);}
+        
+        .form-group { display: flex; flex-direction: column; gap: 8px; margin-bottom: 10px;}
+        .form-group label { display: flex; align-items: center; gap: 8px; color: #475569; font-weight: 800; font-size: 13px; }
+        .form-group label i { color: var(--cor-secundaria); font-size: 16px;}
+        
+        .form-group input[type="text"], .form-group input[type="number"], .form-group input[type="email"], .form-group textarea, .form-group select { 
+            width: 100%; padding: 14px 18px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 15px; background: #ffffff; color: #0f172a; outline: none; transition: border-color 0.3s, box-shadow 0.3s; box-shadow: inset 0 1px 2px rgba(0,0,0,0.01);
+        }
+        .form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--cor-secundaria); box-shadow: 0 0 0 4px var(--cor-secundaria-light); background: #ffffff;}
+        
+        /* Dropzone para Imagens */
+        .form-group input[type="file"] {
+            padding: 12px !important;
+            background: #f8fafc !important;
+            border: 2px dashed #cbd5e1 !important;
+            border-radius: 10px !important;
+            color: #475569;
+            font-size: 14px;
+            cursor: pointer;
+            width: 100%;
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+        .form-group input[type="file"]:hover { border-color: var(--cor-secundaria) !important; background: #f0f9ff !important; }
+        .form-group input[type="file"]::file-selector-button {
+            background: var(--cor-primaria); color: white; border: none; padding: 8px 16px; border-radius: 6px; font-weight: 700; cursor: pointer; margin-right: 15px; transition: background-color 0.2s;
+        }
+        .form-group input[type="file"]::file-selector-button:hover { background: var(--cor-secundaria); }
+
+        /* SPLIT VIEW */
+        .content-manager-grid { display: grid; grid-template-columns: 420px 1fr; gap: 30px; align-items: start; }
+        .admin-box { background: white; padding: 30px 35px; border-radius: 16px; box-shadow: var(--shadow-sm); margin-bottom: 30px; border: 1px solid var(--border-color); }
+        .admin-box-title { display: flex; align-items: center; justify-content: space-between; padding-bottom: 15px; border-bottom: 1px solid #f1f5f9; margin-bottom: 25px; }
+        .admin-box-title h3 { font-size: 18px; color: #0f172a; display: flex; align-items: center; gap: 8px; font-weight: 800;}
+        .form-section-title { font-size: 16px; color: var(--cor-primaria); font-weight: 800; padding-bottom: 12px; border-bottom: 2px solid #f1f5f9; margin-bottom: 20px; display: flex; align-items: center; gap: 8px;}
+
+        /* LISTAS ADMIN */
+        .admin-list-container { background: #ffffff; border-radius: 12px; border: 1px solid var(--border-color); box-shadow: var(--shadow-sm); padding: 15px; max-height: 550px; overflow-y: auto;}
+        .lista-adm-item { background: #f8fafc; border: 1px solid var(--border-color); border-left: 4px solid var(--cor-secundaria); border-radius: 10px; padding: 16px 20px; margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center; font-size: 14px; transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s, background-color 0.2s; }
+        .lista-adm-item:hover { box-shadow: var(--shadow-md); transform: translateX(4px); border-color: #cbd5e1; background: #ffffff;}
+        .lista-acoes { display: flex; gap: 8px; }
+        .btn-editar, .btn-excluir, .btn-approve { background: #ffffff; border: 1px solid #e2e8f0; cursor: pointer; font-size: 18px; width: 36px; height: 36px; border-radius: 8px; display: flex; align-items: center; justify-content: center; transition: background-color 0.2s, color 0.2s, border-color 0.2s; }
+        .btn-editar { color: #0ea5e9; } .btn-excluir { color: #ef4444; } .btn-approve { color: #10b981; }
+        .btn-editar:hover { background: #0ea5e9; color: white; border-color: #0ea5e9;} .btn-excluir:hover { background: #ef4444; color: white; border-color:#ef4444;} .btn-approve:hover { background: #10b981; color: white; border-color:#10b981;}
+
+        /* INBOX CARDS */
+        .inbox-msg-card { background: #ffffff; padding: 24px; border-radius: 12px; border: 1px solid var(--border-color); margin-bottom: 15px; box-shadow: var(--shadow-sm); transition: box-shadow 0.2s; border-left: 4px solid #0f172a; }
+        .inbox-msg-card:hover { box-shadow: var(--shadow-md); }
+        .inbox-msg-card.ouvidoria { border-left-color: #e11d48; background: #fff1f2; border-color: #fecdd3; }
+        .inbox-msg-header { display: flex; flex-direction: column; margin-bottom: 12px; }
+        .inbox-msg-header .nome { font-weight: 800; color: #0f172a; font-size: 15px; }
+        .inbox-msg-card.ouvidoria .nome { color: #e11d48; display: flex; align-items: center; gap: 8px;}
+        .inbox-msg-header .email { color: var(--cor-secundaria); font-size: 14px; font-weight: 600;}
+        .inbox-msg-header .data { color: #94a3b8; font-size: 12px; margin-top: 4px; font-weight: 500;}
+        .inbox-msg-body { font-size: 14px; color: var(--cor-texto); line-height: 1.6; background: #f8fafc; padding: 16px; border-radius: 10px; border: 1px solid #e2e8f0; margin-top: 5px;}
+        .inbox-msg-card.ouvidoria .inbox-msg-body { background: white; border-color: #fecdd3; color: #881337; }
+
+        /* BUILDER CMS */
+        .drag-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-top: 10px; }
+        .drag-item { background: #fff; border: 1px solid var(--border-color); border-radius: 10px; color: #0f172a; display: flex; flex-direction: column; transition: border-color 0.2s, box-shadow 0.2s; overflow: hidden; box-shadow: var(--shadow-sm);}
+        .drag-item.drag-over { border-top: 3px solid var(--cor-secundaria); }
+        .drag-item.dragging-item { opacity: 0.4; }
+        .drag-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; font-weight: 700; font-size: 15px; background: white; cursor: default; }
+        .drag-handle { cursor: grab; font-size: 24px; color: #cbd5e1; margin-right: 12px; transition: color 0.2s; padding: 5px;}
+        .drag-handle:hover { color: var(--cor-secundaria); }
+        .drag-handle:active { cursor: grabbing; color: var(--cor-secundaria); }
+        .btn-acc { background: #f8fafc; border: 1px solid #e2e8f0; cursor: pointer; color: #64748b; width: 32px; height: 32px; transition: background-color 0.3s, color 0.3s; border-radius: 8px; display: flex; align-items:center; justify-content:center;}
+        .btn-acc i { transition: transform 0.3s ease; font-size: 18px;}
+        .btn-acc:hover { background: #e2e8f0; color: var(--cor-primaria); }
+        .btn-acc.open i { transform: rotate(180deg); color: var(--cor-primaria); }
+        .drag-body { background: #f8fafc; max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out, padding 0.3s ease; padding: 0 20px; border-top: 1px solid transparent; }
+        .drag-body.open { max-height: 1500px; padding: 20px; border-top-color: #e2e8f0; }
+
+        .status-badge { padding: 4px 8px; border-radius: 6px; font-size: 11px; font-weight: 800; text-transform:uppercase; margin-right:10px; letter-spacing: 0.5px;}
+        .status-publicado { background: #dcfce7; color: #166534; }
+        .status-rascunho { background: #f1f5f9; color: #475569; }
+        .status-pendente { background: #fef9c3; color: #854d0e; }
+        .status-reprovado { background: #fee2e2; color: #9f1239; }
+
+        @media (max-width: 1024px) {
+            .std-card { flex: 0 0 calc(50% - 12px); }
+            .cover-card { flex: 0 0 75%; }
+            .content-manager-grid { grid-template-columns: 1fr; }
+        }
         @media (max-width: 900px) {
             .section-grid { grid-template-columns: 1fr; }
-            .menu-toggle { display: block; }
-            nav { position: absolute; top: 75px; left: 0; width: 100%; background: white; flex-direction: column; padding: 20px; box-shadow: 0 15px 30px rgba(0,0,0,0.1); transform: translateY(-150%); opacity: 0; pointer-events: none; transition: 0.3s; border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; }
-            nav.mobile-menu-active { transform: translateY(0); opacity: 1; pointer-events: all; }
-            nav a.active-mod { display: block; width: 100%; text-align: center; padding: 15px; border-bottom: 1px solid #f1f5f9; }
+            .admin-header-card { flex-direction: column; text-align: center; gap: 20px; padding: 30px 20px; }
+            .chat-widget { width: calc(100% - 40px); right: 20px; bottom: 100px; }
+            .cms-nav-pills { flex-wrap: wrap; }
+        }
+        @media (max-width: 768px) {
+            .hero-title { font-size: 32px; }
+            .std-card, .cover-card { flex: 0 0 85%; }
+            .carousel-arrow { display: none !important; }
         }
     </style>
 </head>
 <body>
 
+    <!-- OVERLAY E MODAL DE LOGIN -->
+    <div class="nav-overlay" id="nav-overlay" onclick="fecharMenuMobile()"></div>
+
     <div class="modal-overlay" id="modal-login">
         <div class="modal-content">
-            <button class="close-modal" onclick="fecharModalLogin()"><i class="ph ph-x"></i></button>
-            <div style="width: 70px; height: 70px; background: rgba(14,165,233,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto;">
-                <i class="ph ph-shield-check" style="font-size: 36px; color: var(--cor-secundaria);"></i>
+            <button class="close-modal" onclick="fecharModalLogin()"><i class="ph-bold ph-x"></i></button>
+            <div style="width: 80px; height: 80px; background: var(--cor-secundaria-light); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto;">
+                <i class="ph-fill ph-shield-check" style="font-size: 40px; color: var(--cor-secundaria);"></i>
             </div>
             <h3 style="color: var(--cor-primaria); font-size: 24px; font-weight: 900; margin-bottom: 10px;">Acesso Corporativo</h3>
-            <p style="font-size: 15px; color: var(--cor-texto-claro); margin-bottom: 30px;">Autentique-se com sua senha segura para acessar as áreas exclusivas.</p>
-            <form class="form-tech" onsubmit="fazerLoginCliente(event)" style="padding: 0; background: transparent; border: none; box-shadow:none;">
-                <input type="password" id="senha-cliente-modal" placeholder="Senha do Sistema" style="text-align: center; letter-spacing: 2px;" required>
-                <button type="submit" style="width: 100%; margin-top: 5px;" class="btn-primario" id="btn-login-submit">Entrar no Sistema</button>
+            <p style="font-size: 15px; color: var(--cor-texto-claro); margin-bottom: 30px;">Autentique-se para gerenciar o ecossistema.</p>
+            <form onsubmit="fazerLoginCliente(event)" class="form-tech" style="padding: 0; background: transparent; border: none; box-shadow:none; display: flex; flex-direction: column; gap: 15px;">
+                <input type="password" id="senha-cliente-modal" placeholder="Senha do Sistema" style="width: 100%; padding: 16px; border: 1px solid #cbd5e1; border-radius: 10px; text-align: center; letter-spacing: 2px; font-size: 16px; outline: none; transition: border-color 0.3s; color:#0f172a;" required onfocus="this.style.borderColor='var(--cor-secundaria)'" onblur="this.style.borderColor='#cbd5e1'">
+                <button type="submit" style="width: 100%; justify-content: center; padding: 16px;" class="btn-primary" id="btn-login-submit">Acessar Workspace</button>
             </form>
         </div>
     </div>
 
-    <header>
+    <!-- NAVBAR PÚBLICA -->
+    <header id="header-public">
         <div class="logo-area">
             <img id="logo-header" alt="Logo" style="display:none;">
             <span id="view-nome">Corporate</span>
         </div>
-        <button class="menu-toggle" onclick="toggleMenu()"><i class="ph ph-list"></i></button>
-        <nav id="nav-menu">
-            <a href="#sobre" id="menu-sobre" class="active-mod">A Empresa</a>
-            <a href="#bloco-mod_servicos" id="menu-mod_servicos">Soluções</a>
-            <a href="#portfolio" id="menu-portfolio" class="active-mod">Portfólio</a>
-            <a href="#bloco-mod_noticias" id="menu-mod_noticias">Mídia</a>
-            <a href="#bloco-mod_transparencia" id="menu-mod_transparencia">Transparência</a>
-            <a href="#bloco-mod_trabalhe_conosco" id="menu-mod_trabalhe_conosco">Carreiras</a>
-            <a href="#bloco-mod_ouvidoria" id="menu-mod_ouvidoria">Ouvidoria</a>
-            <a href="#bloco-mod_nps" id="menu-mod_nps">Avaliações</a>
-            <a href="#contato" id="menu-contato" class="active-mod">Contato</a>
+        
+        <!-- O MENU HAMBÚRGUER (SEMPRE VISÍVEL) -->
+        <button class="menu-toggle" onclick="toggleMenu()"><i class="ph-bold ph-list"></i></button>
+        
+        <!-- SIDEBAR DE NAVEGAÇÃO OFF-CANVAS -->
+        <nav id="nav-menu" class="nav-links">
+            <div style="font-size: 12px; font-weight: 800; color: #94a3b8; text-transform: uppercase; letter-spacing: 1px; margin-bottom: 10px; width: 100%; padding-bottom: 10px;">Navegação do Site</div>
             
-            <a href="#" id="btn-login-menu" class="btn-login-menu" onclick="abrirModalLogin(); toggleMenu();" style="display:none;"><i class="ph ph-user"></i> Acesso Corporativo</a>
-            <button id="btn-meu-painel" onclick="alternarPainelAdmin(); toggleMenu();" style="display:none; background: var(--cor-secundaria); color: white; border: none; border-radius: 6px; padding: 10px 20px; font-weight: 700; cursor: pointer;"><i class="ph ph-squares-four"></i> Meu Painel</button>
+            <a href="#sobre" id="menu-sobre" class="active-mod" onclick="fecharMenuMobile()">A Empresa</a>
+            <a href="#bloco-mod_servicos" id="menu-mod_servicos" onclick="fecharMenuMobile()">Soluções</a>
+            <a href="#portfolio" id="menu-portfolio" class="active-mod" onclick="fecharMenuMobile()">Portfólio</a>
+            <a href="#bloco-mod_noticias" id="menu-mod_noticias" onclick="fecharMenuMobile()">Mídia</a>
+            <a href="#bloco-mod_transparencia" id="menu-mod_transparencia" onclick="fecharMenuMobile()">Transparência</a>
+            <a href="#bloco-mod_trabalhe_conosco" id="menu-mod_trabalhe_conosco" onclick="fecharMenuMobile()">Carreiras</a>
+            <a href="#bloco-mod_ouvidoria" id="menu-mod_ouvidoria" onclick="fecharMenuMobile()">Ouvidoria</a>
+            <a href="#bloco-mod_nps" id="menu-mod_nps" onclick="fecharMenuMobile()">Avaliações</a>
+            <a href="#contato" id="menu-contato" class="active-mod" onclick="fecharMenuMobile()">Contato</a>
+            
+            <div class="nav-btn-container">
+                <button id="btn-login-menu" class="btn-outline" onclick="abrirModalLogin(); fecharMenuMobile();" style="display:none;"><i class="ph-bold ph-user"></i> Acesso Restrito</button>
+                <button id="btn-meu-painel" class="btn-primary" onclick="alternarPainelAdmin(); fecharMenuMobile();" style="display:none;"><i class="ph-bold ph-squares-four"></i> Painel Admin</button>
+            </div>
         </nav>
     </header>
 
+    <!-- NAVBAR CMS (EXCLUSIVA ÁREA LOGADA) -->
+    <header id="header-cms">
+        <div class="cms-logo">
+            <i class="ph-fill ph-squares-four"></i> Painel <span>CMS</span>
+        </div>
+        <div style="display: flex; gap: 15px; align-items: center;">
+            <button class="btn-cms-voltar" onclick="alternarPainelAdmin()"><i class="ph-bold ph-arrow-left"></i> Voltar ao Site</button>
+            <button class="btn-primary" style="background: #ef4444; color: white; box-shadow:none; padding: 10px 20px; font-size: 14px; margin:0;" onclick="fazerLogout()"><i class="ph-bold ph-sign-out"></i> Encerrar Sessão</button>
+        </div>
+    </header>
+
+    <!-- ================= SITE PÚBLICO ================= -->
     <div id="site-publico">
-        <section class="hero-carousel" id="hero-principal">
-            <div id="hero-bg-slider" class="hero-bg-slider"></div>
-            <div class="hero-overlay"></div>
-            <div class="hero-inner reveal">
-                <div class="hero-copy">
-                    <span class="hero-slogan" id="view-slogan">Conectando o Futuro</span>
-                    <h1 id="view-titulo">Soluções Avançadas em Tecnologia</h1>
-                    <div class="hero-actions">
-                        <a href="#contato" class="btn-cta">Solicitar Consultoria <i class="ph ph-caret-right"></i></a>
-                    </div>
-                </div>
+        <section class="hero-carousel-container" id="hero-principal">
+            <div id="hero-slides-wrapper" style="width: 100%; height: 100%;">
+                <!-- Slides injetados dinamicamente via JS -->
             </div>
+            <div class="hero-indicators" id="hero-indicators"></div>
         </section>
 
         <div class="container" id="main-container-blocks">
             
-            <div class="card-secao reveal active-mod" id="sobre" data-id="sobre">
+            <div class="card-secao reveal active-mod" id="bloco-sobre" data-id="sobre">
                 <div class="section-header">
-                    <h2><i class="ph ph-buildings"></i> <span id="title-sobre">Quem Somos</span></h2>
+                    <h2><i class="ph-fill ph-buildings"></i> <span id="title-sobre">Quem Somos</span></h2>
                 </div>
-                <div class="card-solucao" style="padding:50px;">
-                    <p id="sub-sobre" style="font-size:18px;">Atuamos nos maiores projetos corporativos.</p>
+                <div style="background: white; padding: 40px; border-radius: 16px; box-shadow: var(--shadow-sm); border: 1px solid var(--border-color);">
+                    <p id="sub-sobre" style="font-size:18px; color: var(--cor-texto); line-height: 1.8;">Atuamos nos maiores projetos corporativos.</p>
                 </div>
             </div>
 
-            <div class="card-secao reveal" id="bloco-mod_servicos" data-id="mod_servicos" style="background: transparent; box-shadow: none; border:none; padding:0;">
+            <!-- CARROSSEL INTELIGENTE NOSSAS SOLUÇÕES -->
+            <div class="card-secao reveal" id="bloco-mod_servicos" data-id="mod_servicos">
                 <div class="section-header">
-                    <h2><i class="ph ph-cpu"></i> <span id="title-mod_servicos">Nossas Soluções</span></h2>
+                    <h2><i class="ph-fill ph-cpu"></i> <span id="title-mod_servicos">Nossas Soluções</span></h2>
                     <p id="sub-mod_servicos">Arquitetura de rede e outsourcing de TI.</p>
                 </div>
-                <div class="grid-servicos" id="lista-servicos-publicos"></div>
+                <div class="smart-carousel" id="carousel-servicos">
+                    <div class="carousel-arrow left"><i class="ph-bold ph-caret-left"></i></div>
+                    <div class="carousel-track" id="lista-servicos-publicos"></div>
+                    <div class="carousel-arrow right"><i class="ph-bold ph-caret-right"></i></div>
+                </div>
             </div>
 
-            <div class="card-secao reveal active-mod" id="portfolio" data-id="portfolio">
+            <div class="card-secao reveal active-mod" id="bloco-portfolio" data-id="portfolio">
                 <div class="section-header">
-                    <h2><i class="ph ph-file-pdf"></i> <span id="title-portfolio">Material Institucional</span></h2>
+                    <h2><i class="ph-fill ph-file-pdf"></i> <span id="title-portfolio">Material Institucional</span></h2>
                     <p id="sub-portfolio">Conheça nossos serviços de Assessment e Gerenciamento.</p>
                 </div>
-                <a id="link-pdf-download" style="display:none;" download="documento.pdf" class="btn-pdf-download">
-                    <i class="ph ph-download-simple" style="font-size: 24px;"></i> <span id="view-pdf-nome">Download Portfólio</span>
+                <a id="link-pdf-download" style="display:none;" download="documento.pdf" class="btn-primary" style="padding: 16px 32px; font-size: 16px; width: fit-content; margin-top:0;">
+                    <i class="ph-bold ph-download-simple" style="font-size: 24px;"></i> <span id="view-pdf-nome">Download Portfólio</span>
                 </a>
             </div>
 
+            <!-- CARROSSEL COVERFLOW HUB DE MÍDIA -->
             <div class="card-secao reveal" id="bloco-mod_noticias" data-id="mod_noticias">
                 <div class="section-header">
-                    <h2><i class="ph ph-newspaper"></i> <span id="title-mod_noticias">Hub de Mídia</span></h2>
+                    <h2><i class="ph-fill ph-newspaper"></i> <span id="title-mod_noticias">Hub de Mídia</span></h2>
                     <p id="sub-mod_noticias" style="display:none;"></p>
                 </div>
-                <div id="view-lista-noticias" class="noticias-wrapper"></div>
+                <div class="smart-carousel" id="carousel-midia">
+                    <div class="carousel-arrow left"><i class="ph-bold ph-caret-left"></i></div>
+                    <div class="carousel-track" id="view-lista-noticias"></div>
+                    <div class="carousel-arrow right"><i class="ph-bold ph-caret-right"></i></div>
+                </div>
             </div>
 
             <div class="card-secao reveal" id="bloco-mod_transparencia" data-id="mod_transparencia">
                 <div class="section-header">
-                    <h2><i class="ph ph-chart-bar"></i> <span id="title-mod_transparencia">Portal de Transparência</span></h2>
+                    <h2><i class="ph-fill ph-chart-bar"></i> <span id="title-mod_transparencia">Portal de Transparência</span></h2>
                     <p id="sub-mod_transparencia">Acesso irrestrito a relatórios públicos.</p>
                 </div>
                 <div class="grid-docs" id="lista-transparencia"></div>
@@ -272,42 +463,42 @@
 
             <div class="card-secao reveal" id="bloco-mod_trabalhe_conosco" data-id="mod_trabalhe_conosco">
                 <div class="section-header">
-                    <h2><i class="ph ph-briefcase"></i> <span id="title-mod_trabalhe_conosco">Carreiras</span></h2>
+                    <h2><i class="ph-fill ph-briefcase"></i> <span id="title-mod_trabalhe_conosco">Carreiras</span></h2>
                     <p id="sub-mod_trabalhe_conosco">Envie seu currículo para nosso banco de talentos.</p>
                 </div>
                 <div class="section-grid">
                     <form class="form-tech" onsubmit="enviarCurriculo(event)">
-                        <h3 style="color:var(--cor-primaria);">Envie seu Perfil</h3>
-                        <input type="text" id="rh-nome" placeholder="Nome Completo" required>
-                        <input type="email" id="rh-email" placeholder="E-mail profissional" required>
-                        <textarea id="rh-msg" placeholder="Link do LinkedIn ou resumo..." required style="height: 100px;"></textarea>
-                        <button type="submit" class="btn-primario"><i class="ph ph-paper-plane-tilt"></i> Enviar Candidatura</button>
+                        <h3 style="color:var(--cor-primaria); font-weight:800;">Envie seu Perfil</h3>
+                        <div class="form-group"><input type="text" id="rh-nome" placeholder="Nome Completo" required></div>
+                        <div class="form-group"><input type="email" id="rh-email" placeholder="E-mail profissional" required></div>
+                        <div class="form-group"><textarea id="rh-msg" placeholder="Link do LinkedIn ou breve resumo..." required style="height: 100px; resize:vertical;"></textarea></div>
+                        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top:0;"><i class="ph-bold ph-paper-plane-tilt"></i> Enviar Candidatura</button>
                     </form>
-                    <div><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" style="width:100%; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.1);" alt="Equipe"></div>
+                    <div><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" style="width:100%; border-radius:16px; box-shadow:var(--shadow-md);" alt="Equipe" loading="lazy"></div>
                 </div>
             </div>
 
             <div class="card-secao reveal" id="bloco-mod_ouvidoria" data-id="mod_ouvidoria">
                 <div class="section-header">
-                    <h2><i class="ph ph-shield-check"></i> <span id="title-mod_ouvidoria">Ouvidoria</span></h2>
+                    <h2><i class="ph-fill ph-shield-check"></i> <span id="title-mod_ouvidoria">Ouvidoria Segura</span></h2>
                     <p id="sub-mod_ouvidoria">Canal direto, seguro e estritamente confidencial.</p>
                 </div>
-                <form class="form-tech" onsubmit="enviarOuvidoria(event)" style="max-width: 800px; border-top-color: #ef4444;">
-                    <textarea id="ouvidoria-msg" placeholder="Descreva sua denúncia de forma anônima e segura..." required style="height:150px;"></textarea>
-                    <button type="submit" style="background:#0f172a; color:white;"><i class="ph ph-lock-key"></i> Enviar Relato</button>
+                <form class="form-tech" onsubmit="enviarOuvidoria(event)" style="max-width: 800px; border-top-color: #e11d48;">
+                    <div class="form-group"><textarea id="ouvidoria-msg" placeholder="Descreva sua denúncia de forma anônima e segura..." required style="height:150px; resize:vertical;"></textarea></div>
+                    <button type="submit" class="btn-primary" style="background:#e11d48; width: 100%; justify-content: center; box-shadow: none; margin-top:0;"><i class="ph-bold ph-lock-key"></i> Enviar Relato Anônimo</button>
                 </form>
             </div>
 
             <div class="card-secao reveal" id="bloco-mod_nps" data-id="mod_nps">
                 <div class="section-header">
-                    <h2><i class="ph ph-star"></i> <span id="title-mod_nps">Avaliações de Clientes</span></h2>
+                    <h2><i class="ph-fill ph-star"></i> <span id="title-mod_nps">Avaliações de Clientes</span></h2>
                     <p id="sub-mod_nps">A opinião dos nossos parceiros é o nosso maior ativo.</p>
                 </div>
                 <div class="section-grid">
                     <div id="lista-avaliacoes" class="avaliacoes-grid" style="max-height: 500px; overflow-y: auto; padding-right:10px;"></div>
                     <div>
                         <form class="form-tech" onsubmit="enviarNPS(event)">
-                            <h3 style="color:var(--cor-primaria); text-align:center;">Avalie nossa solução</h3>
+                            <h3 style="color:var(--cor-primaria); text-align:center; font-weight:800;">Avalie nossa solução</h3>
                             <div class="rating" style="justify-content: center; margin: 10px 0;">
                                 <input type="radio" id="star5" name="rating" value="5" required><label for="star5" class="ph-fill ph-star"></label>
                                 <input type="radio" id="star4" name="rating" value="4"><label for="star4" class="ph-fill ph-star"></label>
@@ -315,44 +506,44 @@
                                 <input type="radio" id="star2" name="rating" value="2"><label for="star2" class="ph-fill ph-star"></label>
                                 <input type="radio" id="star1" name="rating" value="1"><label for="star1" class="ph-fill ph-star"></label>
                             </div>
-                            <input type="file" id="nps-foto" accept="image/*" title="Sua foto (opcional)">
-                            <input type="text" id="nps-nome" placeholder="Seu nome ou empresa" required>
-                            <textarea id="nps-comentario" placeholder="Deixe seu depoimento..." required style="height: 100px;"></textarea>
-                            <button type="submit" class="btn-primario">Publicar Avaliação</button>
+                            <div class="form-group"><input type="file" id="nps-foto" accept="image/*" title="Sua foto (opcional)" style="background: white;"></div>
+                            <div class="form-group"><input type="text" id="nps-nome" placeholder="Seu nome ou empresa" required></div>
+                            <div class="form-group"><textarea id="nps-comentario" placeholder="Deixe seu depoimento..." required style="height: 100px; resize:vertical;"></textarea></div>
+                            <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top:0;">Publicar Avaliação</button>
                         </form>
                     </div>
                 </div>
             </div>
 
-            <div class="card-secao reveal active-mod" id="contato" data-id="contato">
+            <div class="card-secao reveal active-mod" id="bloco-contato" data-id="contato">
                 <div class="section-header">
-                    <h2><i class="ph ph-envelope-simple"></i> <span id="title-contato">Central de Contato</span></h2>
+                    <h2><i class="ph-fill ph-envelope-simple"></i> <span id="title-contato">Central de Contato</span></h2>
                     <p id="sub-contato">Estamos prontos para entender as necessidades do seu negócio.</p>
                 </div>
                 <div class="section-grid">
                     <div>
-                        <div style="background: white; padding: 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid #f1f5f9;">
-                            <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 30px;">
-                                <div style="width: 60px; height: 60px; background: rgba(14,165,233,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--cor-secundaria); font-size: 28px;"><i class="ph ph-phone"></i></div>
-                                <div>
-                                    <span style="display: block; font-size: 13px; color: #64748b; font-weight: 700; text-transform: uppercase;">Atendimento</span>
-                                    <strong id="view-telefone" style="font-size: 22px; color: var(--cor-primaria);">(00) 0000-0000</strong>
+                        <div class="contact-info-box">
+                            <div class="contact-item">
+                                <div class="contact-icon"><i class="ph-fill ph-phone"></i></div>
+                                <div class="contact-text">
+                                    <span>Atendimento</span>
+                                    <strong id="view-telefone">(00) 0000-0000</strong>
                                 </div>
                             </div>
-                            <div style="display: flex; align-items: center; gap: 20px;">
-                                <div style="width: 60px; height: 60px; background: rgba(14,165,233,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--cor-secundaria); font-size: 28px;"><i class="ph ph-envelope"></i></div>
-                                <div>
-                                    <span style="display: block; font-size: 13px; color: #64748b; font-weight: 700; text-transform: uppercase;">E-mail Eletrônico</span>
-                                    <span id="view-email-text" style="font-size: 18px; color: var(--cor-primaria); font-weight: 600;">contato@empresa.com</span>
+                            <div class="contact-item" style="margin-bottom:0;">
+                                <div class="contact-icon"><i class="ph-fill ph-envelope"></i></div>
+                                <div class="contact-text">
+                                    <span>E-mail Corporativo</span>
+                                    <strong id="view-email-text">contato@empresa.com</strong>
                                 </div>
                             </div>
                         </div>
                     </div>
                     <form class="form-tech" onsubmit="enviarContatoSite(event, '[COMERCIAL]')">
-                        <input type="text" id="ct-nome" placeholder="Seu nome completo" required>
-                        <input type="email" id="ct-email" placeholder="E-mail corporativo" required>
-                        <textarea id="ct-msg" placeholder="Descreva sua necessidade de projeto..." required style="height: 120px;"></textarea>
-                        <button type="submit" class="btn-primario">Enviar Mensagem</button>
+                        <div class="form-group"><input type="text" id="ct-nome" placeholder="Seu nome completo" required></div>
+                        <div class="form-group"><input type="email" id="ct-email" placeholder="E-mail corporativo" required></div>
+                        <div class="form-group"><textarea id="ct-msg" placeholder="Descreva sua necessidade de projeto..." required style="height: 120px; resize:vertical;"></textarea></div>
+                        <button type="submit" class="btn-primary" style="width: 100%; justify-content: center; margin-top:0;"><i class="ph-bold ph-paper-plane-right"></i> Enviar Mensagem</button>
                     </form>
                 </div>
             </div>
@@ -360,111 +551,216 @@
         <footer>
             <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 15px;">
                 <h3 style="color:var(--text-on-primaria); font-weight:900; letter-spacing:1px; font-size:24px;" id="footer-nome">EMPRESA</h3>
-                <p style="color:var(--text-on-primaria); opacity:0.8;">Todos os direitos reservados à corporação &copy; 2026.</p>
+                <p style="color:var(--text-on-primaria); opacity:0.8;">Todos os direitos reservados &copy; 2026.</p>
             </div>
         </footer>
     </div>
 
-    <!-- WIDGETS CHAT IA -->
-    <a id="whatsapp-float-btn" href="#" target="_blank" class="whatsapp-float"><i class="ph ph-whatsapp-logo"></i></a>
-    <button id="btn-chat-toggle" class="btn-chat-toggle" onclick="toggleChat()"><i class="ph ph-chat-teardrop-text"></i></button>
+    <!-- ================= WIDGETS CHAT & WHATSAPP ================= -->
+    <a id="whatsapp-float-btn" href="#" target="_blank" class="whatsapp-float"><i class="ph-fill ph-whatsapp-logo"></i></a>
+    <button id="btn-chat-toggle" class="btn-chat-toggle" onclick="toggleChat()"><i class="ph-fill ph-chat-centered-text"></i></button>
+    
     <div id="chat-widget" class="chat-widget">
-        <div class="chat-header"><span>Assistente de IA</span><button onclick="toggleChat()" style="background:none;border:none;color:inherit;cursor:pointer;font-size:20px;"><i class="ph ph-x"></i></button></div>
+        <div class="chat-header">
+            <div class="chat-header-info">
+                <div class="chat-avatar"><i class="ph-fill ph-robot"></i></div>
+                <div>
+                    <strong id="chat-bot-name">Assistente IA</strong>
+                    <div class="chat-status">Online</div>
+                </div>
+            </div>
+            <button onclick="toggleChat()" style="background:none;border:none;color:inherit;cursor:pointer;font-size:20px; transition:color 0.2s;"><i class="ph-bold ph-x"></i></button>
+        </div>
         <div id="chat-body" class="chat-body"></div>
         <div class="chat-input-area">
             <input type="text" id="chat-input" placeholder="Digite uma opção..." onkeypress="if(event.key === 'Enter') enviarRespostaChat()">
-            <button onclick="enviarRespostaChat()"><i class="ph-fill ph-paper-plane-right"></i></button>
+            <button onclick="enviarRespostaChat()"><i class="ph-bold ph-paper-plane-right"></i></button>
         </div>
     </div>
 
-    <!-- PAINEL CMS CLIENTE (DASHBOARD CORPORATIVO) -->
+    <!-- ================= PAINEL CMS CLIENTE (ÁREA LOGADA) ================= -->
     <div id="painel-admin-cliente">
         <div class="admin-wrapper">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; background: white; padding: 25px 35px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid #e2e8f0;">
+            
+            <div class="admin-header-card">
                 <div>
-                    <h2 style="color: var(--cor-primaria); font-size: 26px; font-weight: 900; margin-bottom: 5px;"><i class="ph ph-squares-four" style="color: var(--cor-secundaria);"></i> Dashboard Administrativo</h2>
-                    <p style="color: #64748b; font-size: 14px;">Bem-vindo à área corporativa.</p>
+                    <h2><i class="ph-fill ph-squares-four" style="color: var(--cor-secundaria);"></i> Workspace Corporativo</h2>
+                    <p>Gestão centralizada do seu ecossistema digital.</p>
                 </div>
-                <button onclick="alternarPainelAdmin()" class="btn-primario" style="width:auto; padding:12px 24px;"><i class="ph ph-arrow-left"></i> Voltar ao Site</button>
             </div>
             
-            <div class="cms-nav">
-                <button class="cms-tab-btn active-tab" onclick="mudarAbaCMS('cms-inbox', this)"><i class="ph ph-tray"></i> Recebidos (Inboxes)</button>
-                <button class="cms-tab-btn" id="tab-btn-builder" onclick="mudarAbaCMS('cms-builder', this)"><i class="ph ph-paint-brush"></i> Textos do Site</button>
-                <button class="cms-tab-btn" id="tab-btn-conteudo" onclick="mudarAbaCMS('cms-publicar', this)"><i class="ph ph-megaphone"></i> Gerenciador de Conteúdo</button>
+            <div class="cms-nav-pills">
+                <button class="cms-tab-btn active-tab active" onclick="mudarAbaCMS('cms-inbox', this)"><i class="ph-bold ph-tray"></i> Inboxes & NPS</button>
+                <button class="cms-tab-btn" id="tab-btn-builder" onclick="mudarAbaCMS('cms-builder', this)"><i class="ph-bold ph-paint-brush"></i> Identidade & Layout</button>
+                <button class="cms-tab-btn" id="tab-btn-conteudo" onclick="mudarAbaCMS('cms-publicar', this)"><i class="ph-bold ph-megaphone"></i> Hub de Conteúdo</button>
             </div>
 
             <!-- INBOXES DO CLIENTE -->
             <div id="cms-inbox" class="cms-tab-content active">
-                <div class="section-grid">
+                <div class="content-manager-grid">
                     <div class="admin-box">
-                        <h3 style="margin-bottom:15px; font-size: 18px; color: var(--cor-primaria);"><i class="ph ph-envelope-open" style="color: var(--cor-secundaria);"></i> Contatos / RH</h3>
-                        <div id="inbox-contato" style="max-height:400px; overflow-y:auto; display:flex; flex-direction:column; gap:12px; padding-right: 5px;"></div>
+                        <div class="admin-box-title">
+                            <h3><i class="ph-fill ph-envelope-open" style="color: var(--cor-secundaria);"></i> Mensagens Comerciais</h3>
+                        </div>
+                        <div id="inbox-contato" style="max-height:450px; overflow-y:auto; display:flex; flex-direction:column; padding-right: 5px;"></div>
                     </div>
-                    <div class="admin-box" style="border-top: 4px solid #ef4444; background: #fff;">
-                        <h3 style="margin-bottom:15px; font-size: 18px; color: #9f1239;"><i class="ph ph-lock-key"></i> Ouvidoria Confidencial</h3>
-                        <div id="inbox-ouvidoria" style="max-height:400px; overflow-y:auto; display:flex; flex-direction:column; gap:12px; padding-right: 5px;"></div>
+                    <div class="admin-box" style="border-top: 4px solid #e11d48;">
+                        <div class="admin-box-title">
+                            <h3 style="color: #e11d48;"><i class="ph-fill ph-lock-key"></i> Ouvidoria (Sigilo Absoluto)</h3>
+                        </div>
+                        <div id="inbox-ouvidoria" style="max-height:450px; overflow-y:auto; display:flex; flex-direction:column; padding-right: 5px;"></div>
                     </div>
                 </div>
             </div>
 
             <!-- BUILDER DO CLIENTE -->
             <div id="cms-builder" class="cms-tab-content">
-                <div class="admin-box" style="max-width: 800px; margin: 0 auto;">
-                    <div class="admin-box-header">
+                <div class="admin-box" style="max-width: 900px; margin: 0 auto;">
+                    <div class="admin-box-title">
                         <div>
-                            <h3 style="font-size: 20px; color: var(--cor-primaria);"><i class="ph ph-text-t" style="color: var(--cor-secundaria);"></i> Controle de Textos</h3>
-                            <p style="font-size:13px; color:#64748b; margin-top:5px;">Arraste para organizar a ordem da página e expanda a seta (<i class="ph ph-caret-down"></i>) para editar.</p>
+                            <h3><i class="ph-fill ph-paint-roller" style="color: var(--cor-secundaria);"></i> Identidade Visual e Textos</h3>
+                            <p style="font-size:13px; color:var(--cor-texto-claro); font-weight: normal; margin-top: 4px;">Arraste para organizar a ordem da página. Expanda a seta para editar.</p>
                         </div>
-                        <button class="btn-salvar-cms" onclick="salvarConstrutorCMS()" style="margin:0; width:auto; padding: 12px 24px;"><i class="ph ph-floppy-disk"></i> Aplicar ao Site</button>
+                        <button class="btn-primary" id="btn-salvar-layout" onclick="salvarConstrutorCMS(event)" style="width:auto; margin:0;"><i class="ph-bold ph-floppy-disk"></i> Aplicar Alterações</button>
                     </div>
+                    
+                    <div class="form-group" style="padding-bottom: 20px; border-bottom: 1px solid var(--border-color);">
+                        <label><i class="ph-bold ph-image"></i> Sua Logomarca Oficial (PNG/JPG)</label>
+                        <input type="file" id="cfg-logo" accept="image/*" style="background: white;">
+                    </div>
+
                     <ul id="layout-list" class="drag-list"></ul>
                 </div>
             </div>
 
             <!-- MÓDULOS DE CONTEÚDO DO CLIENTE -->
             <div id="cms-publicar" class="cms-tab-content">
-                <div class="section-grid">
-                    <div class="admin-box">
-                        <h3 style="margin-bottom:20px; font-size: 18px; color: var(--cor-primaria);"><i class="ph ph-image" style="color: var(--cor-secundaria);"></i> Hub de Mídia (Notícias)</h3>
-                        <div class="form-group"><label>Status</label><select id="noticia-status"><option value="publicado">Publicado</option><option value="rascunho">Rascunho</option></select></div>
-                        <div class="form-group"><label>Foto (Otimizada via IA)</label><input type="file" id="noticia-imagem" accept="image/*"></div>
-                        <div class="form-group"><label>Título</label><input type="text" id="noticia-titulo"></div>
-                        <div class="form-group"><label>Conteúdo</label><textarea id="noticia-conteudo" style="height:100px;"></textarea></div>
-                        <button class="btn-salvar-cms" id="btn-submit-noticia" style="background: var(--cor-primaria);" onclick="publicarFeedCMS()">Publicar Notícia</button>
-                        <div id="cms-lista-noticias" style="margin-top: 15px; max-height: 250px; overflow-y: auto; display:flex; flex-direction:column; gap:10px;"></div>
+                
+                <!-- NOTÍCIAS SPLIT-VIEW -->
+                <div class="admin-box" style="margin-bottom: 40px; border-top: 4px solid var(--cor-secundaria);">
+                    <div class="admin-box-title">
+                        <h3><i class="ph-fill ph-newspaper" style="color: var(--cor-secundaria);"></i> Gerenciar Hub de Mídia</h3>
                     </div>
-
-                    <div style="display: flex; flex-direction: column; gap: 30px;">
-                        <div class="admin-box" style="margin-bottom: 0;">
-                            <h3 style="margin-bottom:20px; font-size: 18px; color: var(--cor-primaria);"><i class="ph ph-cpu" style="color: var(--cor-secundaria);"></i> Cadastrar Serviço</h3>
-                            <div class="form-group"><label>Status</label><select id="serv-status"><option value="publicado">Ativo</option><option value="rascunho">Inativo</option></select></div>
-                            <div class="form-group"><input type="text" id="serv-titulo" placeholder="Nome do Serviço (Ex: Cloud Sec)"></div>
-                            <div class="form-group"><textarea id="serv-desc" placeholder="Breve descrição" style="height:60px;"></textarea></div>
-                            <button class="btn-salvar-cms" id="btn-submit-serv" onclick="publicarServicoCMS()">Adicionar ao Catálogo</button>
-                            <div id="cms-lista-servicos" style="margin-top: 15px; max-height: 150px; overflow-y: auto; display:flex; flex-direction:column; gap:10px;"></div>
+                    <div class="content-manager-grid">
+                        <div class="content-form">
+                            <h4 class="form-section-title"><i class="ph-fill ph-pencil-line" style="color: var(--cor-secundaria);"></i> Editor de Publicação</h4>
+                            <div class="form-group">
+                                <label><i class="ph-bold ph-toggle-left"></i> Status da Publicação</label>
+                                <select id="noticia-status">
+                                    <option value="publicado">🟢 Publicado (Visível no site)</option>
+                                    <option value="rascunho">⚪ Rascunho (Oculto)</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="ph-bold ph-image"></i> Imagem de Capa (Opcional)</label>
+                                <input type="file" id="noticia-imagem" accept="image/*">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="ph-bold ph-text-t"></i> Título do Artigo</label>
+                                <input type="text" id="noticia-titulo" placeholder="Ex: Nova atualização inovadora...">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="ph-bold ph-paragraph"></i> Conteúdo / Resumo</label>
+                                <textarea id="noticia-conteudo" style="height:150px; resize:vertical;" placeholder="Escreva o conteúdo ou descrição completa da notícia aqui..."></textarea>
+                            </div>
+                            <button class="btn-primary" id="btn-submit-noticia" style="width: 100%; justify-content:center; font-size:15px; padding:16px; margin-top:0;" onclick="publicarFeedCMS(event)">
+                                <i class="ph-bold ph-paper-plane-tilt"></i> Salvar e Publicar Mídia
+                            </button>
                         </div>
-
-                        <div class="admin-box" style="margin-bottom: 0;">
-                            <h3 style="margin-bottom:20px; font-size: 18px; color: var(--cor-primaria);"><i class="ph ph-chart-bar" style="color: var(--cor-secundaria);"></i> Portal de Transparência</h3>
-                            <div class="form-group"><label>Status</label><select id="transp-status"><option value="publicado">Publicado</option><option value="rascunho">Rascunho</option></select></div>
-                            <div class="form-group"><input type="text" id="transparencia-titulo" placeholder="Nome do Documento"></div>
-                            <div class="form-group"><label>Descrição Pública</label><textarea id="doc-desc" style="height:60px;"></textarea></div>
-                            <div class="form-group"><label>Capa/Preview (Imagem)</label><input type="file" id="transparencia-capa" accept="image/*"></div>
-                            <div class="form-group"><label>Arquivo Final (PDF)</label><input type="file" id="transparencia-arquivo"></div>
-                            <button class="btn-salvar-cms" id="btn-submit-transp" style="background: var(--cor-secundaria);" onclick="publicarTransparencia()">Subir Documento</button>
-                            <div id="cms-lista-transparencia" style="margin-top: 15px; max-height: 150px; overflow-y: auto; display:flex; flex-direction:column; gap:10px;"></div>
+                        <div class="content-list-area">
+                            <h4 style="font-size: 16px; margin-bottom: 20px; color: var(--cor-primaria); font-weight:800; display:flex; align-items:center; gap:8px;"><i class="ph-bold ph-list-bullets"></i> Publicações Existentes</h4>
+                            <div id="cms-lista-noticias" class="admin-list-container"></div>
                         </div>
                     </div>
                 </div>
-            </div>
 
+                <!-- SERVIÇOS SPLIT-VIEW -->
+                <div class="admin-box" style="margin-bottom: 40px;">
+                    <div class="admin-box-title">
+                        <h3><i class="ph-fill ph-cpu" style="color: var(--cor-secundaria);"></i> Catálogo de Soluções</h3>
+                    </div>
+                    <div class="content-manager-grid">
+                        <div class="content-form">
+                            <h4 class="form-section-title"><i class="ph-fill ph-pencil-line" style="color: var(--cor-secundaria);"></i> Editor de Solução</h4>
+                            <div class="form-group">
+                                <label><i class="ph-bold ph-toggle-left"></i> Status</label>
+                                <select id="serv-status">
+                                    <option value="publicado">🟢 Ativo no Site</option>
+                                    <option value="rascunho">⚪ Oculto</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="ph-bold ph-image"></i> Imagem do Card (Opcional)</label>
+                                <input type="file" id="serv-imagem" accept="image/*">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="ph-bold ph-text-t"></i> Nome da Solução</label>
+                                <input type="text" id="serv-titulo" placeholder="Ex: Consultoria LGPD">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="ph-bold ph-paragraph"></i> Breve Descrição</label>
+                                <textarea id="serv-desc" placeholder="Descreva os benefícios da solução para o cliente..." style="height:100px; resize:vertical;"></textarea>
+                            </div>
+                            <button class="btn-primary" id="btn-submit-serv" style="width: 100%; justify-content:center; font-size:15px; padding:16px; margin-top:0;" onclick="publicarServicoCMS(event)">
+                                <i class="ph-bold ph-floppy-disk"></i> Adicionar ao Catálogo
+                            </button>
+                        </div>
+                        <div class="content-list-area">
+                            <h4 style="font-size: 16px; margin-bottom: 20px; color: var(--cor-primaria); font-weight:800; display:flex; align-items:center; gap:8px;"><i class="ph-bold ph-list-bullets"></i> Soluções Cadastradas</h4>
+                            <div id="cms-lista-servicos" class="admin-list-container"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TRANSPARÊNCIA SPLIT-VIEW -->
+                <div class="admin-box" style="margin-bottom: 0;">
+                    <div class="admin-box-title">
+                        <h3><i class="ph-fill ph-chart-bar" style="color: var(--cor-secundaria);"></i> Arquivos de Transparência</h3>
+                    </div>
+                    <div class="content-manager-grid">
+                        <div class="content-form">
+                            <h4 class="form-section-title"><i class="ph-fill ph-file-pdf" style="color: var(--cor-secundaria);"></i> Editor de Documento</h4>
+                            <div class="form-group">
+                                <label><i class="ph-bold ph-toggle-left"></i> Status</label>
+                                <select id="transp-status">
+                                    <option value="publicado">🟢 Público no Site</option>
+                                    <option value="rascunho">⚪ Oculto</option>
+                                </select>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="ph-bold ph-text-t"></i> Nome do Arquivo</label>
+                                <input type="text" id="transparencia-titulo" placeholder="Ex: Relatório Anual 2026">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="ph-bold ph-paragraph"></i> Descrição Breve</label>
+                                <textarea id="doc-desc" style="height:80px; resize:vertical;" placeholder="Detalhes ou período do arquivo..."></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label><i class="ph-bold ph-image"></i> Capa do Documento (PNG/JPG)</label>
+                                <input type="file" id="transparencia-capa" accept="image/*">
+                            </div>
+                            <div class="form-group">
+                                <label><i class="ph-bold ph-file-pdf"></i> Documento Final (PDF)</label>
+                                <input type="file" id="transparencia-arquivo" accept="application/pdf">
+                            </div>
+                            <button class="btn-primary" id="btn-submit-transp" style="width: 100%; justify-content:center; font-size:15px; padding:16px; margin-top:0;" onclick="publicarTransparencia(event)">
+                                <i class="ph-bold ph-upload-simple"></i> Salvar Documento
+                            </button>
+                        </div>
+                        <div class="content-list-area">
+                            <h4 style="font-size: 16px; margin-bottom: 20px; color: var(--cor-primaria); font-weight:800; display:flex; align-items:center; gap:8px;"><i class="ph-bold ph-list-bullets"></i> Documentos Cadastrados</h4>
+                            <div id="cms-lista-transparencia" class="admin-list-container"></div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
         </div>
     </div>
 
     <script>
         const params = new URLSearchParams(window.location.search);
-        const CLIENTE_ID = params.get('cliente_id') || 1;
+        const CLIENTE_ID = params.get('cliente_id');
         const API_URL = 'http://127.0.0.1:8002';
         
         let clientToken = sessionStorage.getItem('clientToken') || params.get('token') || '';
@@ -472,6 +768,13 @@
         let chatNodes = []; let currentChatBotoes = []; 
         let editServId = null; let editNoticId = null; let editTranspId = null;
 
+        if (!CLIENTE_ID) {
+            document.body.innerHTML = '<div style="display:flex; height:100vh; align-items:center; justify-content:center;"><div style="text-align:center;"><i class="ph-fill ph-warning-circle" style="font-size:64px; color:#ef4444; margin-bottom:20px;"></i><h2 style="color:#0f172a;">Acesso Negado</h2><p style="color:#64748b; margin-top:10px;">ID do Cliente não fornecido na URL.</p></div></div>';
+        } else {
+            initSite();
+        }
+
+        // Chave UNIFICADA: mod_servicos
         const defaultTexts = {
             sobre: { title: 'Nossa Empresa', sub: 'Experiência e Infraestrutura avançada.' },
             mod_servicos: { title: 'Nossas Soluções', sub: 'Arquitetura de rede e outsourcing de TI.' },
@@ -494,43 +797,252 @@
             if(primaryHex.length === 7) { r=parseInt(primaryHex.substring(1,3),16); g=parseInt(primaryHex.substring(3,5),16); b=parseInt(primaryHex.substring(5,7),16); }
             let yiq = ((r*299)+(g*587)+(b*114))/1000;
             document.documentElement.style.setProperty('--text-on-primaria', (yiq >= 128) ? '#0f172a' : '#ffffff');
+            document.documentElement.style.setProperty('--cor-secundaria-light', `rgba(${r}, ${g}, ${b}, 0.12)`); 
         }
 
-        document.addEventListener('DOMContentLoaded', () => {
-            const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('active'); }); }, { threshold: 0.1 });
-            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-        });
+        const scrollObserver = new IntersectionObserver((entries) => { 
+            entries.forEach(entry => { if(entry.isIntersecting) { entry.target.classList.add('active'); scrollObserver.unobserve(entry.target); } }); 
+        }, { threshold: 0.1, rootMargin: "0px 0px -50px 0px" });
 
-        function toggleMenu() { document.getElementById('nav-menu').classList.toggle('mobile-menu-active'); }
-        function toggleChat() { const w = document.getElementById('chat-widget'); w.style.display = w.style.display === 'flex' ? 'none' : 'flex'; }
+        function aplicarAnimacoesScroll() { document.querySelectorAll('.reveal:not(.active)').forEach(el => scrollObserver.observe(el)); }
+
+        document.addEventListener('DOMContentLoaded', () => { aplicarAnimacoesScroll(); });
+
+        function toggleMenu() { 
+            const nav = document.getElementById('nav-menu');
+            const overlay = document.getElementById('nav-overlay');
+            const toggleIcon = document.querySelector('.menu-toggle i');
+            
+            nav.classList.toggle('mobile-menu-active'); 
+            overlay.classList.toggle('active');
+            
+            if(nav.classList.contains('mobile-menu-active')) {
+                toggleIcon.classList.replace('ph-list', 'ph-x');
+            } else {
+                toggleIcon.classList.replace('ph-x', 'ph-list');
+            }
+        }
+        
+        function fecharMenuMobile() {
+            const nav = document.getElementById('nav-menu');
+            const overlay = document.getElementById('nav-overlay');
+            const toggleIcon = document.querySelector('.menu-toggle i');
+            
+            if (nav && nav.classList.contains('mobile-menu-active')) {
+                nav.classList.remove('mobile-menu-active');
+                if(overlay) overlay.classList.remove('active');
+                if(toggleIcon) toggleIcon.classList.replace('ph-x', 'ph-list');
+            }
+        }
+
         function mudarAbaCMS(id, btn) { document.querySelectorAll('.cms-tab-content').forEach(el => el.classList.remove('active')); document.querySelectorAll('.cms-tab-btn').forEach(el => el.classList.remove('active')); document.getElementById(id).classList.add('active'); btn.classList.add('active'); }
         
         function abrirModalLogin() { 
-            if(clientToken) { alternarPainelAdmin(); return; } // Já logado
+            if(clientToken) { alternarPainelAdmin(); return; } 
             document.getElementById('modal-login').classList.add('active'); 
         }
         function fecharModalLogin() { document.getElementById('modal-login').classList.remove('active'); }
+        
+        function fazerLogout() { 
+            sessionStorage.removeItem('clientToken'); 
+            sessionStorage.removeItem('cmsHabilitado');
+            window.location.href = window.location.pathname + '?cliente_id=' + CLIENTE_ID;
+        }
+
+        class SmartCarousel {
+            constructor(containerId, options = {}) {
+                this.container = document.getElementById(containerId);
+                if(!this.container) return;
+                this.track = this.container.querySelector('.carousel-track');
+                this.leftBtn = this.container.querySelector('.left');
+                this.rightBtn = this.container.querySelector('.right');
+                this.options = Object.assign({ type: 'normal', autoplay: false, interval: 4000, loop: false }, options);
+                
+                this.ticking = false;
+                this.lastActiveIndex = -1;
+                this.init();
+            }
+
+            init() {
+                if(this.leftBtn) this.leftBtn.onclick = () => this.scroll(-1);
+                if(this.rightBtn) this.rightBtn.onclick = () => this.scroll(1);
+                
+                this.track.addEventListener('scroll', () => { 
+                    if (!this.ticking) {
+                        window.requestAnimationFrame(() => {
+                            this.updateArrows(); 
+                            if(this.options.type === 'coverflow') this.updateCoverflow();
+                            this.ticking = false;
+                        });
+                        this.ticking = true;
+                    }
+                }, { passive: true });
+                
+                const observer = new MutationObserver(() => { 
+                    setTimeout(()=>{ this.updateArrows(); if(this.options.type === 'coverflow') this.updateCoverflow(); }, 100); 
+                });
+                observer.observe(this.track, { childList: true });
+
+                setTimeout(() => { this.updateArrows(); if(this.options.type === 'coverflow') this.updateCoverflow(); }, 150);
+
+                if(this.options.autoplay) {
+                    this.startAutoplay();
+                    this.container.addEventListener('mouseenter', () => this.stopAutoplay());
+                    this.container.addEventListener('mouseleave', () => this.startAutoplay());
+                    this.track.addEventListener('touchstart', () => this.stopAutoplay(), {passive: true});
+                    this.track.addEventListener('touchend', () => this.startAutoplay(), {passive: true});
+                }
+            }
+
+            scroll(dir) {
+                if(this.track.children.length === 0) return;
+                const itemWidth = this.track.children[0].offsetWidth + 24;
+                
+                if (this.options.type === 'coverflow') {
+                    const scrollPos = this.track.scrollLeft;
+                    let activeIndex = Math.round(scrollPos / itemWidth);
+                    let nextIndex = activeIndex + dir;
+                    
+                    if (this.options.loop) {
+                        if (nextIndex < 0) nextIndex = this.track.children.length - 1;
+                        if (nextIndex >= this.track.children.length) nextIndex = 0;
+                    } else {
+                        if (nextIndex < 0) nextIndex = 0;
+                        if (nextIndex >= this.track.children.length) nextIndex = this.track.children.length - 1;
+                    }
+
+                    const target = this.track.children[nextIndex];
+                    if(target) {
+                        const trackRect = this.track.getBoundingClientRect();
+                        const targetRect = target.getBoundingClientRect();
+                        const scrollDist = targetRect.left - trackRect.left - (trackRect.width / 2) + (targetRect.width / 2);
+                        this.track.scrollBy({ left: scrollDist, behavior: 'smooth' });
+                    }
+                } else {
+                    this.track.scrollBy({ left: dir * itemWidth, behavior: 'smooth' });
+                }
+            }
+
+            updateArrows() {
+                if(!this.leftBtn || !this.rightBtn) return;
+                if(this.options.loop && this.track.children.length > 1) {
+                    this.leftBtn.classList.add('visible'); this.rightBtn.classList.add('visible'); return;
+                }
+                const maxScroll = this.track.scrollWidth - this.track.clientWidth;
+                if(this.track.scrollLeft > 5) this.leftBtn.classList.add('visible'); else this.leftBtn.classList.remove('visible');
+                if(Math.ceil(this.track.scrollLeft) < maxScroll - 5) this.rightBtn.classList.add('visible'); else this.rightBtn.classList.remove('visible');
+            }
+
+            updateCoverflow() {
+                if (this.track.children.length === 0 || this.track.clientWidth === 0) return;
+                
+                const scrollPos = this.track.scrollLeft;
+                const itemWidth = this.track.children[0].offsetWidth + 24; 
+                let activeIndex = Math.round(scrollPos / itemWidth);
+                
+                if (activeIndex < 0) activeIndex = 0;
+                if (activeIndex >= this.track.children.length) activeIndex = this.track.children.length - 1;
+
+                if (activeIndex === this.lastActiveIndex) return; 
+                this.lastActiveIndex = activeIndex;
+
+                Array.from(this.track.children).forEach((card, index) => {
+                    if (index === activeIndex) { card.classList.add('active-slide'); } 
+                    else { card.classList.remove('active-slide'); }
+                });
+            }
+
+            startAutoplay() {
+                this.stopAutoplay();
+                this.timer = setInterval(() => {
+                    const maxScroll = this.track.scrollWidth - this.track.clientWidth;
+                    if(this.track.scrollLeft >= maxScroll - 10) {
+                        if (this.options.loop) { this.track.scrollTo({left: 0, behavior: 'smooth'}); }
+                    } else this.scroll(1);
+                }, this.options.interval);
+            }
+            stopAutoplay() { clearInterval(this.timer); }
+        }
+
+        function renderBanner(bannerConfig, config) {
+            const wrapper = document.getElementById('hero-slides-wrapper');
+            const indicators = document.getElementById('hero-indicators');
+            wrapper.innerHTML = ''; indicators.innerHTML = '';
+
+            const isCarousel = bannerConfig.tipo === 'carrossel';
+            const slides = isCarousel && bannerConfig.slides ? bannerConfig.slides : [{
+                img: config.hero_imagem_url,
+                titulo: config.nome_empresa || 'Soluções Avançadas',
+                sub: config.slogan || 'Conectando o Futuro'
+            }];
+
+            slides.forEach((s, i) => {
+                if(!s.titulo && !s.sub && !s.img) return; 
+                const slide = document.createElement('div');
+                slide.className = `hero-slide ${i === 0 ? 'active' : ''}`;
+                slide.innerHTML = `
+                    ${s.img ? `<img src="${s.img}" class="hero-bg" loading="lazy">` : ''}
+                    <div class="hero-overlay"></div>
+                    <div class="hero-content">
+                        ${s.sub ? `<span class="hero-slogan">${s.sub}</span>` : ''}
+                        <h1 class="hero-title">${s.titulo || ''}</h1>
+                        <a href="#contato" class="btn-hero-cta" onclick="fecharMenuMobile()">Solicitar Consultoria <i class="ph-bold ph-arrow-right"></i></a>
+                    </div>`;
+                wrapper.appendChild(slide);
+
+                if (slides.length > 1) {
+                    const dot = document.createElement('div');
+                    dot.className = `hero-dot ${i === 0 ? 'active' : ''}`;
+                    dot.onclick = () => goToSlide(i);
+                    indicators.appendChild(dot);
+                }
+            });
+
+            if (slides.length > 1) {
+                let currentSlide = 0; let timer;
+                window.goToSlide = function(index) {
+                    const allSlides = wrapper.querySelectorAll('.hero-slide');
+                    const allDots = indicators.querySelectorAll('.hero-dot');
+                    allSlides.forEach(s => s.classList.remove('active')); allDots.forEach(d => d.classList.remove('active'));
+                    if(allSlides[index]) allSlides[index].classList.add('active');
+                    if(allDots[index]) allDots[index].classList.add('active');
+                    currentSlide = index;
+                }
+
+                if (bannerConfig.autoplay !== false) {
+                    timer = setInterval(() => {
+                        let next = currentSlide + 1;
+                        if(next >= slides.length) next = bannerConfig.loop !== false ? 0 : currentSlide;
+                        if(next !== currentSlide) goToSlide(next);
+                    }, (bannerConfig.tempo || 5) * 1000);
+                }
+            }
+        }
+
+        function gerarImagemOuPlaceholder(base64Str, icon) {
+            if (base64Str && base64Str.length > 20) return `<img src="${base64Str}" class="card-img" alt="Imagem" loading="lazy" draggable="false">`;
+            return `<div class="card-placeholder"><i class="ph-thin ${icon}"></i><span style="font-size: 13px; font-weight: 500;">Imagem Indisponível</span></div>`;
+        }
 
         async function initSite() {
             try {
                 const resConfig = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/config-site`);
                 if (resConfig.ok) {
                     const config = await resConfig.json();
+                    window.__CLIENT_CONFIG__ = config;
 
+                    if(config.cor_primaria) document.documentElement.style.setProperty('--cor-primaria', config.cor_primaria);
+                    if(config.cor_secundaria) document.documentElement.style.setProperty('--cor-secundaria', config.cor_secundaria);
                     setSmartColors(config.cor_primaria);
-                    document.documentElement.style.setProperty('--cor-secundaria', config.cor_secundaria || '#38bdf8');
                     
-                    if (config.logo_url && config.logo_url.length > 10) { document.getElementById('logo-header').src = config.logo_url; document.getElementById('logo-header').style.display = 'block'; }
+                    if (config.logo_url && config.logo_url.length > 10) { document.getElementById('logo-header').src = config.logo_url; document.getElementById('logo-header').style.display = 'block'; document.getElementById('view-nome').style.display = 'none'; }
                     document.getElementById('view-nome').innerText = config.nome_empresa || 'Corporate';
-                    document.getElementById('view-titulo').innerText = config.nome_empresa || 'Soluções Avançadas';
-                    document.getElementById('view-slogan').innerText = config.slogan || 'Conectando o Futuro';
                     document.getElementById('footer-nome').innerText = config.nome_empresa || 'Empresa';
+                    document.title = config.nome_empresa || 'Corporate Solutions';
                     
                     const contatos = config.contatos_json ? JSON.parse(config.contatos_json) : {};
                     document.getElementById('view-telefone').innerText = contatos.telefone || config.telefone || '(00) 0000-0000';
                     document.getElementById('view-email-text').innerText = contatos.email || config.email_contato || 'contato@empresa.com';
-
-                    if (config.hero_imagem_url) document.getElementById('hero-bg-slider').style.backgroundImage = `url('${config.hero_imagem_url}')`;
 
                     const btnPdf = document.getElementById('link-pdf-download');
                     if(config.pdf_url && config.pdf_url.startsWith('data:application/pdf')) { btnPdf.href = config.pdf_url; btnPdf.style.display = 'inline-flex'; }
@@ -542,21 +1054,28 @@
                         const cTitle = customTxt[key]?.title || defaultTexts[key].title; const cSub = customTxt[key]?.sub || defaultTexts[key].sub;
                         if(tEl) tEl.innerText = cTitle; if(sEl) { sEl.innerText = cSub; sEl.style.display = cSub ? 'block' : 'none'; } if(mEl) mEl.innerText = cTitle;
                     });
-
                     if(customTxt['sobre']?.sub) document.getElementById('sub-sobre').innerText = customTxt['sobre'].sub;
 
+                    const bannerConfig = customTxt.banner_config || { tipo: 'fixo' };
+                    renderBanner(bannerConfig, config);
+
+                    let layoutOrder = [];
                     if (config.layout_order) {
                         try {
-                            const order = JSON.parse(config.layout_order);
-                            const containerBlocks = document.getElementById('main-container-blocks');
-                            order.forEach(id => { const el = containerBlocks.querySelector(`[data-id="${id}"]`); if (el) containerBlocks.appendChild(el); });
+                            layoutOrder = JSON.parse(config.layout_order);
+                            if(layoutOrder.includes('servicos')) layoutOrder[layoutOrder.indexOf('servicos')] = 'mod_servicos';
                             
-                            // Prepara o construtor, mesmo que fique oculto
-                            renderLayoutBuilderCMS(order, customTxt, contatos, config);
+                            const containerBlocks = document.getElementById('main-container-blocks');
+                            layoutOrder.forEach(id => { const el = containerBlocks.querySelector(`[data-id="${id}"]`); if (el) containerBlocks.appendChild(el); });
+                            
+                            renderLayoutBuilderCMS(layoutOrder, customTxt, contatos, config);
                         } catch(e) {}
                     }
 
                     if (clientToken) { ativarModoLogado(cmsHabilitado); }
+
+                    new SmartCarousel('carousel-servicos', { type: 'normal' });
+                    new SmartCarousel('carousel-midia', { type: 'coverflow', autoplay: true, interval: 4000, loop: true });
                 }
             } catch (err) {}
 
@@ -564,9 +1083,16 @@
                 const resPerm = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/permissoes`);
                 if (resPerm.ok) {
                     const dataPerm = await resPerm.json();
+                    const modules = {};
+                    dataPerm.modulos_liberados.forEach(m => modules[m.chave_tecnica] = m.status_ativo);
+                    
                     dataPerm.modulos_liberados.forEach(mod => {
                         const ativo = parseInt(mod.status_ativo) === 1;
-                        const navEl = document.getElementById(`menu-${mod.chave_tecnica}`); const blocoEl = document.getElementById(`bloco-${mod.chave_tecnica}`);
+                        let layoutKey = mod.chave_tecnica;
+                        
+                        const navEl = document.getElementById(`menu-${layoutKey}`); 
+                        const blocoEl = document.getElementById(`bloco-${layoutKey}`);
+                        
                         if (mod.chave_tecnica === 'mod_intranet') {
                             const btnLogin = document.getElementById('btn-login-menu');
                             if(btnLogin && !clientToken) btnLogin.style.display = ativo ? 'inline-flex' : 'none';
@@ -579,7 +1105,6 @@
                         if (mod.chave_tecnica === 'mod_noticias' && ativo) carregarFeedPublico();
                         if (mod.chave_tecnica === 'mod_transparencia' && ativo) carregarTransparenciaPublica();
                         if (mod.chave_tecnica === 'mod_nps' && ativo) carregarAvaliacoesPublicas();
-                        if (mod.chave_tecnica === 'mod_notificacoes' && ativo) carregarNotificacoesPublicas();
                         if (mod.chave_tecnica === 'mod_chatbot' && ativo) carregarFluxosChatbot();
                         if (mod.chave_tecnica === 'mod_whatsapp' && ativo) {
                             const wp = document.getElementById('whatsapp-float-btn');
@@ -591,11 +1116,12 @@
                     });
                 }
             } catch (err) {}
+            aplicarAnimacoesScroll(); 
         }
 
         async function fazerLoginCliente(e) {
             e.preventDefault();
-            const btn = document.getElementById('btn-login-submit'); btn.innerText = "Verificando..."; btn.disabled = true;
+            const btn = document.getElementById('btn-login-submit'); btn.innerHTML = "<i class='ph-bold ph-spinner ph-spin'></i> Verificando..."; btn.disabled = true;
             const senha = document.getElementById('senha-cliente-modal').value;
             try {
                 const res = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/login-admin`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ senha }) });
@@ -609,8 +1135,7 @@
                 
                 fecharModalLogin();
                 ativarModoLogado(cmsHabilitado);
-            } catch(e) { alert(e.message || 'Acesso Negado.'); }
-            btn.innerText = "Autenticar"; btn.disabled = false;
+            } catch(e) { alert(e.message || 'Acesso Negado.'); btn.innerText = "Acessar Workspace"; btn.disabled = false; }
         }
 
         function ativarModoLogado(hasCMS) {
@@ -621,43 +1146,59 @@
                 document.getElementById('tab-btn-builder').style.display = 'none';
                 document.getElementById('tab-btn-conteudo').style.display = 'none';
             } else {
-                document.getElementById('tab-btn-builder').style.display = 'inline-block';
-                document.getElementById('tab-btn-conteudo').style.display = 'inline-block';
+                document.getElementById('tab-btn-builder').style.display = 'flex';
+                document.getElementById('tab-btn-conteudo').style.display = 'flex';
             }
             carregarCaixasEntrada(); 
             if(hasCMS === 1) carregarListasEdicaoCMS();
-            alternarPainelAdmin(); // Já abre o painel ao logar
+            alternarPainelAdmin(); 
         }
 
         function alternarPainelAdmin() {
-            const pub = document.getElementById('site-publico'); const adm = document.getElementById('painel-admin-cliente');
-            if(adm.style.display === 'block') { adm.style.display = 'none'; pub.style.display = 'block'; window.scrollTo(0, 0); } 
-            else { pub.style.display = 'none'; adm.style.display = 'block'; window.scrollTo(0, 0); }
-        }
+            const pub = document.getElementById('site-publico'); 
+            const adm = document.getElementById('painel-admin-cliente');
+            const navPub = document.getElementById('header-public');
+            const navCms = document.getElementById('header-cms');
 
-        // ================= FUNÇÕES PÚBLICAS =================
-        async function carregarNotificacoesPublicas() {
-            try {
-                const res = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/notificacoes`);
-                const notifs = await res.json();
-                if(notifs.length > 0) {
-                    const n = notifs[0];
-                    const el = document.getElementById('top-notification');
-                    document.getElementById('notif-icon').className = `ph-fill ${n.icone.split('|')[0]}`;
-                    document.getElementById('notif-title').innerText = n.titulo;
-                    document.getElementById('notif-msg-text').innerText = n.mensagem;
-                    if(n.tipo === 'warning') el.style.background = '#e11d48';
-                    if(n.tipo === 'success') el.style.background = '#d97706';
-                    el.style.display = 'flex';
-                }
-            } catch(e) {}
+            if (!pub || !adm) return; 
+
+            const isAdmVisible = window.getComputedStyle(adm).display !== 'none';
+
+            if(isAdmVisible) { 
+                adm.style.display = 'none'; 
+                if(navCms) navCms.style.display = 'none';
+                pub.style.display = 'block'; 
+                if(navPub) navPub.style.display = 'flex';
+            } else { 
+                pub.style.display = 'none'; 
+                if(navPub) navPub.style.display = 'none';
+                adm.style.display = 'block'; 
+                if(navCms) navCms.style.display = 'flex';
+            }
+            window.scrollTo(0, 0); 
         }
 
         async function carregarServicosPublicos() {
             try {
                 const res = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/servicos`);
                 const container = document.getElementById('lista-servicos-publicos'); container.innerHTML = '';
-                (await res.json()).forEach(s => container.innerHTML += `<div class="card-solucao"><h3><i class="ph-fill ${s.icone}"></i> ${s.titulo}</h3><p>${s.descricao}</p></div>`);
+                const servicos = await res.json();
+                if(servicos.length === 0) { container.innerHTML = '<p style="color:var(--cor-texto-claro);">Nenhuma solução cadastrada no catálogo.</p>'; return; }
+                
+                servicos.forEach((s, idx) => {
+                    let delay = (idx % 3) * 0.1;
+                    container.innerHTML += `
+                    <div class="std-card reveal" style="transition-delay: ${delay}s">
+                        <div class="card-img-wrapper" style="pointer-events: none;">
+                            ${gerarImagemOuPlaceholder(s.imagem, s.icone || 'ph-cpu')}
+                        </div>
+                        <div class="card-body">
+                            <h3 class="card-title">${s.titulo}</h3>
+                            <p class="card-desc">${s.descricao}</p>
+                        </div>
+                    </div>`;
+                });
+                aplicarAnimacoesScroll();
             } catch(e) {}
         }
 
@@ -666,11 +1207,25 @@
                 const res = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/noticias`);
                 const container = document.getElementById('view-lista-noticias'); container.innerHTML = '';
                 const noticias = await res.json();
-                if(noticias.length===0) return container.innerHTML = '<div class="noticia-card"><div class="noticia-conteudo"><h4>Em breve</h4><p>Novas publicações aparecerão aqui.</p></div></div>';
-                noticias.forEach((n) => {
-                    let imgHtml = n.imagem && n.imagem.length > 10 ? `<img src="${n.imagem}" class="noticia-img">` : '';
-                    container.innerHTML += `<div class="noticia-card">${imgHtml}<div class="noticia-conteudo"><h4>${n.titulo}</h4><p>${n.conteudo}</p></div></div>`;
+                if(noticias.length===0) { container.innerHTML = '<div class="cover-card active-slide"><div class="card-body"><h4 class="card-title" style="color:#0f172a;">Em breve</h4><p class="card-desc" style="color:#475569;">Novas publicações aparecerão aqui no Hub de Mídia.</p></div></div>'; return;}
+                
+                noticias.forEach((n, idx) => {
+                    let delay = (idx % 3) * 0.1;
+                    const activeClass = idx === 0 ? 'active-slide' : '';
+                    container.innerHTML += `
+                    <div class="cover-card reveal ${activeClass}" style="transition-delay: ${delay}s">
+                        <div class="card-img-wrapper" style="pointer-events: none;">
+                            ${gerarImagemOuPlaceholder(n.imagem, 'ph-image')}
+                        </div>
+                        <div class="card-body">
+                            <span class="cat-tag">${n.categoria || 'Destaque'}</span>
+                            <h3 class="card-title" style="color:#0f172a;">${n.titulo}</h3>
+                            <p class="card-desc" style="color:#475569;">${n.conteudo}</p>
+                            <div class="card-date"><i class="ph-bold ph-calendar-blank"></i> ${n.data_fmt}</div>
+                        </div>
+                    </div>`;
                 });
+                aplicarAnimacoesScroll();
             } catch(e) {}
         }
 
@@ -679,11 +1234,26 @@
                 const res = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/transparencia`);
                 const container = document.getElementById('lista-transparencia'); container.innerHTML = '';
                 const docs = await res.json();
-                if(docs.length===0) return container.innerHTML = '<li style="color:#64748b;">Nenhum documento disponível no momento.</li>';
-                docs.forEach((d) => {
-                    let img = d.capa_url && d.capa_url.length > 10 ? `<img src="${d.capa_url}">` : `<i class="ph ph-file-pdf"></i>`;
-                    container.innerHTML += `<div class="doc-card"><div class="doc-capa">${img}</div><div class="doc-info"><h4 style="color:var(--cor-primaria); margin-bottom:10px;">${d.titulo}</h4><p style="font-size:14px; color:#64748b; margin-bottom:15px;">${d.descricao || ''}</p><div class="doc-actions"><a href="${d.arquivo_url}" target="_blank" class="view"><i class="ph ph-eye"></i> Visualizar</a><a href="${d.arquivo_url}" download="${d.titulo}" class="down"><i class="ph ph-download"></i> Baixar</a></div></div></div>`;
+                if(docs.length===0) return container.innerHTML = '<p style="color:var(--cor-texto-claro);">Nenhum documento disponível no momento.</p>';
+                docs.forEach((d, idx) => {
+                    let delay = (idx % 3) * 0.1;
+                    let img = d.capa_url && d.capa_url.length > 10 ? `<img src="${d.capa_url}">` : `<i class="ph-thin ph-file-pdf"></i>`;
+                    container.innerHTML += `
+                    <div class="doc-card reveal" style="transition-delay: ${delay}s">
+                        <div class="doc-capa">${img}</div>
+                        <div class="doc-info">
+                            <div>
+                                <h4 style="color:var(--cor-primaria); margin-bottom:10px; font-size:18px; font-weight:800;">${d.titulo}</h4>
+                                <p style="font-size:14px; color:var(--cor-texto-claro); margin-bottom:15px;">${d.descricao || 'Documento institucional público.'}</p>
+                            </div>
+                            <div class="doc-actions">
+                                <a href="${d.arquivo_url}" target="_blank" class="btn-ghost-dark"><i class="ph-bold ph-eye"></i> Visualizar</a>
+                                <a href="${d.arquivo_url}" download="${d.titulo}" class="btn-solid-dark"><i class="ph-bold ph-download-simple"></i> Baixar</a>
+                            </div>
+                        </div>
+                    </div>`;
                 });
+                aplicarAnimacoesScroll();
             } catch(e) {}
         }
 
@@ -694,11 +1264,20 @@
                 const container = document.getElementById('lista-avaliacoes'); if(!container) return; container.innerHTML = '';
                 const avaliacoes = await res.json();
                 if (!avaliacoes.length) return container.innerHTML = '<p style="color:#64748b; font-style: italic;">Seja o primeiro a deixar um depoimento!</p>';
-                avaliacoes.forEach(av => {
-                    let estrelas = ''; for(let i=0; i<5; i++) { estrelas += i < av.nota ? '<i class="ph-fill ph-star"></i>' : '<i class="ph ph-star"></i>'; }
+                avaliacoes.forEach((av, idx) => {
+                    let delay = (idx % 3) * 0.1;
+                    let estrelas = ''; for(let i=0; i<5; i++) { estrelas += i < av.nota ? '<i class="ph-fill ph-star"></i>' : '<i class="ph-bold ph-star"></i>'; }
                     let avatar = (av.foto_url && av.foto_url.length > 10) ? `<img src="${av.foto_url}">` : `<i class="ph-fill ph-user-circle" style="font-size:40px; color:#cbd5e1;"></i>`;
-                    container.innerHTML += `<div class="comentario-card"><i class="ph-fill ph-quotes quote"></i><div class="comentario-header"><span class="comentario-nome">${avatar} ${av.nome_cliente}</span></div><div class="comentario-estrelas">${estrelas}</div><div class="comentario-texto">"${av.comentario}"</div></div>`;
+                    container.innerHTML += `
+                    <div class="comentario-card reveal" style="transition-delay: ${delay}s">
+                        <i class="ph-fill ph-quotes quote"></i>
+                        <div class="comentario-nome">${avatar} ${av.nome_cliente}</div>
+                        <div class="comentario-estrelas">${estrelas}</div>
+                        <div style="font-style:italic; font-size:15px; color:var(--cor-texto);">"${av.comentario}"</div>
+                        <small style="color:#94a3b8; font-size:12px; font-weight:600;">${av.data_formatada}</small>
+                    </div>`;
                 });
+                aplicarAnimacoesScroll();
             } catch (e) {}
         }
 
@@ -706,77 +1285,121 @@
             return new Promise((resolve) => {
                 const file = fileInput.files[0]; if(!file) return resolve('');
                 if(!file.type.startsWith('image/')) {
-                    if(file.size > 2 * 1024 * 1024) { alert("Arquivo muito pesado!"); return resolve(null); }
+                    if(file.size > 2 * 1024 * 1024) { alert("Arquivo muito pesado! Máximo permitido: 2MB."); return resolve(null); }
                     const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.readAsDataURL(file); return;
                 }
                 const reader = new FileReader();
                 reader.onload = (e) => {
-                    const img = new Image(); img.onload = () => {
+                    const img = new Image();
+                    img.onload = () => {
                         const canvas = document.createElement('canvas'); let w = img.width, h = img.height;
-                        const maxSize = 800; 
+                        const maxSize = 1200; 
                         if(w > maxSize || h > maxSize) { if(w > h) { h = (maxSize/w)*h; w = maxSize; } else { w = (maxSize/h)*w; h = maxSize; } }
                         canvas.width = w; canvas.height = h;
                         const ctx = canvas.getContext('2d'); ctx.drawImage(img, 0, 0, w, h);
-                        resolve(canvas.toDataURL('image/jpeg', 0.6)); 
-                    }; img.src = e.target.result;
-                }; reader.readAsDataURL(file);
+                        resolve(canvas.toDataURL('image/jpeg', 0.7)); 
+                    };
+                    img.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
             });
         }
 
         async function enviarNPS(e) {
             e.preventDefault();
-            const nota = document.querySelector('input[name="rating"]:checked'); if(!nota) return alert("Selecione uma nota de estrelas!");
+            const btn = e.target.querySelector('button[type="submit"]'); const txtOrig = btn.innerHTML; btn.innerHTML = "<i class='ph-bold ph-spinner ph-spin'></i> Enviando..."; btn.disabled = true;
+            const nota = document.querySelector('input[name="rating"]:checked'); if(!nota) { btn.innerHTML = txtOrig; btn.disabled=false; return alert("Selecione uma nota de estrelas!"); }
             const fotoB64 = await lerArquivoCompress(document.getElementById('nps-foto'));
             try {
                 await fetch(`${API_URL}/cliente/${CLIENTE_ID}/nps`, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({nota: nota.value, comentario: document.getElementById('nps-comentario').value, nome: document.getElementById('nps-nome').value, foto_url: fotoB64}) });
-                alert("Sua avaliação foi enviada e está aguardando aprovação!"); e.target.reset();
+                alert("Avaliação submetida para curadoria! Obrigado."); e.target.reset();
             } catch(err) { alert("Erro de comunicação."); }
+            btn.innerHTML = txtOrig; btn.disabled=false;
         }
 
         async function enviarCurriculo(e) {
             e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]'); const txtOrig = btn.innerHTML; btn.innerHTML = "<i class='ph-bold ph-spinner ph-spin'></i> Enviando..."; btn.disabled = true;
             const payload = {nome: document.getElementById('rh-nome').value, email: document.getElementById('rh-email').value, mensagem: "[CURRÍCULO] " + document.getElementById('rh-msg').value};
             try { await fetch(`${API_URL}/cliente/${CLIENTE_ID}/contato`, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload) }); alert("Candidatura enviada com sucesso!"); e.target.reset(); } catch(err) { alert("Erro."); }
+            btn.innerHTML = txtOrig; btn.disabled=false;
         }
 
         async function enviarContatoSite(e, prefixo) {
             e.preventDefault();
+            const btn = e.target.querySelector('button[type="submit"]'); const txtOrig = btn.innerHTML; btn.innerHTML = "<i class='ph-bold ph-spinner ph-spin'></i> Enviando..."; btn.disabled = true;
             const payload = {nome: document.getElementById('ct-nome').value, email: document.getElementById('ct-email').value, mensagem: prefixo + " " + document.getElementById('ct-msg').value};
-            try { await fetch(`${API_URL}/cliente/${CLIENTE_ID}/contato`, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload) }); alert("Mensagem recebida com sucesso!"); e.target.reset(); } catch(err) { alert("Erro."); }
+            try { await fetch(`${API_URL}/cliente/${CLIENTE_ID}/contato`, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload) }); alert("Mensagem enviada com sucesso!"); e.target.reset(); } catch(err) { alert("Erro."); }
+            btn.innerHTML = txtOrig; btn.disabled=false;
         }
 
         async function enviarOuvidoria(e) {
             e.preventDefault();
-            try { await fetch(`${API_URL}/cliente/${CLIENTE_ID}/ouvidoria`, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({mensagem: document.getElementById('ouvidoria-msg').value}) }); alert("Relato sigiloso enviado para a Ouvidoria."); e.target.reset(); } catch(err) { alert("Erro."); }
+            const btn = e.target.querySelector('button[type="submit"]'); const txtOrig = btn.innerHTML; btn.innerHTML = "<i class='ph-bold ph-spinner ph-spin'></i> Criptografando..."; btn.disabled = true;
+            try { await fetch(`${API_URL}/cliente/${CLIENTE_ID}/ouvidoria`, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({mensagem: document.getElementById('ouvidoria-msg').value}) }); alert("Relato recebido na Ouvidoria Segura."); e.target.reset(); } catch(err) { alert("Erro."); }
+            btn.innerHTML = txtOrig; btn.disabled=false;
         }
 
-        // ================= CHATBOT IA ÁRVORE =================
+        // ================= CHATBOT IA PROFISSIONAL =================
+        function toggleChat() { 
+            const w = document.getElementById('chat-widget');
+            if (w.classList.contains('active')) {
+                w.classList.remove('active');
+                setTimeout(() => w.style.display = 'none', 300);
+            } else {
+                w.style.display = 'flex';
+                setTimeout(() => w.classList.add('active'), 10);
+                const corpo = document.getElementById('chat-body');
+                corpo.scrollTop = corpo.scrollHeight;
+            }
+        }
+
         async function carregarFluxosChatbot() {
             try {
                 const res = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/chatbot`);
                 if(res.ok) { chatNodes = (await res.json()).fluxo; }
-                if(chatNodes.length > 0) { document.getElementById('btn-chat-toggle').style.display = 'flex'; renderChatNode('inicio'); }
+                if(chatNodes.length > 0) { 
+                    document.getElementById('btn-chat-toggle').style.display = 'flex'; 
+                    try {
+                        const custom = JSON.parse(window.__CLIENT_CONFIG__.textos_customizados || '{}');
+                        if(custom.chatbot && custom.chatbot.nome) document.getElementById('chat-bot-name').innerText = custom.chatbot.nome;
+                    } catch(e){}
+                    renderChatNode('inicio'); 
+                }
             } catch(e) {}
         }
-        function renderChatNode(nodeKey) {
+
+        function showTyping(callback, delay=800) {
             const corpo = document.getElementById('chat-body');
             document.querySelectorAll('.chat-option-btn').forEach(b => b.style.display = 'none');
-            const node = chatNodes.find(n => n.step_key === nodeKey);
-            if(!node) {
-                corpo.innerHTML += `<div class="chat-msg bot">Desculpe, não entendi. Vamos recomeçar?</div>`;
-                setTimeout(() => renderChatNode('inicio'), 1000); return;
-            }
-            corpo.innerHTML += `<div class="chat-msg bot">${node.mensagem}</div>`;
-            currentChatBotoes = [];
-            try {
-                currentChatBotoes = JSON.parse(node.botoes_json);
-                currentChatBotoes.forEach(b => {
-                    const btnEl = document.createElement('button'); btnEl.className = 'chat-option-btn'; btnEl.textContent = b.label;
-                    btnEl.onclick = () => { corpo.innerHTML += `<div class="chat-msg user">${b.label}</div>`; setTimeout(() => renderChatNode(b.next_step), 500); };
-                    corpo.appendChild(btnEl);
-                });
-            } catch(e) {}
+            const typeInd = document.createElement('div');
+            typeInd.className = 'chat-msg bot typing-indicator';
+            typeInd.innerHTML = '<span></span><span></span><span></span>';
+            corpo.appendChild(typeInd);
             corpo.scrollTop = corpo.scrollHeight;
+            setTimeout(() => { typeInd.remove(); callback(); }, delay);
+        }
+
+        function renderChatNode(nodeKey) {
+            const node = chatNodes.find(n => n.step_key === nodeKey);
+            showTyping(() => {
+                const corpo = document.getElementById('chat-body');
+                if(!node) {
+                    corpo.innerHTML += `<div class="chat-msg bot">Houve um erro no meu sistema. Vamos recomeçar?</div>`;
+                    setTimeout(() => renderChatNode('inicio'), 1500); return;
+                }
+                corpo.innerHTML += `<div class="chat-msg bot">${node.mensagem.replace(/\n/g, '<br>')}</div>`;
+                currentChatBotoes = [];
+                try {
+                    currentChatBotoes = JSON.parse(node.botoes_json);
+                    currentChatBotoes.forEach(b => {
+                        const btnEl = document.createElement('button'); btnEl.className = 'chat-option-btn'; btnEl.textContent = b.label;
+                        btnEl.onclick = () => { corpo.innerHTML += `<div class="chat-msg user">${b.label}</div>`; renderChatNode(b.next_step); };
+                        corpo.appendChild(btnEl);
+                    });
+                } catch(e) {}
+                corpo.scrollTop = corpo.scrollHeight;
+            });
         }
 
         function enviarRespostaChat() {
@@ -786,36 +1409,95 @@
             const corpo = document.getElementById('chat-body');
             corpo.innerHTML += `<div class="chat-msg user">${userText}</div>`;
             input.value = '';
+            corpo.scrollTop = corpo.scrollHeight;
             
             const matchedBtn = currentChatBotoes.find(b => b.label.toLowerCase().includes(userText.toLowerCase()));
             if(matchedBtn) {
-                setTimeout(() => renderChatNode(matchedBtn.next_step), 500);
+                renderChatNode(matchedBtn.next_step);
             } else {
-                setTimeout(() => {
-                    corpo.innerHTML += `<div class="chat-msg bot">Não consegui entender sua solicitação. 😕 Por favor, escolha uma opção abaixo:</div>`;
+                showTyping(() => {
+                    corpo.innerHTML += `<div class="chat-msg bot">Desculpe, não consegui entender. 😅<br>Escolha uma das opções abaixo ou tente novamente:</div>`;
                     currentChatBotoes.forEach(b => {
                         const btnEl = document.createElement('button'); btnEl.className = 'chat-option-btn'; btnEl.textContent = b.label;
-                        btnEl.onclick = () => { corpo.innerHTML += `<div class="chat-msg user">${b.label}</div>`; setTimeout(() => renderChatNode(b.next_step), 500); };
+                        btnEl.onclick = () => { corpo.innerHTML += `<div class="chat-msg user">${b.label}</div>`; renderChatNode(b.next_step); };
                         corpo.appendChild(btnEl);
                     });
                     corpo.scrollTop = corpo.scrollHeight;
-                }, 800);
+                }, 1000);
             }
         }
 
-        // ================= CMS CLIENTE =================
+        // ================= CMS CLIENTE (ÁREA LOGADA E SPLIT-VIEW) =================
         function toggleAccordion(btn) {
             const item = btn.closest('.drag-item'); const body = item.querySelector('.drag-body'); const icon = btn.querySelector('i');
             if(body.classList.contains('open')) { body.classList.remove('open'); icon.style.transform = 'rotate(0deg)'; } 
             else { body.classList.add('open'); icon.style.transform = 'rotate(180deg)'; }
         }
+        
+        function changeBannerType() {
+            const type = document.getElementById('banner-tipo').value;
+            document.getElementById('banner-fields-fixo').style.display = type === 'fixo' ? 'block' : 'none';
+            document.getElementById('banner-fields-carrossel').style.display = type === 'carrossel' ? 'block' : 'none';
+        }
+
+        let draggedItem = null;
 
         function renderLayoutBuilderCMS(order, customTxt, contatos, config) {
             const list = document.getElementById('layout-list'); list.innerHTML = '';
-            const fixedLi = document.createElement('li'); fixedLi.className = 'drag-item'; fixedLi.style.borderColor = '#38bdf8'; fixedLi.style.borderWidth = '2px'; fixedLi.style.background = '#f0f9ff';
-            fixedLi.innerHTML = `<div class="drag-header"><div style="display:flex; align-items:center; gap:10px;"><i class="ph ph-image" style="color:var(--cor-secundaria); font-size:20px;"></i> <span>Banner Principal (Fixo)</span></div><button type="button" class="btn-acc" onclick="toggleAccordion(this)"><i class="ph ph-caret-down" style="font-size:20px;"></i></button></div>
-                <div class="drag-body"><div class="form-group" style="margin:0;"><label>Nome Oficial</label><input type="text" id="bld-nome" value="${config.nome_empresa || ''}"></div><div class="form-group" style="margin:10px 0 0 0;"><label>Slogan do Banner</label><input type="text" id="bld-slogan" value="${config.slogan || ''}"></div><div class="form-group" style="margin:10px 0 0 0;"><label>Trocar Imagem de Fundo (Vazio = Manter)</label><input type="file" id="bld-hero-file" accept="image/*"></div></div>`;
+            
+            const bannerConf = customTxt.banner_config || { tipo: 'fixo', autoplay: true, loop: true, tempo: 5, slides: [{},{},{}] };
+            
+            const fixedLi = document.createElement('li'); fixedLi.className = 'drag-item'; fixedLi.style.borderColor = 'var(--cor-secundaria)'; fixedLi.style.borderWidth = '2px'; fixedLi.style.background = 'var(--cor-secundaria-light)';
+            fixedLi.innerHTML = `
+                <div class="drag-header" style="background:transparent;"><div style="display:flex; align-items:center; gap:10px;"><i class="ph-fill ph-image" style="color:var(--cor-secundaria); font-size:24px;"></i> <span>Identidade Visual & Banner Principal</span></div><button type="button" class="btn-acc" onclick="toggleAccordion(this)"><i class="ph-bold ph-caret-down" style="font-size:18px;"></i></button></div>
+                <div class="drag-body" style="background:transparent;">
+                    <div class="form-group"><label>Sua Logomarca Oficial (PNG/JPG)</label><input type="file" id="cfg-logo" accept="image/*" style="background: white;"></div>
+                    <div class="form-group"><label>Nome Oficial da Empresa</label><input type="text" id="bld-nome" value="${config.nome_empresa || ''}"></div>
+                    <hr style="border:0; border-bottom:1px solid #cbd5e1; margin: 20px 0;">
+                    
+                    <div class="form-group">
+                        <label>Formato do Banner Principal</label>
+                        <select id="banner-tipo" onchange="changeBannerType()">
+                            <option value="fixo" ${bannerConf.tipo !== 'carrossel' ? 'selected' : ''}>Imagem Fixa (1 Foto)</option>
+                            <option value="carrossel" ${bannerConf.tipo === 'carrossel' ? 'selected' : ''}>Carrossel Dinâmico (Até 3 Fotos)</option>
+                        </select>
+                    </div>
+
+                    <div id="banner-fields-fixo" style="display: ${bannerConf.tipo !== 'carrossel' ? 'block' : 'none'};">
+                        <div class="form-group"><label>Slogan do Banner</label><input type="text" id="bld-slogan" value="${config.slogan || ''}"></div>
+                        <div class="form-group"><label>Trocar Imagem de Fundo Fixo (Vazio para manter a atual)</label><input type="file" id="bld-hero-file" accept="image/*" style="background:white;"></div>
+                    </div>
+
+                    <div id="banner-fields-carrossel" style="display: ${bannerConf.tipo === 'carrossel' ? 'block' : 'none'}; background: white; padding: 20px; border-radius: 12px; border: 1px solid #cbd5e1; margin-top:20px;">
+                        <div style="display:flex; gap:15px; margin-bottom: 20px;">
+                            <div class="form-group" style="flex:1; margin:0;"><label>Avanço Automático (Autoplay)</label><select id="banner-auto"><option value="true" ${bannerConf.autoplay !== false ? 'selected':''}>Ligado</option><option value="false" ${bannerConf.autoplay === false ? 'selected':''}>Desligado</option></select></div>
+                            <div class="form-group" style="flex:1; margin:0;"><label>Repetição (Loop Infinita)</label><select id="banner-loop"><option value="true" ${bannerConf.loop !== false ? 'selected':''}>Ligado</option><option value="false" ${bannerConf.loop === false ? 'selected':''}>Desligado</option></select></div>
+                            <div class="form-group" style="flex:1; margin:0;"><label>Tempo por Slide (Segundos)</label><input type="number" id="banner-tempo" value="${bannerConf.tempo || 5}" min="2" max="15"></div>
+                        </div>
+                        
+                        <div style="background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid #cbd5e1; margin-bottom: 10px;">
+                            <h4 style="font-size: 14px; margin-bottom: 10px; color: var(--cor-primaria);"><i class="ph-bold ph-image"></i> Destaque 1</h4>
+                            <div class="form-group"><input type="text" id="bld-c-tit1" placeholder="Título Principal" value="${bannerConf.slides?.[0]?.titulo || ''}"></div>
+                            <div class="form-group"><input type="text" id="bld-c-sub1" placeholder="Slogan ou Subtítulo" value="${bannerConf.slides?.[0]?.sub || ''}"></div>
+                            <div class="form-group" style="margin:0;"><label>Imagem de Fundo (Recomendado 1920x1080)</label><input type="file" id="bld-c-img1" accept="image/*" style="background:white;"></div>
+                        </div>
+                        <div style="background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid #cbd5e1; margin-bottom: 10px;">
+                            <h4 style="font-size: 14px; margin-bottom: 10px; color: var(--cor-primaria);"><i class="ph-bold ph-image"></i> Destaque 2</h4>
+                            <div class="form-group"><input type="text" id="bld-c-tit2" placeholder="Título Principal" value="${bannerConf.slides?.[1]?.titulo || ''}"></div>
+                            <div class="form-group"><input type="text" id="bld-c-sub2" placeholder="Slogan ou Subtítulo" value="${bannerConf.slides?.[1]?.sub || ''}"></div>
+                            <div class="form-group" style="margin:0;"><label>Imagem de Fundo</label><input type="file" id="bld-c-img2" accept="image/*" style="background:white;"></div>
+                        </div>
+                        <div style="background: #f8fafc; padding: 15px; border-radius: 8px; border: 1px solid #cbd5e1;">
+                            <h4 style="font-size: 14px; margin-bottom: 10px; color: var(--cor-primaria);"><i class="ph-bold ph-image"></i> Destaque 3</h4>
+                            <div class="form-group"><input type="text" id="bld-c-tit3" placeholder="Título Principal" value="${bannerConf.slides?.[2]?.titulo || ''}"></div>
+                            <div class="form-group"><input type="text" id="bld-c-sub3" placeholder="Slogan ou Subtítulo" value="${bannerConf.slides?.[2]?.sub || ''}"></div>
+                            <div class="form-group" style="margin:0;"><label>Imagem de Fundo</label><input type="file" id="bld-c-img3" accept="image/*" style="background:white;"></div>
+                        </div>
+                    </div>
+                </div>`;
             list.appendChild(fixedLi);
+
+            Object.keys(defaultTexts).forEach(key => { if(!order.includes(key) && key !== 'mod_intranet') order.push(key); });
 
             order.forEach((key) => {
                 if(key === 'mod_intranet' || !defaultTexts[key]) return;
@@ -823,23 +1505,74 @@
                 const cSub = customTxt[key]?.sub || defaultTexts[key].sub;
 
                 const li = document.createElement('li'); li.className = 'drag-item'; li.dataset.key = key;
-                let extraFields = '';
-                if(key === 'portfolio') extraFields = `<div class="form-group" style="margin-top:10px;"><label>Botão PDF</label><input type="text" id="bld-pdf-nome" value="${config.pdf_nome || 'Download Portfólio'}"></div><div class="form-group" style="margin-top:10px;"><label>Novo PDF (Vazio = Manter)</label><input type="file" id="bld-pdf-file" accept="application/pdf"></div>`;
-                if(key === 'contato') extraFields = `<div class="form-group" style="margin-top:10px;"><label>Telefone Oficial</label><input type="text" id="bld-tel" value="${contatos?.telefone || config.telefone || ''}"></div><div class="form-group" style="margin-top:10px;"><label>E-mail Corporativo</label><input type="text" id="bld-email" value="${contatos?.email || config.email_contato || ''}"></div><div class="form-group" style="margin-top:10px;"><label>WhatsApp Link</label><input type="text" id="bld-wpp" value="${contatos?.whatsapp || config.whatsapp || ''}"></div>`;
 
-                li.innerHTML = `<div class="drag-header"><div style="display:flex; align-items:center; gap:10px;"><i class="ph ph-dots-six-vertical drag-handle"></i><span><strong class="display-title">${cTitle}</strong></span></div><button type="button" class="btn-acc" onclick="toggleAccordion(this)"><i class="ph ph-caret-down" style="font-size:20px;"></i></button></div>
-                    <div class="drag-body"><div class="form-group" style="margin:0;"><label>Título da Seção</label><input type="text" class="custom-title" data-key="${key}" value="${cTitle}" onkeyup="this.closest('.drag-item').querySelector('.display-title').innerText = this.value"></div><div class="form-group" style="margin-top:10px;"><label>Texto / Subtítulo</label><textarea class="custom-sub" data-key="${key}" style="height:60px;">${cSub}</textarea></div>${extraFields}</div>`;
+                let extraFields = '';
+                if(key === 'portfolio') {
+                    extraFields = `<div class="form-group" style="margin-top:15px;"><label>Texto do Botão de Download</label><input type="text" id="bld-pdf-nome" value="${config.pdf_nome || 'Download Portfólio'}"></div><div class="form-group" style="margin-top:15px;"><label>Arquivo PDF Atualizado (Vazio = Manter)</label><input type="file" id="bld-pdf-file" accept="application/pdf"></div>`;
+                }
+                if(key === 'contato') {
+                    const contatos = config.contatos_json ? JSON.parse(config.contatos_json) : {};
+                    extraFields = `<div class="form-group" style="margin-top:15px;"><label>Telefone Oficial</label><input type="text" id="bld-tel" value="${contatos.telefone || config.telefone || ''}"></div><div class="form-group" style="margin-top:15px;"><label>E-mail Corporativo</label><input type="text" id="bld-email" value="${contatos.email || config.email_contato || ''}"></div><div class="form-group" style="margin-top:15px;"><label>Link do WhatsApp</label><input type="text" id="bld-wpp" value="${contatos.whatsapp || config.whatsapp || ''}" placeholder="https://wa.me/55..."></div>`;
+                }
+                if(key === 'mod_chatbot') {
+                    extraFields = `<div class="form-group" style="margin-top:15px;"><label>Nome do Assistente Virtual</label><input type="text" id="bld-bot-name" value="${customTxt.chatbot?.nome || 'Assistente IA'}"></div>`;
+                }
+
+                li.innerHTML = `
+                    <div class="drag-header"><div style="display:flex; align-items:center; gap:12px;"><i class="ph-bold ph-dots-six-vertical drag-handle" title="Arraste para mover"></i><span><strong class="display-title" style="font-size:15px;">${cTitle}</strong></span></div><button type="button" class="btn-acc" onclick="toggleAccordion(this)"><i class="ph-bold ph-caret-down"></i></button></div>
+                    <div class="drag-body">
+                        <div class="form-group"><label>Título da Seção (Exibido no Site)</label><input type="text" class="custom-title" data-key="${key}" value="${cTitle}" onkeyup="this.closest('.drag-item').querySelector('.display-title').innerText = this.value"></div>
+                        <div class="form-group"><label>Subtítulo de Apoio</label><textarea class="custom-sub" data-key="${key}" style="height:80px;">${cSub}</textarea></div>
+                        ${extraFields}
+                    </div>`;
 
                 const handle = li.querySelector('.drag-handle');
-                handle.addEventListener('mousedown', () => li.draggable = true); handle.addEventListener('mouseup', () => li.draggable = false); li.addEventListener('dragend', () => li.draggable = false);
-                li.addEventListener('dragstart', ev => ev.dataTransfer.setData('text/plain', key));
-                li.addEventListener('dragover', ev => ev.preventDefault());
+                
+                handle.addEventListener('mouseenter', () => { li.setAttribute('draggable', 'true'); });
+                handle.addEventListener('mouseleave', () => { li.removeAttribute('draggable'); });
+                
+                li.addEventListener('dragstart', ev => {
+                    draggedItem = li;
+                    ev.dataTransfer.effectAllowed = 'move';
+                    ev.dataTransfer.setData('text/plain', key);
+                    setTimeout(() => li.classList.add('dragging-item'), 0);
+                });
+                li.addEventListener('dragend', () => {
+                    li.classList.remove('dragging-item');
+                    document.querySelectorAll('.drag-item').forEach(el => el.style.borderTop = '');
+                    draggedItem = null;
+                });
+                li.addEventListener('dragover', ev => {
+                    ev.preventDefault();
+                    ev.dataTransfer.dropEffect = 'move';
+                    if(draggedItem !== li) li.style.borderTop = '3px solid var(--cor-secundaria)';
+                });
+                li.addEventListener('dragleave', ev => {
+                    li.style.borderTop = '';
+                });
                 li.addEventListener('drop', ev => {
-                    ev.preventDefault(); const dragged = ev.dataTransfer.getData('text/plain');
+                    ev.preventDefault(); li.style.borderTop = '';
+                    const dragged = ev.dataTransfer.getData('text/plain');
                     if (!dragged || dragged === key) return;
+                    
                     const arr = [...document.querySelectorAll('#layout-list .drag-item[data-key]')].map(el => el.dataset.key);
-                    arr.splice(arr.indexOf(dragged), 1); arr.splice(arr.indexOf(key), 0, dragged);
-                    renderLayoutBuilderCMS(arr, getCustomTxtFromDOM(), contatos, config);
+                    const fromIndex = arr.indexOf(dragged);
+                    const toIndex = arr.indexOf(key);
+                    
+                    if(fromIndex !== -1 && toIndex !== -1) {
+                        arr.splice(fromIndex, 1); 
+                        arr.splice(toIndex, 0, dragged);
+                        
+                        let currentCustom = getCustomTxtFromDOM();
+                        if(window.__CLIENT_CONFIG__ && window.__CLIENT_CONFIG__.textos_customizados) {
+                            try {
+                                let oldCustom = JSON.parse(window.__CLIENT_CONFIG__.textos_customizados);
+                                currentCustom.banner_config = oldCustom.banner_config; 
+                            } catch(e) {}
+                        }
+                        window.__CLIENT_CONFIG__.textos_customizados = JSON.stringify(currentCustom);
+                        renderLayoutBuilderCMS(arr, currentCustom, contatos, config);
+                    }
                 });
                 list.appendChild(li);
             });
@@ -847,14 +1580,51 @@
 
         function getCustomTxtFromDOM() {
             let customTxt = {};
+            try { customTxt = JSON.parse(window.__CLIENT_CONFIG__.textos_customizados || '{}'); } catch(e){}
             document.querySelectorAll('.custom-title').forEach(el => { if(!customTxt[el.dataset.key]) customTxt[el.dataset.key]={}; customTxt[el.dataset.key].title = el.value; });
             document.querySelectorAll('.custom-sub').forEach(el => { if(!customTxt[el.dataset.key]) customTxt[el.dataset.key]={}; customTxt[el.dataset.key].sub = el.value; });
+            
+            if(!customTxt.chatbot) customTxt.chatbot = {};
+            const botName = document.getElementById('bld-bot-name');
+            if(botName) customTxt.chatbot.nome = botName.value;
+
             return customTxt;
         }
 
-        async function salvarConstrutorCMS() {
+        async function salvarConstrutorCMS(event) {
+            if(event) event.preventDefault();
+            const btnSalvar = event ? event.currentTarget : document.getElementById('btn-salvar-layout'); 
+            const txtOriginal = btnSalvar ? btnSalvar.innerHTML : ''; 
+            if(btnSalvar) { btnSalvar.innerHTML = "<i class='ph-bold ph-spinner ph-spin'></i> Processando..."; btnSalvar.disabled = true; }
+
             const arr = [...document.querySelectorAll('#layout-list .drag-item[data-key]')].map(el => el.dataset.key); arr.push('mod_intranet');
-            const payload = { layout_order: JSON.stringify(arr), textos_customizados: JSON.stringify(getCustomTxtFromDOM()) };
+            
+            let customTxt = getCustomTxtFromDOM();
+            let oldCustom = {}; try{ oldCustom = JSON.parse(window.__CLIENT_CONFIG__.textos_customizados || '{}') }catch(e){}
+
+            const bannerType = document.getElementById('banner-tipo')?.value || 'fixo';
+            const bConfig = {
+                tipo: bannerType,
+                autoplay: document.getElementById('banner-auto')?.value === 'true',
+                loop: document.getElementById('banner-loop')?.value === 'true',
+                tempo: parseInt(document.getElementById('banner-tempo')?.value || '5'),
+                slides: oldCustom.banner_config?.slides || [{},{},{}]
+            };
+
+            for(let i=1; i<=3; i++) {
+                const tit = document.getElementById(`bld-c-tit${i}`);
+                if(tit) bConfig.slides[i-1].titulo = tit.value;
+                const sub = document.getElementById(`bld-c-sub${i}`);
+                if(sub) bConfig.slides[i-1].sub = sub.value;
+                const f = document.getElementById(`bld-c-img${i}`);
+                if(f && f.files[0]) {
+                    const cRes = await lerArquivoCompress(f);
+                    if(cRes) bConfig.slides[i-1].img = cRes;
+                }
+            }
+            customTxt.banner_config = bConfig;
+            
+            const payload = { layout_order: JSON.stringify(arr), textos_customizados: JSON.stringify(customTxt) };
             
             const contatos = { telefone: document.getElementById('bld-tel')?.value, email: document.getElementById('bld-email')?.value, whatsapp: document.getElementById('bld-wpp')?.value };
             payload.contatos_json = JSON.stringify(contatos);
@@ -863,84 +1633,140 @@
             if(document.getElementById('bld-slogan')) payload.slogan = document.getElementById('bld-slogan').value;
             if(document.getElementById('bld-pdf-nome')) payload.pdf_nome = document.getElementById('bld-pdf-nome').value;
 
-            const btnSalvar = event.target; btnSalvar.innerHTML = "Processando..."; btnSalvar.disabled = true;
-
+            const logoFile = document.getElementById('cfg-logo');
+            if(logoFile && logoFile.files[0]) { const lRes = await lerArquivoCompress(logoFile); if(lRes) payload.logo_url = lRes; }
+            
             const heroFile = document.getElementById('bld-hero-file');
             if(heroFile && heroFile.files[0]) { const hRes = await lerArquivoCompress(heroFile); if(hRes !== null) payload.hero_imagem_url = hRes; }
+            
             const pdfFile = document.getElementById('bld-pdf-file');
             if(pdfFile && pdfFile.files[0]) { const pRes = await lerArquivoCompress(pdfFile); if(pRes !== null) payload.pdf_url = pRes; }
 
             try {
                 const res = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/config-site?token=${clientToken}`, { method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload) });
-                if(res.ok) { alert("Layout salvo com sucesso!"); location.reload(); } else throw new Error();
-            } catch(e) { alert("Erro de Autorização. Tente logar novamente."); btnSalvar.innerHTML = "Aplicar ao Site"; btnSalvar.disabled = false; }
+                if(res.ok) { 
+                    if(btnSalvar) { btnSalvar.innerHTML = txtOriginal; btnSalvar.disabled = false; }
+                    alert("Layout e Identidade salvos com sucesso!"); location.reload(); 
+                } else throw new Error();
+            } catch(e) { 
+                alert("Erro de Comunicação. Tente novamente."); 
+                if(btnSalvar) { btnSalvar.innerHTML = txtOriginal; btnSalvar.disabled = false; }
+            }
         }
 
         async function carregarCaixasEntrada() {
             try {
-                const h = { 'Authorization': `Bearer ${clientToken}` };
+                const h = authHeaders();
                 const rC = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/mensagens_contato`, { headers: h });
-                document.getElementById('inbox-contato').innerHTML = (await rC.json()).map(c => `<div style="background:#fff; padding:15px; border-radius:8px; border:1px solid #cbd5e1; font-size:14px;"><strong style="color:var(--cor-primaria);">${c.nome}</strong> <span style="color:var(--cor-secundaria);">(${c.email})</span><p style="margin-top:5px;">${c.mensagem}</p></div>`).join('');
+                document.getElementById('inbox-contato').innerHTML = (await rC.json()).map(c => `
+                    <div class="inbox-msg-card">
+                        <div class="inbox-msg-header">
+                            <span class="nome">${c.nome}</span>
+                            <span class="email">${c.email}</span>
+                            <span class="data">${c.data_envio}</span>
+                        </div>
+                        <div class="inbox-msg-body">${c.mensagem}</div>
+                    </div>`).join('');
+                
                 const rO = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/ouvidoria`, { headers: h });
-                document.getElementById('inbox-ouvidoria').innerHTML = (await rO.json()).map(o => `<div style="background:#fff; padding:15px; border-radius:8px; border:1px solid #fecdd3; font-size:14px;"><strong style="color:#e11d48;"><i class="ph-fill ph-warning-circle"></i> Denúncia</strong><p style="margin-top:5px; color:#9f1239;">${o.mensagem}</p></div>`).join('');
+                document.getElementById('inbox-ouvidoria').innerHTML = (await rO.json()).map(o => `
+                    <div class="inbox-msg-card ouvidoria">
+                        <div class="inbox-msg-header">
+                            <span class="nome"><i class="ph-fill ph-warning-circle"></i> Protocolo Confidencial</span>
+                            <span class="data">${o.data_envio}</span>
+                        </div>
+                        <div class="inbox-msg-body">${o.mensagem}</div>
+                    </div>`).join('');
             } catch(e) {}
         }
 
         async function carregarListasEdicaoCMS() {
             try {
-                const resS = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/servicos_admin?token=${clientToken}`);
-                document.getElementById('cms-lista-servicos').innerHTML = (await resS.json()).map(s => `<div class="lista-adm-item"><span><span class="status-badge status-${s.status}">${s.status}</span> <i class="ph ${s.icone}" style="color:var(--cor-secundaria);"></i> <strong>${s.titulo}</strong></span><div class="lista-acoes"><button onclick="prepEditServ(${s.id}, '${textToJS(s.titulo)}', '${textToJS(s.descricao)}', '${s.status}')" class="btn-editar"><i class="ph-fill ph-pencil"></i></button><button onclick="excluirAPI('servicos', ${s.id})" class="btn-excluir"><i class="ph-fill ph-trash"></i></button></div></div>`).join('');
+                const h = authHeaders();
+                const resS = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/servicos_admin`, { headers: h });
+                document.getElementById('cms-lista-servicos').innerHTML = (await resS.json()).map(s => `
+                    <div class="lista-adm-item">
+                        <span><span class="status-badge status-${s.status}">${s.status}</span> <strong style="color:var(--cor-primaria); font-size:15px;">${s.titulo}</strong></span>
+                        <div class="lista-acoes">
+                            <button onclick="prepEditServ(${s.id}, '${textToJS(s.titulo)}', '${textToJS(s.descricao)}', '${s.status}')" class="btn-editar" title="Editar"><i class="ph-bold ph-pencil-simple"></i></button>
+                            <button onclick="excluirAPI('servicos', ${s.id})" class="btn-excluir" title="Excluir"><i class="ph-bold ph-trash"></i></button>
+                        </div>
+                    </div>`).join('');
                 
-                const resN = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/noticias_admin?token=${clientToken}`);
-                document.getElementById('cms-lista-noticias').innerHTML = (await resN.json()).map(n => `<div class="lista-adm-item"><span style="max-width:60%; overflow:hidden; white-space:nowrap;"><span class="status-badge status-${n.status}">${n.status}</span> <strong>${n.titulo}</strong></span><div class="lista-acoes"><button onclick="prepEditNotic(${n.id}, '${textToJS(n.titulo)}', '${textToJS(n.conteudo)}', '${n.status}')" class="btn-editar"><i class="ph-fill ph-pencil"></i></button><button onclick="excluirAPI('noticias', ${n.id})" class="btn-excluir"><i class="ph-fill ph-trash"></i></button></div></div>`).join('');
+                const resN = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/noticias_admin`, { headers: h });
+                document.getElementById('cms-lista-noticias').innerHTML = (await resN.json()).map(n => `
+                    <div class="lista-adm-item">
+                        <span style="max-width:65%; overflow:hidden; white-space:nowrap;"><span class="status-badge status-${n.status}">${n.status}</span> <strong style="color:var(--cor-primaria); font-size:15px;">${n.titulo}</strong></span>
+                        <div class="lista-acoes">
+                            <button onclick="prepEditNotic(${n.id}, '${textToJS(n.titulo)}', '${textToJS(n.conteudo)}', '${n.status}')" class="btn-editar" title="Editar"><i class="ph-bold ph-pencil-simple"></i></button>
+                            <button onclick="excluirAPI('noticias', ${n.id})" class="btn-excluir" title="Excluir"><i class="ph-bold ph-trash"></i></button>
+                        </div>
+                    </div>`).join('');
                 
-                const resT = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/transparencia_admin?token=${clientToken}`);
-                document.getElementById('cms-lista-transparencia').innerHTML = (await resT.json()).map(d => `<div class="lista-adm-item"><span style="max-width:60%; overflow:hidden; white-space:nowrap;"><span class="status-badge status-${d.status}">${d.status}</span> <strong>${d.titulo}</strong></span><div class="lista-acoes"><button onclick="prepEditTransp(${d.id}, '${textToJS(d.titulo)}', '${textToJS(d.descricao)}', '${d.status}')" class="btn-editar"><i class="ph-fill ph-pencil"></i></button><button onclick="excluirAPI('transparencia', ${d.id})" class="btn-excluir"><i class="ph-fill ph-trash"></i></button></div></div>`).join('');
+                const resT = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/transparencia_admin`, { headers: h });
+                document.getElementById('cms-lista-transparencia').innerHTML = (await resT.json()).map(d => `
+                    <div class="lista-adm-item">
+                        <span style="max-width:65%; overflow:hidden; white-space:nowrap;"><span class="status-badge status-${d.status}">${d.status}</span> <strong style="color:var(--cor-primaria); font-size:15px;">${d.titulo}</strong></span>
+                        <div class="lista-acoes">
+                            <button onclick="prepEditTransp(${d.id}, '${textToJS(d.titulo)}', '${textToJS(d.descricao)}', '${d.status}')" class="btn-editar" title="Editar"><i class="ph-bold ph-pencil-simple"></i></button>
+                            <button onclick="excluirAPI('transparencia', ${d.id})" class="btn-excluir" title="Excluir"><i class="ph-bold ph-trash"></i></button>
+                        </div>
+                    </div>`).join('');
             } catch(e) {}
         }
 
-        function prepEditServ(id, tit, desc, stat) { editServId = id; document.getElementById('serv-titulo').value=tit; document.getElementById('serv-desc').value=desc; document.getElementById('serv-status').value=stat; document.getElementById('btn-submit-serv').innerHTML="Salvar Edição"; }
-        function prepEditNotic(id, tit, cont, stat) { editNoticId = id; document.getElementById('noticia-titulo').value=tit; document.getElementById('noticia-conteudo').value=cont; document.getElementById('noticia-status').value=stat; document.getElementById('btn-submit-noticia').innerHTML="Salvar Alterações"; }
-        function prepEditTransp(id, tit, desc, stat) { editTranspId = id; document.getElementById('transparencia-titulo').value=tit; document.getElementById('doc-desc').value=desc; document.getElementById('transp-status').value=stat; document.getElementById('btn-submit-transp').innerHTML="Atualizar Documento"; }
+        function prepEditServ(id, tit, desc, stat) { editServId = id; document.getElementById('serv-titulo').value=tit; document.getElementById('serv-desc').value=desc; document.getElementById('serv-status').value=stat; document.getElementById('btn-submit-serv').innerHTML='<i class="ph-bold ph-floppy-disk"></i> Salvar Edição'; }
+        function prepEditNotic(id, tit, cont, stat) { editNoticId = id; document.getElementById('noticia-titulo').value=tit; document.getElementById('noticia-conteudo').value=cont; document.getElementById('noticia-status').value=stat; document.getElementById('btn-submit-noticia').innerHTML='<i class="ph-bold ph-floppy-disk"></i> Salvar Edição'; }
+        function prepEditTransp(id, tit, desc, stat) { editTranspId = id; document.getElementById('transparencia-titulo').value=tit; document.getElementById('doc-desc').value=desc; document.getElementById('transp-status').value=stat; document.getElementById('btn-submit-transp').innerHTML='<i class="ph-bold ph-floppy-disk"></i> Salvar Edição'; }
 
         async function excluirAPI(rota, id) {
-            if(!confirm("Remover este registro definitivamente?")) return;
+            if(!confirm("Atenção! Esta ação removerá o registro permanentemente.\n\nConfirma a exclusão?")) return;
             try {
-                await fetch(`${API_URL}/cliente/${CLIENTE_ID}/${rota}/${id}?token=${clientToken}`, { method: 'DELETE' });
+                await fetch(`${API_URL}/cliente/${CLIENTE_ID}/${rota}/${id}?token=${clientToken}`, { method: 'DELETE', headers: authHeaders() });
                 carregarListasEdicaoCMS(); if(rota==='servicos') carregarServicosPublicos(); if(rota==='noticias') carregarFeedPublico(); if(rota==='transparencia') carregarTransparenciaPublica();
             } catch(e) { alert("Erro de exclusão.") }
         }
 
-        async function publicarServicoCMS() {
-            const payload = { titulo: document.getElementById('serv-titulo').value, descricao: document.getElementById('serv-desc').value, icone: 'ph-check-circle', status: document.getElementById('serv-status').value };
-            if(!payload.titulo) return;
+        async function publicarServicoCMS(event) {
+            if(event) event.preventDefault();
+            const titulo = document.getElementById('serv-titulo').value; const descricao = document.getElementById('serv-desc').value; const stat = document.getElementById('serv-status').value;
+            if(!titulo) return alert("O título é obrigatório.");
+            const btn = document.getElementById('btn-submit-serv'); const textOrig = btn.innerHTML; btn.innerHTML = "<i class='ph-bold ph-spinner ph-spin'></i> Processando..."; btn.disabled = true;
+
+            let imgBase64 = ''; const imgEl = document.getElementById('serv-imagem');
+            if(imgEl.files.length > 0) { imgBase64 = await lerArquivoCompress(imgEl); if(imgBase64 !== null) payload.imagem = imgBase64; }
+
+            const payload = { titulo, descricao, icone: 'ph-cpu', status: stat, imagem: imgBase64 };
             try {
                 if(editServId) await fetch(`${API_URL}/cliente/${CLIENTE_ID}/servicos/${editServId}?token=${clientToken}`, { method: 'PUT', headers: authHeaders(), body: JSON.stringify(payload) });
                 else await fetch(`${API_URL}/cliente/${CLIENTE_ID}/servicos?token=${clientToken}`, { method: 'POST', headers: authHeaders(), body: JSON.stringify(payload) });
-                editServId = null; document.getElementById('serv-titulo').value=''; document.getElementById('serv-desc').value=''; document.getElementById('btn-submit-serv').innerHTML="Adicionar ao Catálogo";
+                editServId = null; document.getElementById('serv-titulo').value=''; document.getElementById('serv-desc').value=''; document.getElementById('serv-imagem').value=''; document.getElementById('btn-submit-serv').innerHTML='<i class="ph-bold ph-plus-circle"></i> Adicionar ao Catálogo';
                 carregarListasEdicaoCMS(); carregarServicosPublicos();
-            } catch(e) { alert("Erro de conexão."); }
-        }
-
-        async function publicarFeedCMS() {
-            const titulo = document.getElementById('noticia-titulo').value; const conteudo = document.getElementById('noticia-conteudo').value; const stat = document.getElementById('noticia-status').value;
-            if(!titulo || !conteudo) return;
-            let imgBase64 = ''; const imgEl = document.getElementById('noticia-imagem');
-            if(imgEl.files.length > 0) { imgBase64 = await lerArquivoCompress(imgEl); if(imgBase64 === null) return; }
-
-            const btn = document.getElementById('btn-submit-noticia'); btn.textContent = "Processando..."; btn.disabled = true;
-            const payload = { titulo, conteudo, imagem: imgBase64, status: stat };
-
-            try {
-                if(editNoticId) await fetch(`${API_URL}/cliente/${CLIENTE_ID}/noticias/${editNoticId}?token=${clientToken}`, { method: 'PUT', headers: authHeaders(), body: JSON.stringify(payload) });
-                else await fetch(`${API_URL}/cliente/${CLIENTE_ID}/noticias?token=${clientToken}`, { method: 'POST', headers: authHeaders(), body: JSON.stringify(payload) });
-                editNoticId = null; document.getElementById('noticia-titulo').value=''; document.getElementById('noticia-conteudo').value=''; document.getElementById('noticia-imagem').value=''; document.getElementById('btn-submit-noticia').innerHTML="Publicar Notícia";
-                carregarListasEdicaoCMS(); carregarFeedPublico();
-            } catch(e) { alert("Erro de Permissão."); }
+            } catch(e) { alert("Erro de conexão."); btn.innerHTML = textOrig; }
             btn.disabled = false;
         }
 
-        async function publicarTransparencia() {
+        async function publicarFeedCMS(event) {
+            if(event) event.preventDefault();
+            const titulo = document.getElementById('noticia-titulo').value; const conteudo = document.getElementById('noticia-conteudo').value; const stat = document.getElementById('noticia-status').value;
+            if(!titulo || !conteudo) return alert("Preencha título e conteúdo!");
+            const btn = document.getElementById('btn-submit-noticia'); const textOrig = btn.innerHTML; btn.innerHTML = "<i class='ph-bold ph-spinner ph-spin'></i> Processando..."; btn.disabled = true;
+
+            let imgBase64 = ''; const imgEl = document.getElementById('noticia-imagem');
+            if(imgEl.files.length > 0) { imgBase64 = await lerArquivoCompress(imgEl); if(imgBase64 === null) {btn.disabled = false; btn.innerHTML=textOrig; return;} }
+
+            const payload = { titulo, conteudo, imagem: imgBase64, status: stat };
+            try {
+                if(editNoticId) await fetch(`${API_URL}/cliente/${CLIENTE_ID}/noticias/${editNoticId}?token=${clientToken}`, { method: 'PUT', headers: authHeaders(), body: JSON.stringify(payload) });
+                else await fetch(`${API_URL}/cliente/${CLIENTE_ID}/noticias?token=${clientToken}`, { method: 'POST', headers: authHeaders(), body: JSON.stringify(payload) });
+                editNoticId = null; document.getElementById('noticia-titulo').value=''; document.getElementById('noticia-conteudo').value=''; document.getElementById('noticia-imagem').value=''; document.getElementById('btn-submit-noticia').innerHTML='<i class="ph-bold ph-paper-plane-right"></i> Postar Mídia';
+                carregarListasEdicaoCMS(); carregarFeedPublico();
+            } catch(e) { alert("Erro de Permissão."); btn.innerHTML = textOrig; }
+            btn.disabled = false;
+        }
+
+        async function publicarTransparencia(event) {
+            if(event) event.preventDefault();
             const titulo = document.getElementById('transparencia-titulo').value; const descricao = document.getElementById('doc-desc').value; const stat = document.getElementById('transp-status').value;
             if(!titulo) return alert("Preencha o nome do documento!");
 
@@ -949,19 +1775,17 @@
             if(arqEl.files.length > 0) { arqBase64 = await lerArquivoCompress(arqEl); if(arqBase64 === null) return; }
             if(capaEl.files.length > 0) { capaBase64 = await lerArquivoCompress(capaEl); if(capaBase64 === null) return; }
 
-            const btn = document.getElementById('btn-submit-transp'); btn.textContent = "Salvando..."; btn.disabled = true;
+            const btn = document.getElementById('btn-submit-transp'); const textOrig = btn.innerHTML; btn.innerHTML = "<i class='ph-bold ph-spinner ph-spin'></i> Salvando..."; btn.disabled = true;
             const payload = { titulo, descricao, arquivo_url: arqBase64, capa_url: capaBase64, status: stat };
 
             try {
                 if(editTranspId) await fetch(`${API_URL}/cliente/${CLIENTE_ID}/transparencia/${editTranspId}?token=${clientToken}`, { method: 'PUT', headers: authHeaders(), body: JSON.stringify(payload) });
                 else await fetch(`${API_URL}/cliente/${CLIENTE_ID}/transparencia?token=${clientToken}`, { method: 'POST', headers: authHeaders(), body: JSON.stringify(payload) });
-                editTranspId = null; document.getElementById('transparencia-titulo').value=''; document.getElementById('doc-desc').value=''; document.getElementById('btn-submit-transp').innerHTML="Subir Documento";
+                editTranspId = null; document.getElementById('transparencia-titulo').value=''; document.getElementById('doc-desc').value=''; document.getElementById('transparencia-capa').value=''; document.getElementById('transparencia-arquivo').value=''; document.getElementById('btn-submit-transp').innerHTML='<i class="ph-bold ph-upload-simple"></i> Fazer Upload de Documento';
                 carregarListasEdicaoCMS(); carregarTransparenciaPublica();
-            } catch(e) { alert("Erro de Permissão."); }
+            } catch(e) { alert("Erro de Permissão."); btn.innerHTML = textOrig; }
             btn.disabled = false;
         }
-
-        initSite();
     </script>
 </body>
 </html>

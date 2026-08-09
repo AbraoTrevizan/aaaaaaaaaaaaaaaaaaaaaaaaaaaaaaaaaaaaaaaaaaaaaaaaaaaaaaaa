@@ -112,7 +112,7 @@ def ensure_schema():
         cursor.execute("CREATE TABLE IF NOT EXISTS contato_msgs (id INT AUTO_INCREMENT PRIMARY KEY, cliente_id INT NOT NULL, nome VARCHAR(255), email VARCHAR(255), mensagem TEXT, lida INT DEFAULT 0, data_envio TIMESTAMP DEFAULT CURRENT_TIMESTAMP)")
         cursor.execute("CREATE TABLE IF NOT EXISTS chatbot_fluxos (id INT AUTO_INCREMENT PRIMARY KEY, cliente_id INT NOT NULL, step_key VARCHAR(100), mensagem TEXT, botoes_json TEXT)")
 
-        # MIGRATIONS AGRESSIVAS - Resolve os erros das imagens (Falta de colunas no banco antigo)
+        # MIGRATIONS AGRESSIVAS - Resolve a falta de colunas no banco antigo
         add_column_if_not_exists(cursor, 'clientes', 'plano', "VARCHAR(50) DEFAULT 'Basico'")
         add_column_if_not_exists(cursor, 'clientes', 'admin_token', "VARCHAR(255)")
         add_column_if_not_exists(cursor, 'clientes', 'painel_adm_senha', "VARCHAR(255)")
@@ -135,7 +135,9 @@ def ensure_schema():
         add_column_if_not_exists(cursor, 'clientes', 'pdf_nome', "VARCHAR(255)")
 
         add_column_if_not_exists(cursor, 'servicos', 'status', "VARCHAR(20) DEFAULT 'publicado'")
+        add_column_if_not_exists(cursor, 'servicos', 'imagem', "LONGTEXT")
         
+        add_column_if_not_exists(cursor, 'noticias', 'conteudo', "TEXT")
         add_column_if_not_exists(cursor, 'noticias', 'categoria', "VARCHAR(100) DEFAULT 'Geral'")
         add_column_if_not_exists(cursor, 'noticias', 'status', "VARCHAR(20) DEFAULT 'publicado'")
         add_column_if_not_exists(cursor, 'noticias', 'destaque', "INT DEFAULT 0")
@@ -148,8 +150,10 @@ def ensure_schema():
         add_column_if_not_exists(cursor, 'transparencia', 'capa_url', "LONGTEXT")
         add_column_if_not_exists(cursor, 'transparencia', 'status', "VARCHAR(20) DEFAULT 'publicado'")
         
+        add_column_if_not_exists(cursor, 'nps', 'comentario', "TEXT")
         add_column_if_not_exists(cursor, 'nps', 'foto_url', "LONGTEXT")
         add_column_if_not_exists(cursor, 'nps', 'status', "VARCHAR(20) DEFAULT 'pendente'")
+        add_column_if_not_exists(cursor, 'nps', 'data_envio', "TIMESTAMP DEFAULT CURRENT_TIMESTAMP")
         
         add_column_if_not_exists(cursor, 'contato_msgs', 'lida', "INT DEFAULT 0")
 
@@ -402,7 +406,8 @@ async def criar_servico(cliente_id: int, request: Request, token: str = None):
     db = get_db()
     try:
         cursor = db.cursor()
-        cursor.execute("INSERT INTO servicos (cliente_id, titulo, descricao, icone, status) VALUES (%s, %s, %s, %s, %s)", (cliente_id, body.get('titulo',''), body.get('descricao',''), body.get('icone','ph-check-circle'), body.get('status','publicado')))
+        cursor.execute("INSERT INTO servicos (cliente_id, titulo, descricao, icone, imagem, status) VALUES (%s, %s, %s, %s, %s, %s)", 
+                       (cliente_id, body.get('titulo',''), body.get('descricao',''), body.get('icone','ph-check-circle'), body.get('imagem',''), body.get('status','publicado')))
         return {"status": "criado"}
     finally:
         db.close()
@@ -414,7 +419,12 @@ async def editar_servico(cliente_id: int, item_id: int, request: Request, token:
     db = get_db()
     try:
         cursor = db.cursor()
-        cursor.execute("UPDATE servicos SET titulo=%s, descricao=%s, icone=%s, status=%s WHERE id=%s AND cliente_id=%s", (body.get('titulo'), body.get('descricao'), body.get('icone','ph-check-circle'), body.get('status', 'publicado'), item_id, cliente_id))
+        if body.get('imagem') and len(body.get('imagem')) > 10:
+            cursor.execute("UPDATE servicos SET titulo=%s, descricao=%s, icone=%s, imagem=%s, status=%s WHERE id=%s AND cliente_id=%s", 
+                           (body.get('titulo'), body.get('descricao'), body.get('icone','ph-check-circle'), body.get('imagem'), body.get('status', 'publicado'), item_id, cliente_id))
+        else:
+            cursor.execute("UPDATE servicos SET titulo=%s, descricao=%s, icone=%s, status=%s WHERE id=%s AND cliente_id=%s", 
+                           (body.get('titulo'), body.get('descricao'), body.get('icone','ph-check-circle'), body.get('status', 'publicado'), item_id, cliente_id))
         return {"status": "ok"}
     finally:
         db.close()

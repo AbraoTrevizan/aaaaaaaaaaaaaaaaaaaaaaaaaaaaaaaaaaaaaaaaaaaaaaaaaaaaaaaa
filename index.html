@@ -8,105 +8,128 @@
 <style>
 * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; }
 :root {
-    --bg-master: #f1f5f9;
+    --bg-master: #f8fafc;
     --cor-primaria: #0f172a;
     --text-on-primaria: #ffffff;
     --cor-secundaria: #38bdf8;
+    --shadow-sm: 0 4px 12px rgba(0,0,0,0.03);
+    --shadow-md: 0 8px 24px rgba(0,0,0,0.06);
 }
 body { background-color: var(--bg-master); color: #334155; }
 .dashboard-container { display: flex; height: 100vh; overflow: hidden; }
-.sidebar { width: 280px; background: #0f172a; color: white; display: flex; flex-direction: column; padding: 24px; border-right: 1px solid #1e293b; z-index: 10; }
+.sidebar { width: 280px; background: var(--cor-primaria); color: white; display: flex; flex-direction: column; padding: 24px; z-index: 10; box-shadow: 4px 0 15px rgba(0,0,0,0.05);}
 .logo-area { display:flex; align-items:center; gap:10px; margin-bottom: 40px; }
-.logo-area h2 { font-size: 20px; font-weight: 800; color: white; }
-.logo-area span { color: #38bdf8; }
-.menu { display: flex; flex-direction: column; gap: 8px; flex: 1; }
-.menu a { display: flex; align-items: center; gap: 12px; color: #94a3b8; text-decoration: none; padding: 12px 16px; border-radius: 8px; font-weight: 500; font-size: 14px; transition: 0.2s; cursor: pointer; }
-.menu a:hover, .menu a.active { background: #1e293b; color: #38bdf8; }
-.main-content { flex: 1; overflow-y: auto; padding: 40px; background: #f8fafc; }
-.top-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; background: white; padding: 20px 30px; border-radius: 12px; box-shadow: 0 4px 15px rgba(0,0,0,0.02); }
-.header-titles h1 { font-size: 22px; color: #0f172a; font-weight: 800; }
+.logo-area h2 { font-size: 20px; font-weight: 900; color: white; letter-spacing: -0.5px;}
+.logo-area span { color: var(--cor-secundaria); }
 
+.menu { display: flex; flex-direction: column; gap: 6px; flex: 1; }
+.menu a { display: flex; align-items: center; gap: 12px; color: #94a3b8; text-decoration: none; padding: 14px 16px; border-radius: 10px; font-weight: 600; font-size: 14px; transition: all 0.2s ease; cursor: pointer; }
+.menu a:hover { background: rgba(255,255,255,0.05); color: white; }
+.menu a.active { background: var(--cor-secundaria); color: #0f172a; box-shadow: 0 4px 12px rgba(56,189,248,0.3); }
+
+.main-content { flex: 1; overflow-y: auto; padding: 40px; background: #f1f5f9; }
+.top-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 40px; background: white; padding: 20px 30px; border-radius: 16px; box-shadow: var(--shadow-sm); }
+.header-titles h1 { font-size: 24px; color: #0f172a; font-weight: 900; letter-spacing: -0.5px;}
+
+/* CARDS E FORMULÁRIOS */
 .grid-duplo { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: start; }
-.card-formulario { background: white; padding: 30px; border-radius: 12px; border: 1px solid #e2e8f0; margin-bottom: 20px; box-shadow: 0 4px 15px rgba(0,0,0,0.02);}
-.card-formulario h3 { font-size: 18px; color: #0f172a; margin-bottom: 20px; display:flex; align-items:center; gap:8px;}
-.form-group { margin-bottom: 16px; }
-.form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 6px; color:#475569;}
-.form-group input, .form-group textarea, .form-group select { width: 100%; padding: 12px 14px; border-radius: 8px; border: 1px solid #cbd5e1; outline: none; background: #f8fafc; font-size:14px; transition:0.2s; }
-.form-group input:focus, .form-group textarea:focus { border-color: #38bdf8; background: white; box-shadow: 0 0 0 3px rgba(56,189,248,0.1); }
+.content-manager-grid { display: grid; grid-template-columns: 400px 1fr; gap: 30px; align-items: start; }
+.content-form { background: #ffffff; padding: 30px; border-radius: 16px; border: 1px solid #e2e8f0; box-shadow: var(--shadow-sm); }
+.content-list-area { background: transparent; padding: 0; }
 
-/* Botões Inteligentes SaaS */
-.btn-primario { background: var(--cor-primaria); color: var(--text-on-primaria); border: none; padding: 14px 20px; border-radius: 8px; font-weight: 600; cursor: pointer; transition: filter 0.2s, transform 0.2s; width: 100%; display:flex; justify-content:center; align-items:center; gap:8px;}
-.btn-primario:hover { filter: brightness(1.2); transform: translateY(-2px); }
-.btn-primario:active { filter: brightness(0.9); transform: translateY(0); }
+.card-formulario { background: white; padding: 35px; border-radius: 16px; border: 1px solid #e2e8f0; margin-bottom: 30px; box-shadow: var(--shadow-sm);}
+.card-formulario h3 { font-size: 18px; color: #0f172a; margin-bottom: 25px; display:flex; align-items:center; gap:10px; font-weight: 800;}
+.card-formulario h3 i { color: var(--cor-secundaria); font-size: 22px; }
 
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 8px; color:#475569; text-transform: uppercase; letter-spacing: 0.5px;}
+.form-group input, .form-group textarea, .form-group select { width: 100%; padding: 14px 16px; border-radius: 10px; border: 1px solid #cbd5e1; outline: none; background: #f8fafc; font-size:14px; transition:0.3s; }
+.form-group input:focus, .form-group textarea:focus, .form-group select:focus { border-color: var(--cor-secundaria); background: white; box-shadow: 0 0 0 3px rgba(56,189,248,0.15); }
+
+/* BOTÕES SAAS */
+.btn-primario { background: var(--cor-primaria); color: var(--text-on-primaria); border: none; padding: 14px 24px; border-radius: 10px; font-weight: 700; font-size: 15px; cursor: pointer; transition: all 0.2s; width: 100%; display:flex; justify-content:center; align-items:center; gap:8px; box-shadow: 0 4px 10px rgba(0,0,0,0.05);}
+.btn-primario:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(0,0,0,0.1); filter: brightness(1.15); }
+.btn-secundario { background: white; color: var(--cor-primaria); border: 2px solid var(--cor-primaria); padding: 12px 24px; border-radius: 10px; font-weight: 700; cursor: pointer; transition: all 0.2s; width: 100%; display:flex; justify-content:center; align-items:center; gap:8px; }
+.btn-secundario:hover { background: var(--cor-primaria); color: white; }
+
+/* TABELAS E LISTAS */
 table { width: 100%; border-collapse: collapse; text-align: left; font-size: 14px; }
-th, td { padding: 14px 12px; border-bottom: 1px solid #e2e8f0; }
-.badge-plano { padding: 4px 8px; border-radius: 4px; font-size: 12px; font-weight: 700; }
+th, td { padding: 16px 20px; border-bottom: 1px solid #f1f5f9; }
+th { background: #f8fafc; font-weight: 700; color: #475569; text-transform: uppercase; font-size: 12px; letter-spacing: 0.5px;}
+.badge-plano { padding: 6px 12px; border-radius: 20px; font-size: 12px; font-weight: 800; letter-spacing: 0.5px;}
 .plano-Basico { background: #f1f5f9; color: #475569; }
-.plano-Profissional { background: #dbeafe; color: #0284c7; }
-.plano-Premium { background: #fefce8; color: #b45309; }
+.plano-Profissional { background: #e0f2fe; color: #0284c7; }
+.plano-Premium { background: #fef9c3; color: #b45309; }
+
+.lista-adm-item { background: white; padding: 16px 20px; border-radius: 12px; display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; border:1px solid #e2e8f0; box-shadow: 0 2px 4px rgba(0,0,0,0.01); transition: 0.2s;}
+.lista-adm-item:hover { border-color: #cbd5e1; transform: translateX(4px); box-shadow: 0 4px 10px rgba(0,0,0,0.04);}
+.lista-acoes { display:flex; gap:8px; }
+.btn-acao { background:#f1f5f9; border:none; cursor:pointer; font-size:18px; width:36px; height:36px; border-radius:8px; display:flex; align-items:center; justify-content:center; transition:0.2s; }
+.btn-acao.edit { color:#0ea5e9; } .btn-acao.delete { color:#ef4444; } .btn-acao.approve { color:#10b981; } .btn-acao.reject { color:#f59e0b; }
+.btn-acao:hover { filter: brightness(0.9); transform: scale(1.05); }
+.btn-acao.edit:hover { background: #0ea5e9; color: white;} .btn-acao.delete:hover { background: #ef4444; color: white;} .btn-acao.approve:hover { background: #10b981; color: white;}
+
+/* SWITCH E MODAIS */
+.switch { position: relative; display: inline-block; width: 50px; height: 26px; }
+.switch input { opacity: 0; width: 0; height: 0; }
+.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; border-radius: 26px; transition: 0.3s; }
+.slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 3px; bottom: 3px; background-color: white; border-radius: 50%; transition: 0.3s; box-shadow: 0 2px 4px rgba(0,0,0,0.1);}
+input:checked + .slider { background-color: var(--cor-secundaria); }
+input:checked + .slider:before { transform: translateX(24px); }
 
 #tela-login { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #0f172a; display: flex; justify-content: center; align-items: center; z-index: 9999; }
-.login-card { background: white; padding: 40px; border-radius: 16px; width: 100%; max-width: 400px; text-align: center; }
+.login-card { background: white; padding: 50px; border-radius: 24px; width: 100%; max-width: 420px; text-align: center; box-shadow: 0 25px 50px -12px rgba(0,0,0,0.25);}
 
-.lista-adm-item { background:#f8fafc; padding:15px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; border:1px solid #e2e8f0;}
-.lista-acoes { display:flex; gap:10px; }
-.btn-acao { background:none; border:none; cursor:pointer; font-size:20px; transition:0.2s; }
-.btn-acao.edit { color:#0ea5e9; } .btn-acao.delete { color:#ef4444; } .btn-acao.approve { color:#10b981; } .btn-acao.reject { color:#f59e0b; }
-.btn-acao:hover { transform: scale(1.1); filter: brightness(1.2); }
-
-.pacote-btn { flex: 1; padding: 12px; border: 2px solid #e2e8f0; background: white; border-radius: 8px; font-weight: 700; cursor: pointer; transition: 0.2s; color: #64748b; }
-.pacote-btn.active, .pacote-btn:hover { border-color: #38bdf8; background: #f0f9ff; color: #0284c7; }
-
-.switch { position: relative; display: inline-block; width: 50px; height: 24px; }
-.switch input { opacity: 0; width: 0; height: 0; }
-.slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; border-radius: 24px; transition: 0.3s; }
-.slider:before { position: absolute; content: ""; height: 18px; width: 18px; left: 3px; bottom: 3px; background-color: white; border-radius: 50%; transition: 0.3s; }
-input:checked + .slider { background-color: #38bdf8; }
-input:checked + .slider:before { transform: translateX(26px); }
-
-/* DRAG LIST / ACCORDION MODERNO */
+/* DRAG LIST / BUILDER */
 .drag-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-top: 15px; }
-.drag-item { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; color: #0f172a; display: flex; flex-direction: column; transition: 0.2s; overflow: hidden; }
-.drag-header { display: flex; align-items: center; justify-content: space-between; padding: 12px 16px; font-weight: 700; font-size: 14px; background: #f8fafc; cursor: default; }
-.drag-handle { cursor: grab; font-size: 20px; color: #94a3b8; margin-right: 10px; }
-.btn-acc { background: none; border: none; cursor: pointer; color: #64748b; padding: 8px; border-radius: 50%; transition: 0.3s; display:flex; justify-content:center; align-items:center; }
-.btn-acc i { transition: transform 0.3s ease; }
-.btn-acc:hover { background: #e2e8f0; color: #38bdf8; }
-.btn-acc.open i { transform: rotate(180deg); color: #0f172a; }
-.drag-body { background: #fff; max-height: 0; overflow: hidden; transition: max-height 0.3s ease-out, padding 0.3s ease; padding: 0 20px; border-top: 1px solid transparent; }
-.drag-body.open { max-height: 800px; padding: 20px; border-top-color: #e2e8f0; }
+.drag-item { background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; color: #0f172a; display: flex; flex-direction: column; transition: 0.2s; overflow: hidden; }
+.drag-item.dragging-item { opacity: 0.5; border: 2px dashed var(--cor-secundaria); }
+.drag-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; font-weight: 700; font-size: 15px; background: #f8fafc; cursor: default; }
+.drag-handle { cursor: grab; font-size: 24px; color: #94a3b8; margin-right: 12px; transition: 0.2s;}
+.drag-handle:active { cursor: grabbing; }
+.drag-handle:hover { color: var(--cor-secundaria); }
+.btn-acc { background: white; border: 1px solid #e2e8f0; cursor: pointer; color: #64748b; width:32px; height:32px; border-radius: 8px; transition: 0.3s; display:flex; justify-content:center; align-items:center; }
+.btn-acc i { transition: transform 0.3s ease; font-size: 16px; font-weight: bold;}
+.btn-acc:hover { background: #f1f5f9; color: var(--cor-primaria); }
+.btn-acc.open i { transform: rotate(180deg); color: var(--cor-primaria); }
+.drag-body { background: #fff; max-height: 0; overflow: hidden; transition: max-height 0.4s ease-out, padding 0.3s ease; padding: 0 24px; border-top: 1px solid transparent; }
+.drag-body.open { max-height: 1500px; padding: 24px; border-top-color: #e2e8f0; }
 
-.status-badge { padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform:uppercase; margin-right:10px; }
+.status-badge { padding: 4px 10px; border-radius: 6px; font-size: 11px; font-weight: 800; text-transform:uppercase; margin-right:12px; letter-spacing:0.5px;}
 .status-publicado { background: #dcfce7; color: #166534; }
 .status-rascunho { background: #f1f5f9; color: #475569; }
 .status-pendente { background: #fef9c3; color: #854d0e; }
 .status-reprovado { background: #fee2e2; color: #9f1239; }
+
+.pacote-btn { flex: 1; padding: 16px; border: 2px solid #e2e8f0; background: white; border-radius: 12px; font-weight: 800; cursor: pointer; transition: 0.2s; color: #64748b; font-size: 15px;}
+.pacote-btn.active, .pacote-btn:hover { border-color: var(--cor-secundaria); background: #f0f9ff; color: #0284c7; transform: translateY(-2px);}
 </style>
 </head>
 <body>
 
 <div id="tela-login">
   <div class="login-card">
-    <div style="font-size:48px; color:#38bdf8; margin-bottom:10px;"><i class="ph-fill ph-rocket"></i></div>
-    <h2>TSII <span>Enterprise</span></h2>
-    <p style="color:#64748b; font-size:14px; margin-bottom:20px;">Acesso Restrito</p>
-    <div class="form-group"><input type="password" id="senha-admin" placeholder="Chave Mestre" onkeypress="if(event.key === 'Enter') fazerLogin()"></div>
-    <button class="btn-primario" onclick="fazerLogin()">Autenticar</button>
+    <div style="width: 80px; height: 80px; background: rgba(56,189,248,0.1); border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 20px auto;">
+        <i class="ph-fill ph-rocket" style="font-size:40px; color:var(--cor-secundaria);"></i>
+    </div>
+    <h2 style="font-size: 26px; font-weight: 900; color:var(--cor-primaria); margin-bottom: 5px;">TSII <span style="color:var(--cor-secundaria);">Enterprise</span></h2>
+    <p style="color:#64748b; font-size:15px; margin-bottom:30px;">Autenticação Mestra</p>
+    <div class="form-group"><input type="password" id="senha-admin" placeholder="Chave de Acesso" style="text-align: center; letter-spacing: 2px;" onkeypress="if(event.key === 'Enter') fazerLogin()"></div>
+    <button class="btn-primario" onclick="fazerLogin()">Acessar Painel</button>
   </div>
 </div>
 
 <div id="painel-principal" class="dashboard-container" style="display: none;">
   <aside class="sidebar">
-    <div class="logo-area"><i class="ph-fill ph-rocket" style="font-size:28px; color:#38bdf8;"></i> <h2>TSII <span>Master</span></h2></div>
+    <div class="logo-area"><i class="ph-fill ph-rocket" style="font-size:32px; color:var(--cor-secundaria);"></i> <h2>TSII <span>Master</span></h2></div>
     <nav class="menu">
-      <a class="active" onclick="mudarAba('aba-clientes', this)"><i class="ph ph-users"></i> Gestão de Clientes</a>
-      <a onclick="mudarAba('aba-pacotes', this)"><i class="ph ph-package"></i> Planos & Acessos</a>
-      <a onclick="mudarAba('aba-layout', this)"><i class="ph ph-magic-wand"></i> Layout & Cores</a>
-      <a onclick="mudarAba('aba-conteudo', this)"><i class="ph ph-files"></i> Conteúdo & Módulos</a>
-      <a onclick="mudarAba('aba-inbox', this)"><i class="ph ph-tray"></i> Hub de Inboxes (NPS)</a>
-      <a onclick="mudarAba('aba-chatbot', this)"><i class="ph ph-robot"></i> Fluxos de IA</a>
-      <a onclick="fazerLogout()" style="color: #ef4444; margin-top: auto;"><i class="ph ph-sign-out"></i> Sair do Sistema</a>
+      <a class="active" onclick="mudarAba('aba-clientes', this)"><i class="ph-bold ph-users"></i> Gestão de Clientes</a>
+      <a onclick="mudarAba('aba-pacotes', this)"><i class="ph-bold ph-shield-check"></i> Planos & Acessos</a>
+      <a onclick="mudarAba('aba-layout', this)"><i class="ph-bold ph-paint-brush"></i> Identidade & Layout</a>
+      <a onclick="mudarAba('aba-conteudo', this)"><i class="ph-bold ph-files"></i> Hub de Conteúdo</a>
+      <a onclick="mudarAba('aba-inbox', this)"><i class="ph-bold ph-tray"></i> Inboxes & NPS</a>
+      <a onclick="mudarAba('aba-chatbot', this)"><i class="ph-bold ph-robot"></i> Fluxos de IA</a>
+      <a onclick="fazerLogout()" style="color: #ef4444; margin-top: auto; border: 1px solid rgba(239,68,68,0.2);"><i class="ph-bold ph-sign-out"></i> Sair do Sistema</a>
     </nav>
   </aside>
 
@@ -114,32 +137,39 @@ input:checked + .slider:before { transform: translateX(26px); }
     <header class="top-header">
       <div class="header-titles"><h1 id="titulo-aba-atual">Gestão de Clientes</h1></div>
       <div>
-        <select id="seletor-cliente" onchange="mudarClienteGlobally()" style="padding:12px 18px; border-radius:8px; border:2px solid #38bdf8; min-width: 300px; font-weight: 700; background:#f0f9ff; color:#0f172a; cursor:pointer;">
-          <option value="" disabled selected>Selecione um Cliente</option>
+        <select id="seletor-cliente" onchange="mudarClienteGlobally()" style="padding:14px 20px; border-radius:10px; border:2px solid var(--cor-secundaria); min-width: 320px; font-weight: 700; background:#f0f9ff; color:var(--cor-primaria); cursor:pointer; outline:none; font-size:15px;">
+          <option value="" disabled selected>Selecione um Cliente no WorkSpace</option>
         </select>
       </div>
     </header>
 
-    <div id="aviso-selecione" style="text-align:center; padding:100px 20px; color:#64748b; background:white; border-radius:16px; border:1px solid #e2e8f0; display:none;">
-      <i class="ph ph-cursor-click" style="font-size:56px; color:#0ea5e9; margin-bottom: 15px;"></i>
-      <h2 style="color:#0f172a; margin-bottom:10px;">Cliente Não Selecionado</h2>
-      <p style="font-size: 15px;">Para gerenciar pacotes, fluxos de IA ou conteúdo, selecione um cliente no menu superior.</p>
+    <div id="aviso-selecione" style="text-align:center; padding:120px 20px; color:#64748b; background:white; border-radius:16px; border:1px dashed #e2e8f0; display:none; box-shadow: 0 10px 30px rgba(0,0,0,0.02);">
+      <div style="width: 100px; height: 100px; background: #f0f9ff; border-radius: 50%; display: flex; justify-content: center; align-items: center; margin: 0 auto 20px auto;">
+          <i class="ph-fill ph-cursor-click" style="font-size:48px; color:var(--cor-secundaria);"></i>
+      </div>
+      <h2 style="color:var(--cor-primaria); margin-bottom:10px; font-size: 24px; font-weight: 800;">Cliente Não Selecionado</h2>
+      <p style="font-size: 16px; max-width: 500px; margin: 0 auto;">Para gerenciar pacotes, IA ou conteúdo, selecione uma empresa no menu superior direito.</p>
     </div>
 
     <!-- GESTÃO DE CLIENTES -->
     <section id="aba-clientes" class="aba-conteudo">
       <div class="grid-duplo">
         <div class="card-formulario">
-          <h3><i class="ph ph-buildings" style="color:#0ea5e9;"></i> Provisionar Novo Cliente</h3>
-          <div class="form-group"><input type="text" id="nome-cliente" placeholder="Razão Social / Nome Fantasia"></div>
-          <div class="form-group"><input type="text" id="dominio-cliente" placeholder="Domínio de acesso"></div>
-          <button class="btn-primario" onclick="cadastrarCliente()">Criar Ambiente Isolado</button>
+          <h3><i class="ph-fill ph-buildings"></i> Provisionar Novo Cliente</h3>
+          <div class="form-group"><label>Razão Social / Nome Fantasia</label><input type="text" id="nome-cliente" placeholder="Ex: Tech Solutions Ltda"></div>
+          <div class="form-group"><label>Domínio de Acesso (URL)</label><input type="text" id="dominio-cliente" placeholder="Ex: techsolutions.com.br"></div>
+          <button class="btn-primario" style="margin-top: 10px;" onclick="cadastrarCliente()"><i class="ph-bold ph-plus-circle"></i> Criar Ambiente Isolado</button>
         </div>
         <div class="card-formulario" style="padding:0; overflow:hidden;">
-          <table id="tabela-clientes">
-            <thead style="background:#f8fafc;"><tr><th>ID</th><th>Empresa</th><th>Plano Atual</th><th>Ações</th></tr></thead>
-            <tbody></tbody>
-          </table>
+          <div style="padding: 25px 30px; border-bottom: 1px solid #f1f5f9; background: white;">
+              <h3 style="margin: 0;"><i class="ph-fill ph-users-three"></i> Clientes Ativos</h3>
+          </div>
+          <div style="overflow-x: auto;">
+              <table id="tabela-clientes">
+                <thead style="background:#f8fafc;"><tr><th>ID</th><th>Empresa</th><th>Plano</th><th style="text-align:center;">Ações</th></tr></thead>
+                <tbody></tbody>
+              </table>
+          </div>
         </div>
       </div>
     </section>
@@ -148,33 +178,36 @@ input:checked + .slider:before { transform: translateX(26px); }
     <section id="aba-pacotes" class="aba-conteudo" style="display:none;">
       <div class="grid-duplo">
         <div class="card-formulario">
-            <h3><i class="ph ph-shield-check" style="color:#0ea5e9;"></i> Controle de Acesso do Cliente</h3>
-            <p style="font-size: 13px; color: #64748b; margin-bottom: 15px;">Defina as permissões de login deste cliente na plataforma.</p>
+            <h3><i class="ph-fill ph-shield-check"></i> Controle de Acesso (Login)</h3>
+            <p style="font-size: 14px; color: #64748b; margin-bottom: 25px;">Defina as permissões de login deste cliente na plataforma.</p>
             <div class="form-group"><label>Login Habilitado (Entrar no Site)</label>
                 <select id="cfg-login-hab"><option value="1">Sim (Conta Ativa)</option><option value="0">Não (Bloqueado)</option></select>
             </div>
-            <div class="form-group"><label>Permissão CMS (Modo Edição)</label>
+            <div class="form-group"><label>Permissão CMS (Modo Edição do Site)</label>
                 <select id="cfg-cms-hab"><option value="1">Sim (Acesso Total)</option><option value="0">Não (Somente Leitura - Inboxes)</option></select>
             </div>
             <div class="form-group"><label>Usuário de Login</label><input type="text" id="cfg-usuario" placeholder="Ex: admin"></div>
-            <div class="form-group"><label>Redefinir Senha (Vazio para manter)</label><input type="password" id="cfg-senha-nova" placeholder="***"></div>
-            <button class="btn-primario" onclick="salvarAcessoCliente()">Salvar Acessos</button>
-            <button class="btn-primario" onclick="abrirPainelClienteSeguro()" style="background:white; color:var(--cor-primaria); border:1px solid var(--cor-primaria); margin-top:10px;"><i class="ph ph-browser"></i> Acessar Painel do Cliente</button>
+            <div class="form-group"><label>Redefinir Senha (Deixe vazio para manter)</label><input type="password" id="cfg-senha-nova" placeholder="***"></div>
+            <div style="display: flex; gap: 15px; margin-top: 30px;">
+                <button class="btn-primario" onclick="salvarAcessoCliente()"><i class="ph-bold ph-floppy-disk"></i> Salvar Acessos</button>
+                <button class="btn-secundario" onclick="abrirPainelClienteSeguro()"><i class="ph-bold ph-arrow-square-out"></i> Acessar Painel do Cliente</button>
+            </div>
         </div>
 
         <div>
             <div class="card-formulario">
-                <h3><i class="ph ph-package" style="color:#0ea5e9;"></i> Alterar Plano de Módulos</h3>
-                <p style="font-size: 13px; color: #64748b; margin-bottom: 15px;">Os módulos correspondentes serão ativados instantaneamente no site.</p>
-                <div style="display:flex; gap:10px; margin-bottom:20px;">
+                <h3><i class="ph-fill ph-package"></i> Alterar Plano Principal</h3>
+                <p style="font-size: 14px; color: #64748b; margin-bottom: 20px;">Os módulos correspondentes serão ativados instantaneamente.</p>
+                <div style="display:flex; gap:15px; margin-bottom:20px;">
                     <button class="pacote-btn" id="btn-plano-Basico" onclick="alterarPlano('Basico')">Básico</button>
                     <button class="pacote-btn" id="btn-plano-Profissional" onclick="alterarPlano('Profissional')">Profissional</button>
                     <button class="pacote-btn" id="btn-plano-Premium" onclick="alterarPlano('Premium')"><i class="ph-fill ph-crown"></i> Premium</button>
                 </div>
             </div>
             <div class="card-formulario">
-                <h3><i class="ph ph-toggle-left" style="color:#0ea5e9;"></i> Gerenciamento de Módulos Avulsos</h3>
-                <div id="lista-modulos" style="display:flex; flex-direction:column; gap:10px; max-height:300px; overflow-y:auto; padding-right:5px;"></div>
+                <h3><i class="ph-fill ph-toggle-left"></i> Módulos Avulsos / Add-ons</h3>
+                <p style="font-size: 14px; color: #64748b; margin-bottom: 20px;">Ligue ou desligue funcionalidades específicas para este cliente.</p>
+                <div id="lista-modulos" style="display:flex; flex-direction:column; gap:12px; max-height:400px; overflow-y:auto; padding-right:5px;"></div>
             </div>
         </div>
       </div>
@@ -184,20 +217,20 @@ input:checked + .slider:before { transform: translateX(26px); }
     <section id="aba-layout" class="aba-conteudo" style="display:none;">
       <div class="grid-duplo">
         <div class="card-formulario">
-            <h3><i class="ph ph-layout" style="color:#0ea5e9;"></i> Estrutura do Site (Page Builder)</h3>
-            <p style="font-size: 13px; color: #64748b; margin-bottom: 10px;">Arraste para mover. Clique na seta (<i class="ph ph-caret-down"></i>) para expandir e editar os textos do cliente.</p>
+            <h3><i class="ph-fill ph-layout"></i> Estrutura do Site (Page Builder)</h3>
+            <p style="font-size: 14px; color: #64748b; margin-bottom: 10px;">Arraste para reordenar o site. Clique na seta à direita para expandir as opções de texto.</p>
             <ul id="layout-list" class="drag-list"></ul>
-            <button class="btn-primario" onclick="salvarVisual()" style="margin-top:20px;"><i class="ph ph-floppy-disk"></i> Salvar Identidade & Layout</button>
+            <button class="btn-primario" onclick="salvarVisual(event)" style="margin-top:25px;"><i class="ph-bold ph-floppy-disk"></i> Salvar Identidade & Layout</button>
         </div>
         
         <div class="card-formulario">
-            <h3><i class="ph ph-palette" style="color:#0ea5e9;"></i> Cores Inteligentes Master</h3>
-            <p style="font-size: 13px; color: #64748b; margin-bottom: 15px;">O sistema calculará o contraste perfeito para os textos dos botões baseado na Cor Primária.</p>
-            <div style="display:flex; gap:10px;">
-                <div class="form-group" style="flex:1;"><label>Cor Primária (Fundos)</label><input type="color" id="cfg-cor-primaria" style="height:40px; padding:2px;"></div>
-                <div class="form-group" style="flex:1;"><label>Cor Secundária (Destaques)</label><input type="color" id="cfg-cor-secundaria" style="height:40px; padding:2px;"></div>
+            <h3><i class="ph-fill ph-palette"></i> Paleta de Cores Inteligente</h3>
+            <p style="font-size: 14px; color: #64748b; margin-bottom: 25px;">O sistema calculará o contraste perfeito para os textos dos botões baseado na Cor Primária.</p>
+            <div style="display:flex; gap:20px; margin-bottom: 30px;">
+                <div class="form-group" style="flex:1;"><label>Cor Primária (Fundos e Navbar)</label><input type="color" id="cfg-cor-primaria" style="height:50px; padding:2px; cursor:pointer;"></div>
+                <div class="form-group" style="flex:1;"><label>Cor Secundária (Destaques e Botões)</label><input type="color" id="cfg-cor-secundaria" style="height:50px; padding:2px; cursor:pointer;"></div>
             </div>
-            <button class="btn-primario" onclick="salvarCoresMaster()" style="margin-bottom:10px;">Aplicar Cores</button>
+            <button class="btn-secundario" onclick="salvarCoresMaster()"><i class="ph-bold ph-paint-roller"></i> Aplicar Cores</button>
         </div>
       </div>
     </section>
@@ -206,38 +239,43 @@ input:checked + .slider:before { transform: translateX(26px); }
     <section id="aba-conteudo" class="aba-conteudo" style="display:none;">
       <div class="grid-duplo">
         <div class="card-formulario">
-            <h3><i class="ph ph-newspaper" style="color:#0ea5e9;"></i> Postar no Hub de Mídia</h3>
+            <h3><i class="ph-fill ph-newspaper"></i> Postar no Hub de Mídia</h3>
             <div class="form-group"><label>Status de Publicação</label>
-                <select id="post-status"><option value="publicado">Publicado</option><option value="rascunho">Rascunho (Não exibir)</option></select>
+                <select id="post-status"><option value="publicado">Publicado (Visível)</option><option value="rascunho">Rascunho (Oculto)</option></select>
             </div>
-            <div class="form-group"><label>Capa (Otimizada via IA)</label><input type="file" id="post-imagem" accept="image/*" style="background:white;"></div>
-            <div class="form-group"><label>Título</label><input type="text" id="post-titulo"></div>
-            <div class="form-group"><label>Conteúdo</label><textarea id="post-conteudo" style="height:80px;"></textarea></div>
-            <button class="btn-primario" id="btn-submit-noticia" onclick="publicarFeedMaster()">Postar Notícia</button>
-            <h4 style="margin-top: 25px; font-size: 14px; border-bottom: 1px solid #e2e8f0; padding-bottom: 5px;">Publicações e Rascunhos</h4>
-            <div id="master-lista-noticias" style="margin-top: 10px; max-height: 250px; overflow-y: auto; padding-right:5px;"></div>
+            <div class="form-group"><label>Imagem de Capa (Opcional)</label><input type="file" id="post-imagem" accept="image/*" style="background:white;"></div>
+            <div class="form-group"><label>Título do Artigo</label><input type="text" id="post-titulo" placeholder="Ex: Nova parceria firmada..."></div>
+            <div class="form-group"><label>Conteúdo / Resumo</label><textarea id="post-conteudo" style="height:120px;" placeholder="Escreva o texto aqui..."></textarea></div>
+            <button class="btn-primario" id="btn-submit-noticia" onclick="publicarFeedMaster()"><i class="ph-bold ph-paper-plane-right"></i> Postar Mídia</button>
+            <h4 style="margin-top: 35px; font-size: 15px; border-bottom: 1px solid #e2e8f0; padding-bottom: 10px; margin-bottom: 15px; color: var(--cor-primaria);">Publicações Existentes</h4>
+            <div id="master-lista-noticias" style="max-height: 250px; overflow-y: auto; padding-right:5px; display: flex; flex-direction: column; gap: 10px;"></div>
         </div>
         
-        <div style="display:flex; flex-direction:column; gap:20px;">
+        <div style="display:flex; flex-direction:column; gap:30px;">
             <div class="card-formulario" style="margin-bottom:0;">
-                <h3><i class="ph ph-cpu" style="color:#0ea5e9;"></i> Cadastrar Serviço</h3>
+                <h3><i class="ph-fill ph-cpu"></i> Cadastrar Serviço (Catálogo)</h3>
                 <div class="form-group"><label>Status</label>
                     <select id="serv-status"><option value="publicado">Ativo no Catálogo</option><option value="rascunho">Oculto</option></select>
                 </div>
-                <div class="form-group"><label>Nome do Serviço</label><input type="text" id="master-serv-titulo"></div>
-                <div class="form-group"><label>Descrição Breve</label><textarea id="master-serv-desc" style="height:60px;"></textarea></div>
-                <button class="btn-primario" id="btn-submit-serv" onclick="publicarServicoMaster()">Adicionar Serviço</button>
-                <div id="master-lista-servicos" style="margin-top: 15px; max-height: 150px; overflow-y: auto; padding-right:5px;"></div>
+                <div class="form-group"><label>Imagem do Serviço (Opcional)</label><input type="file" id="master-serv-imagem" accept="image/*" style="background:white;"></div>
+                <div class="form-group"><label>Nome da Solução</label><input type="text" id="master-serv-titulo" placeholder="Ex: Segurança em Cloud"></div>
+                <div class="form-group"><label>Descrição Breve</label><textarea id="master-serv-desc" style="height:60px;" placeholder="Detalhe as vantagens..."></textarea></div>
+                <button class="btn-primario" id="btn-submit-serv" onclick="publicarServicoMaster()"><i class="ph-bold ph-plus-circle"></i> Adicionar Serviço</button>
+                <div id="master-lista-servicos" style="margin-top: 25px; max-height: 150px; overflow-y: auto; padding-right:5px; display: flex; flex-direction: column; gap: 10px;"></div>
             </div>
+
             <div class="card-formulario" style="margin-bottom:0;">
-                <h3><i class="ph ph-file-pdf" style="color:#0ea5e9;"></i> Portal de Transparência</h3>
+                <h3><i class="ph-fill ph-chart-bar"></i> Portal de Transparência</h3>
                 <div class="form-group"><label>Status</label>
                     <select id="transp-status"><option value="publicado">Disponível no Site</option><option value="rascunho">Oculto</option></select>
                 </div>
-                <div class="form-group"><label>Nome do Documento</label><input type="text" id="master-transparencia-titulo"></div>
-                <div class="form-group"><label>Arquivo PDF</label><input type="file" id="master-transparencia-arquivo" style="background:white;"></div>
-                <button class="btn-primario" id="btn-submit-transp" onclick="publicarTransparenciaMaster()">Disponibilizar Documento</button>
-                <div id="master-lista-transparencia" style="margin-top: 15px; max-height: 150px; overflow-y: auto; padding-right:5px;"></div>
+                <div class="form-group"><label>Nome do Documento</label><input type="text" id="master-transparencia-titulo" placeholder="Ex: Relatório Financeiro 2026"></div>
+                <div style="display:flex; gap:15px;">
+                    <div class="form-group" style="flex:1;"><label>Arquivo PDF</label><input type="file" id="master-transparencia-arquivo" accept="application/pdf" style="background:white;"></div>
+                    <div class="form-group" style="flex:1;"><label>Capa (Opcional)</label><input type="file" id="master-transparencia-capa" accept="image/*" style="background:white;"></div>
+                </div>
+                <button class="btn-primario" id="btn-submit-transp" onclick="publicarTransparenciaMaster()"><i class="ph-bold ph-upload-simple"></i> Disponibilizar Documento</button>
+                <div id="master-lista-transparencia" style="margin-top: 25px; max-height: 150px; overflow-y: auto; padding-right:5px; display: flex; flex-direction: column; gap: 10px;"></div>
             </div>
         </div>
       </div>
@@ -245,19 +283,21 @@ input:checked + .slider:before { transform: translateX(26px); }
 
     <!-- INBOXES E CURADORIA NPS -->
     <section id="aba-inbox" class="aba-conteudo" style="display:none;">
-      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:20px;">
+      <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:30px;">
         <div class="card-formulario">
-            <h3><i class="ph ph-envelope-open" style="color:#0ea5e9;"></i> Comercial / RH</h3>
-            <div id="master-inbox-contato" style="max-height: 600px; overflow-y: auto; padding-right:5px;"></div>
+            <h3><i class="ph-fill ph-envelope-open" style="color:var(--cor-secundaria);"></i> Comercial / RH</h3>
+            <p style="font-size: 13px; color: #64748b; margin-bottom: 20px;">Mensagens recebidas pelo site.</p>
+            <div id="master-inbox-contato" style="max-height: 650px; overflow-y: auto; padding-right:5px; display:flex; flex-direction:column; gap:15px;"></div>
         </div>
         <div class="card-formulario" style="border:2px solid #fecdd3; background:#fff1f2;">
-            <h3 style="color:#9f1239;"><i class="ph ph-lock-key"></i> Ouvidoria (Sigiloso)</h3>
-            <div id="master-inbox-ouvidoria" style="max-height: 600px; overflow-y: auto; padding-right:5px;"></div>
+            <h3 style="color:#e11d48;"><i class="ph-fill ph-lock-key"></i> Ouvidoria (Sigiloso)</h3>
+            <p style="font-size: 13px; color: #9f1239; margin-bottom: 20px;">Relatos confidenciais e denúncias.</p>
+            <div id="master-inbox-ouvidoria" style="max-height: 650px; overflow-y: auto; padding-right:5px; display:flex; flex-direction:column; gap:15px;"></div>
         </div>
         <div class="card-formulario" style="border:2px solid #fef08a; background:#fefce8;">
-            <h3 style="color:#b45309;"><i class="ph ph-star"></i> Curadoria de Avaliações</h3>
-            <p style="font-size:12px; margin-bottom:15px; color:#92400e;">Aprovações vão direto para o Feed do Cliente.</p>
-            <div id="master-inbox-nps" style="max-height: 550px; overflow-y: auto; padding-right:5px;"></div>
+            <h3 style="color:#b45309;"><i class="ph-fill ph-star"></i> Curadoria NPS</h3>
+            <p style="font-size: 13px; color: #92400e; margin-bottom: 20px;">Aprove os depoimentos para exibi-los no site.</p>
+            <div id="master-inbox-nps" style="max-height: 650px; overflow-y: auto; padding-right:5px; display:flex; flex-direction:column; gap:15px;"></div>
         </div>
       </div>
     </section>
@@ -265,18 +305,19 @@ input:checked + .slider:before { transform: translateX(26px); }
     <!-- CHATBOT IA -->
     <section id="aba-chatbot" class="aba-conteudo" style="display:none;">
       <div class="card-formulario">
-          <h3><i class="ph ph-tree-structure" style="color:#0ea5e9;"></i> Construtor de Fluxos IA</h3>
-          <p style="font-size: 14px; color: #64748b; margin-bottom: 20px;">O sistema trata entradas inválidas automaticamente baseando-se nos botões de ação abaixo.</p>
+          <h3><i class="ph-fill ph-tree-structure" style="color:var(--cor-secundaria);"></i> Construtor de Fluxos IA</h3>
+          <p style="font-size: 14px; color: #64748b; margin-bottom: 20px;">O sistema trata entradas inválidas automaticamente baseando-se nos botões de ação abaixo, simulando digitação e devolvendo um fallback amigável.</p>
           <div class="grid-duplo">
-              <div>
-                  <div class="form-group"><label>Chave do Nó (ID - 'inicio' é obrigatório)</label><input type="text" id="chat-key" placeholder="Ex: inicio, suporte"></div>
-                  <div class="form-group"><label>Mensagem do Robô</label><textarea id="chat-msg" style="height:100px;" placeholder="Olá! Selecione uma opção..."></textarea></div>
-                  <div class="form-group"><label>Botões de Ação (JSON)</label><textarea id="chat-botoes" style="height:100px; font-family:monospace;" placeholder='[{"label": "Opção A", "next_step": "opcao_a"}]'></textarea></div>
-                  <button class="btn-primario" onclick="salvarNoChatbot()">Salvar Nó de Fluxo</button>
+              <div style="background: #f8fafc; padding: 25px; border-radius: 12px; border: 1px solid #e2e8f0;">
+                  <h4 style="margin-bottom: 20px; font-size: 16px; color: var(--cor-primaria);">Adicionar / Editar Nó</h4>
+                  <div class="form-group"><label>Chave do Nó (ID único - 'inicio' é obrigatório)</label><input type="text" id="chat-key" placeholder="Ex: inicio, vendas, suporte"></div>
+                  <div class="form-group"><label>Mensagem do Assistente</label><textarea id="chat-msg" style="height:120px;" placeholder="Olá! 👋 Escolha uma das opções abaixo:"></textarea></div>
+                  <div class="form-group"><label>Botões de Resposta (JSON Array)</label><textarea id="chat-botoes" style="height:120px; font-family:monospace; font-size:13px;" placeholder='[{"label": "Falar com Vendas", "next_step": "vendas"}]'></textarea></div>
+                  <button class="btn-primario" onclick="salvarNoChatbot()"><i class="ph-bold ph-floppy-disk"></i> Salvar Nó no Fluxo</button>
               </div>
               <div>
-                  <h4 style="margin-bottom:15px; font-size:15px; color:#0f172a;">Árvore Atual do Cliente:</h4>
-                  <div id="lista-chat-nodes" style="max-height: 400px; overflow-y: auto; display:flex; flex-direction:column; gap:10px;"></div>
+                  <h4 style="margin-bottom:20px; font-size:16px; color:var(--cor-primaria); display:flex; align-items:center; gap:8px;"><i class="ph-fill ph-git-branch"></i> Árvore Atual do Cliente:</h4>
+                  <div id="lista-chat-nodes" style="max-height: 550px; overflow-y: auto; display:flex; flex-direction:column; gap:15px; padding-right: 5px;"></div>
               </div>
           </div>
       </div>
@@ -290,13 +331,14 @@ const API_URL = 'http://127.0.0.1:8002';
 let adminToken = null; let clienteAtual = null; let clientConfigCache = {};
 
 let editServId = null; let editNoticId = null; let editTranspId = null; let editNotifId = null;
+let draggedItem = null;
 
-const defaultTexts = { sobre: 'Nossa Empresa', servicos: 'Soluções Corporativas', portfolio: 'Documentos Institucionais', mod_noticias: 'Mídia & Tech Blog', mod_transparencia: 'Portal de Transparência', mod_trabalhe_conosco: 'Vagas & Carreiras', mod_ouvidoria: 'Ouvidoria de Ética', mod_nps: 'Parceiros e Avaliações', contato: 'Fale Conosco' };
+// ================= DICIONÁRIO DE CHAVES (mod_servicos) =================
+const defaultTexts = { sobre: {title: 'Nossa Empresa', sub: 'Experiência e Infraestrutura avançada.'}, mod_servicos: {title: 'Nossas Soluções', sub: 'Arquitetura de rede e outsourcing de TI.'}, portfolio: {title: 'Material Institucional', sub: 'Baixe nossa apresentação comercial completa.'}, mod_noticias: {title: 'Hub de Mídia', sub: 'Acompanhe as últimas inovações do setor.'}, mod_transparencia: {title: 'Portal de Transparência', sub: 'Acesso irrestrito a relatórios e demonstrações.'}, mod_trabalhe_conosco: {title: 'Junte-se à Equipe', sub: 'Faça parte do nosso time de especialistas.'}, mod_ouvidoria: {title: 'Ouvidoria e Compliance', sub: 'Seu relato é encriptado e recebido pela alta gestão.'}, mod_nps: {title: 'Avaliações de Clientes', sub: 'A opinião dos nossos parceiros é o nosso maior ativo.'}, contato: {title: 'Central de Contato', sub: 'Estamos prontos para entender as necessidades do seu negócio.'} };
 
 function authHeaders() { return { 'Authorization': `Bearer ${adminToken}`, 'Content-Type': 'application/json' }; }
 function textToJS(str) { if (!str) return ''; return str.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;').replace(/\n/g, '\\n').replace(/\r/g, ''); }
 
-// SISTEMA INTELIGENTE DE CORES DA MASTER
 function setSmartColors(primaryHex) {
     if(!primaryHex) primaryHex = '#0f172a';
     document.documentElement.style.setProperty('--cor-primaria', primaryHex);
@@ -306,6 +348,12 @@ function setSmartColors(primaryHex) {
     document.documentElement.style.setProperty('--text-on-primaria', (yiq >= 128) ? '#0f172a' : '#ffffff');
 }
 
+function changeBannerType() {
+    const type = document.getElementById('banner-tipo').value;
+    document.getElementById('banner-fields-fixo').style.display = type === 'fixo' ? 'block' : 'none';
+    document.getElementById('banner-fields-carrossel').style.display = type === 'carrossel' ? 'block' : 'none';
+}
+
 async function fazerLogin() {
   const senha = document.getElementById('senha-admin').value;
   try {
@@ -313,7 +361,7 @@ async function fazerLogin() {
       if(!res.ok) throw new Error();
       const data = await res.json();
       if(data.token) { adminToken = data.token; document.getElementById('tela-login').style.display = 'none'; document.getElementById('painel-principal').style.display = 'flex'; carregarClientes(); buscarMetricas(); }
-  } catch(e) { document.getElementById('login-erro').style.display = 'block'; }
+  } catch(e) { alert("Chave Mestre Inválida."); }
 }
 function fazerLogout() { location.reload(); }
 
@@ -331,28 +379,29 @@ async function buscarMetricas() {
 
 async function carregarClientes() {
   const tbody = document.querySelector('#tabela-clientes tbody');
-  tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:20px;">Carregando clientes <i class="ph ph-spinner ph-spin"></i></td></tr>';
+  tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; padding:30px;">Carregando clientes <i class="ph-bold ph-spinner ph-spin"></i></td></tr>';
   try {
       const res = await fetch(`${API_URL}/clientes`, { headers: authHeaders() });
       if(!res.ok) throw new Error();
       const lista = await res.json();
-      if(lista.length===0) { tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#64748b;">Nenhum cliente provisionado.</td></tr>'; }
-      else { tbody.innerHTML = lista.map(c => `<tr><td>${c.id}</td><td><strong>${c.nome}</strong></td><td><span class="badge-plano plano-${c.plano}">${c.plano}</span></td><td><button onclick="deletar(${c.id})" class="btn-acao delete" title="Apagar Cliente"><i class="ph-fill ph-trash"></i></button></td></tr>`).join(''); }
+      if(lista.length===0) { tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#64748b; padding:30px;">Nenhum cliente provisionado.</td></tr>'; }
+      else { tbody.innerHTML = lista.map(c => `<tr style="background:white; border-bottom:1px solid #f1f5f9; transition:0.2s;" onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='white'"><td>#${c.id}</td><td><strong style="color:var(--cor-primaria); font-size:15px;">${c.nome}</strong><br><small style="color:#64748b;">${c.dominio}</small></td><td><span class="badge-plano plano-${c.plano}">${c.plano}</span></td><td style="text-align:center;"><button onclick="deletar(${c.id})" class="btn-acao delete" title="Apagar Cliente"><i class="ph-bold ph-trash"></i></button></td></tr>`).join(''); }
       document.getElementById('seletor-cliente').innerHTML = '<option value="" disabled selected>Selecione um Cliente para Gerenciar</option>' + lista.map(c => `<option value="${c.id}">${c.nome} (${c.plano})</option>`).join('');
   } catch(e) {
-      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#ef4444;">Falha de Conexão. O Backend está rodando?<br><button onclick="carregarClientes()" class="btn-primario" style="width:auto; margin:10px auto;">Tentar Novamente</button></td></tr>';
+      tbody.innerHTML = '<tr><td colspan="4" style="text-align:center; color:#ef4444; padding:30px;">Falha de Conexão. O Backend está rodando?</td></tr>';
   }
 }
 
 async function deletar(id) {
-    if(confirm("ALERTA CRÍTICO: Excluir a conta deletará todas as Permissões, Serviços, Feed, PDFs, Ouvidorias e Configurações de forma permanente.\nConfirma exclusão?")) { 
+    if(confirm("ALERTA CRÍTICO: A exclusão é permanente. Remover o cliente apagará todos os dados, conteúdos e configurações associadas a ele.\n\nConfirma a exclusão?")) { 
         try { await fetch(`${API_URL}/clientes/${id}`, { method: 'DELETE', headers: authHeaders() }); carregarClientes(); buscarMetricas(); } catch(e) { alert("Erro de comunicação ao excluir."); }
     }
 }
 
 async function cadastrarCliente() {
   const nome = document.getElementById('nome-cliente').value; const dom = document.getElementById('dominio-cliente').value;
-  try { await fetch(`${API_URL}/clientes`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({nome: nome, dominio: dom})}); alert("Cliente Provisionado!"); carregarClientes(); buscarMetricas(); document.getElementById('nome-cliente').value=''; document.getElementById('dominio-cliente').value=''; } catch(e) { alert("Erro."); }
+  if(!nome || !dom) return alert("Preencha Razão Social e Domínio.");
+  try { await fetch(`${API_URL}/clientes`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({nome: nome, dominio: dom})}); alert("Cliente Provisionado com Sucesso!"); carregarClientes(); buscarMetricas(); document.getElementById('nome-cliente').value=''; document.getElementById('dominio-cliente').value=''; } catch(e) { alert("Erro."); }
 }
 
 async function mudarClienteGlobally() {
@@ -378,7 +427,15 @@ async function mudarClienteGlobally() {
         document.querySelectorAll('.pacote-btn').forEach(b => b.classList.remove('active'));
         if(clientConfigCache.plano) { const btnP = document.getElementById(`btn-plano-${clientConfigCache.plano}`); if(btnP) btnP.classList.add('active'); }
 
-        renderLayoutBuilderMaster(clientConfigCache.layout_order ? JSON.parse(clientConfigCache.layout_order) : []);
+        let orderArray = clientConfigCache.layout_order ? JSON.parse(clientConfigCache.layout_order) : [];
+
+        // AUTO-HEAL: SE A CHAVE SUMIU OU TÁ COM NOME VELHO, RECUPERA
+        if(orderArray.includes('servicos')) orderArray[orderArray.indexOf('servicos')] = 'mod_servicos';
+        Object.keys(defaultTexts).forEach(k => {
+            if(!orderArray.includes(k) && k !== 'mod_intranet') orderArray.push(k);
+        });
+
+        renderLayoutBuilderMaster(orderArray);
         carregarPermissoesMaster();
         carregarListasEdicao();
         carregarInboxesMaster();
@@ -395,12 +452,12 @@ async function salvarAcessoCliente() {
     const s = document.getElementById('cfg-senha-nova').value; if(s) payload.senha_nova = s;
     try {
         await fetch(`${API_URL}/cliente/${clienteAtual}/acesso`, { method: 'PUT', headers: authHeaders(), body: JSON.stringify(payload) });
-        alert("Configurações de Acesso Salvas!"); document.getElementById('cfg-senha-nova').value = '';
+        alert("Configurações de Acesso Salvas com Sucesso!"); document.getElementById('cfg-senha-nova').value = '';
     } catch(e) { alert("Erro ao salvar acesso."); }
 }
 
 async function alterarPlano(planoNome) {
-    if(!confirm(`Deseja aplicar as configurações e módulos do plano ${planoNome}?`)) return;
+    if(!confirm(`Deseja aplicar as configurações e módulos do plano ${planoNome}? Isso alterará imediatamente as permissões do cliente.`)) return;
     try {
         await fetch(`${API_URL}/cliente/${clienteAtual}/plano`, { method: 'PUT', headers: authHeaders(), body: JSON.stringify({ plano: planoNome }) });
         mudarClienteGlobally(); carregarClientes(); alert(`Plano atualizado para ${planoNome}. Módulos ajustados.`);
@@ -411,12 +468,11 @@ async function carregarPermissoesMaster() {
     try {
         const resPerm = await fetch(`${API_URL}/cliente/${clienteAtual}/permissoes`, { headers: authHeaders() });
         const dataPerm = await resPerm.json();
-        document.getElementById('lista-modulos').innerHTML = dataPerm.modulos_liberados.map(mod => `<div style="background:#fff; padding:12px 15px; border-radius:8px; border:1px solid #cbd5e1; display:flex; justify-content:space-between; align-items:center;"><strong>${mod.nome_exibicao}</strong><label class="switch" style="margin:0;"><input type="checkbox" ${mod.status_ativo==1?'checked':''} onchange="toggleMod(${mod.modulo_id}, this.checked)"><span class="slider"></span></label></div>`).join('');
+        document.getElementById('lista-modulos').innerHTML = dataPerm.modulos_liberados.map(mod => `<div style="background:#fff; padding:16px 20px; border-radius:12px; border:1px solid #cbd5e1; display:flex; justify-content:space-between; align-items:center; box-shadow:0 2px 4px rgba(0,0,0,0.01);"><strong style="color:var(--cor-primaria); font-size:15px;">${mod.nome_exibicao}</strong><label class="switch" style="margin:0;"><input type="checkbox" ${mod.status_ativo==1?'checked':''} onchange="toggleMod(${mod.modulo_id}, this.checked)"><span class="slider"></span></label></div>`).join('');
     } catch(e){}
 }
 async function toggleMod(id, status) { try { await fetch(`${API_URL}/cliente/${clienteAtual}/permissoes`, { method: 'PUT', headers: authHeaders(), body: JSON.stringify({ modulo_id: id, status_ativo: status ? 1 : 0 }) }); } catch(e){} }
 
-// ================= ACCORDION MODERNO =================
 function toggleAccordion(btn) {
     const item = btn.closest('.drag-item');
     const body = item.querySelector('.drag-body');
@@ -433,63 +489,137 @@ function renderLayoutBuilderMaster(order) {
     const list = document.getElementById('layout-list'); list.innerHTML = '';
     let customTxt = {}; try { customTxt = JSON.parse(clientConfigCache.textos_customizados || '{}'); } catch(e){}
 
-    const titles = { sobre: 'Nossa Empresa', servicos: 'Soluções Corporativas', portfolio: 'Documentos Institucionais', mod_noticias: 'Mídia & Tech Blog', mod_transparencia: 'Portal de Transparência', mod_trabalhe_conosco: 'Vagas & Carreiras', mod_ouvidoria: 'Ouvidoria de Ética', mod_nps: 'Parceiros e Avaliações', contato: 'Fale Conosco' };
+    const bannerConf = customTxt.banner_config || { tipo: 'fixo', autoplay: true, loop: true, tempo: 5, slides: [{},{},{}] };
 
     const fixedLi = document.createElement('li');
     fixedLi.className = 'drag-item'; fixedLi.style.borderColor = '#38bdf8'; fixedLi.style.borderWidth = '2px'; fixedLi.style.background = '#f0f9ff';
     fixedLi.innerHTML = `
-        <div class="drag-header" style="background:transparent;"><div style="display:flex; align-items:center; gap:10px;"><i class="ph ph-image" style="color:#0284c7; font-size:20px;"></i> <span>Banner Principal (Fixo)</span></div><button type="button" class="btn-acc" onclick="toggleAccordion(this)"><i class="ph ph-caret-down" style="font-size:20px;"></i></button></div>
+        <div class="drag-header" style="background:transparent;"><div style="display:flex; align-items:center; gap:10px;"><i class="ph-fill ph-image" style="color:#0284c7; font-size:24px;"></i> <span>Identidade Visual & Banner Principal</span></div><button type="button" class="btn-acc" onclick="toggleAccordion(this)"><i class="ph-bold ph-caret-down" style="font-size:18px;"></i></button></div>
         <div class="drag-body" style="background:transparent;">
-            <div class="form-group" style="margin:0;"><label>Nome Oficial</label><input type="text" id="bld-nome" value="${clientConfigCache.nome_empresa || ''}"></div>
-            <div class="form-group" style="margin:10px 0 0 0;"><label>Slogan do Banner</label><input type="text" id="bld-slogan" value="${clientConfigCache.slogan || ''}"></div>
-            <div class="form-group" style="margin:10px 0 0 0;"><label>Trocar Fundo (Vazio para manter)</label><input type="file" id="bld-hero-file" accept="image/*" style="background:white;"></div>
+            <div class="form-group"><label>Sua Logomarca Oficial (PNG/JPG)</label><input type="file" id="cfg-logo" accept="image/*" style="background: white;"></div>
+            <div class="form-group"><label>Nome Oficial da Empresa</label><input type="text" id="bld-nome" value="${clientConfigCache.nome_empresa || ''}"></div>
+            <hr style="border:0; border-bottom:1px solid #cbd5e1; margin: 20px 0;">
+            
+            <div class="form-group">
+                <label>Formato do Banner Principal</label>
+                <select id="banner-tipo" onchange="changeBannerType()">
+                    <option value="fixo" ${bannerConf.tipo !== 'carrossel' ? 'selected' : ''}>Imagem Fixa (1 Foto)</option>
+                    <option value="carrossel" ${bannerConf.tipo === 'carrossel' ? 'selected' : ''}>Carrossel Dinâmico (Até 3 Fotos)</option>
+                </select>
+            </div>
+            
+            <div id="banner-fields-fixo" style="display: ${bannerConf.tipo !== 'carrossel' ? 'block' : 'none'};">
+                <div class="form-group" style="margin:20px 0 0 0;"><label>Slogan do Banner</label><input type="text" id="bld-slogan" value="${clientConfigCache.slogan || ''}"></div>
+                <div class="form-group" style="margin:20px 0 0 0;"><label>Trocar Imagem Fundo Fixo (Vazio para manter a atual)</label><input type="file" id="bld-hero-file" accept="image/*" style="background:white;"></div>
+            </div>
+
+            <div id="banner-fields-carrossel" style="display: ${bannerConf.tipo === 'carrossel' ? 'block' : 'none'}; background: white; padding: 20px; border-radius: 12px; border: 1px solid #cbd5e1; margin-top:20px;">
+                <div style="display:flex; gap:20px; margin-bottom: 20px;">
+                    <div class="form-group" style="flex:1; margin:0;"><label>Avanço Automático (Autoplay)</label><select id="banner-auto"><option value="true" ${bannerConf.autoplay !== false ? 'selected':''}>Ligado</option><option value="false" ${bannerConf.autoplay === false ? 'selected':''}>Desligado</option></select></div>
+                    <div class="form-group" style="flex:1; margin:0;"><label>Repetição (Loop Infinita)</label><select id="banner-loop"><option value="true" ${bannerConf.loop !== false ? 'selected':''}>Ligado</option><option value="false" ${bannerConf.loop === false ? 'selected':''}>Desligado</option></select></div>
+                    <div class="form-group" style="flex:1; margin:0;"><label>Tempo por Slide (Segundos)</label><input type="number" id="banner-tempo" value="${bannerConf.tempo || 5}" min="2" max="15"></div>
+                </div>
+                
+                <div style="background: #f8fafc; padding: 20px; border-radius: 10px; border: 1px solid #cbd5e1; margin-bottom: 15px;">
+                    <h4 style="font-size: 14px; margin-bottom: 15px; color: var(--cor-primaria);"><i class="ph-bold ph-image"></i> Destaque 1</h4>
+                    <div class="form-group"><input type="text" id="bld-c-tit1" placeholder="Título Principal" value="${bannerConf.slides?.[0]?.titulo || ''}"></div>
+                    <div class="form-group"><input type="text" id="bld-c-sub1" placeholder="Slogan ou Subtítulo" value="${bannerConf.slides?.[0]?.sub || ''}"></div>
+                    <div class="form-group" style="margin:0;"><label>Imagem de Fundo (Recomendado 1920x1080)</label><input type="file" id="bld-c-img1" accept="image/*" style="background:white;"></div>
+                </div>
+                <div style="background: #f8fafc; padding: 20px; border-radius: 10px; border: 1px solid #cbd5e1; margin-bottom: 15px;">
+                    <h4 style="font-size: 14px; margin-bottom: 15px; color: var(--cor-primaria);"><i class="ph-bold ph-image"></i> Destaque 2</h4>
+                    <div class="form-group"><input type="text" id="bld-c-tit2" placeholder="Título Principal" value="${bannerConf.slides?.[1]?.titulo || ''}"></div>
+                    <div class="form-group"><input type="text" id="bld-c-sub2" placeholder="Slogan ou Subtítulo" value="${bannerConf.slides?.[1]?.sub || ''}"></div>
+                    <div class="form-group" style="margin:0;"><label>Imagem de Fundo</label><input type="file" id="bld-c-img2" accept="image/*" style="background:white;"></div>
+                </div>
+                <div style="background: #f8fafc; padding: 20px; border-radius: 10px; border: 1px solid #cbd5e1;">
+                    <h4 style="font-size: 14px; margin-bottom: 15px; color: var(--cor-primaria);"><i class="ph-bold ph-image"></i> Destaque 3</h4>
+                    <div class="form-group"><input type="text" id="bld-c-tit3" placeholder="Título Principal" value="${bannerConf.slides?.[2]?.titulo || ''}"></div>
+                    <div class="form-group"><input type="text" id="bld-c-sub3" placeholder="Slogan ou Subtítulo" value="${bannerConf.slides?.[2]?.sub || ''}"></div>
+                    <div class="form-group" style="margin:0;"><label>Imagem de Fundo</label><input type="file" id="bld-c-img3" accept="image/*" style="background:white;"></div>
+                </div>
+            </div>
         </div>`;
     list.appendChild(fixedLi);
 
     order.forEach((key) => {
-        if(key === 'mod_intranet' || !titles[key]) return;
-        const cTitle = customTxt[key]?.title || titles[key];
-        const cSub = customTxt[key]?.sub || '';
+        if(key === 'mod_intranet' || !defaultTexts[key]) return;
+        const cTitle = customTxt[key]?.title || defaultTexts[key].title;
+        const cSub = customTxt[key]?.sub || defaultTexts[key].sub;
 
         const li = document.createElement('li'); li.className = 'drag-item'; li.dataset.key = key;
 
         let extraFields = '';
+        if(key === 'portfolio') {
+            extraFields = `<div class="form-group" style="margin-top:15px;"><label>Texto do Botão de Download</label><input type="text" id="bld-pdf-nome" value="${clientConfigCache.pdf_nome || 'Download Portfólio'}"></div><div class="form-group" style="margin-top:15px;"><label>Arquivo PDF Atualizado (Vazio = Manter)</label><input type="file" id="bld-pdf-file" accept="application/pdf"></div>`;
+        }
         if(key === 'contato') {
             const contatos = clientConfigCache.contatos_json ? JSON.parse(clientConfigCache.contatos_json) : {};
-            extraFields = `<div class="form-group" style="margin-top:10px;"><label>Telefone Oficial</label><input type="text" id="bld-tel" value="${contatos.telefone || clientConfigCache.telefone || ''}"></div><div class="form-group" style="margin-top:10px;"><label>E-mail Corporativo</label><input type="text" id="bld-email" value="${contatos.email || clientConfigCache.email_contato || ''}"></div><div class="form-group" style="margin-top:10px;"><label>WhatsApp Link</label><input type="text" id="bld-wpp" value="${contatos.whatsapp || clientConfigCache.whatsapp || ''}"></div>`;
+            extraFields = `<div class="form-group" style="margin-top:15px;"><label>Telefone Oficial</label><input type="text" id="bld-tel" value="${contatos.telefone || clientConfigCache.telefone || ''}"></div><div class="form-group" style="margin-top:15px;"><label>E-mail Corporativo</label><input type="text" id="bld-email" value="${contatos.email || clientConfigCache.email_contato || ''}"></div><div class="form-group" style="margin-top:15px;"><label>Link do WhatsApp</label><input type="text" id="bld-wpp" value="${contatos.whatsapp || clientConfigCache.whatsapp || ''}" placeholder="https://wa.me/55..."></div>`;
         }
 
         li.innerHTML = `
-            <div class="drag-header"><div style="display:flex; align-items:center; gap:10px;"><i class="ph ph-dots-six-vertical drag-handle"></i><span><strong class="display-title">${cTitle}</strong></span></div><button type="button" class="btn-acc" onclick="toggleAccordion(this)"><i class="ph ph-caret-down" style="font-size:20px;"></i></button></div>
+            <div class="drag-header"><div style="display:flex; align-items:center; gap:12px;"><i class="ph-bold ph-dots-six-vertical drag-handle" title="Arraste para mover"></i><span><strong class="display-title" style="font-size:15px;">${cTitle}</strong></span></div><button type="button" class="btn-acc" onclick="toggleAccordion(this)"><i class="ph-bold ph-caret-down"></i></button></div>
             <div class="drag-body">
-                <div class="form-group"><label>Título Exibido no Site</label><input type="text" class="custom-title" data-key="${key}" value="${cTitle}" onkeyup="this.closest('.drag-item').querySelector('.display-title').innerText = this.value"></div>
-                <div class="form-group"><label>Subtítulo de Apoio</label><textarea class="custom-sub" data-key="${key}" style="height:60px;">${cSub}</textarea></div>
+                <div class="form-group"><label>Título da Seção (Exibido no Site)</label><input type="text" class="custom-title" data-key="${key}" value="${cTitle}" onkeyup="this.closest('.drag-item').querySelector('.display-title').innerText = this.value"></div>
+                <div class="form-group"><label>Subtítulo de Apoio</label><textarea class="custom-sub" data-key="${key}" style="height:80px;">${cSub}</textarea></div>
                 ${extraFields}
             </div>`;
 
         const handle = li.querySelector('.drag-handle');
-        handle.addEventListener('mousedown', () => li.draggable = true); handle.addEventListener('mouseup', () => li.draggable = false); li.addEventListener('dragend', () => li.draggable = false);
-        li.addEventListener('dragstart', ev => ev.dataTransfer.setData('text/plain', key));
-        li.addEventListener('dragover', ev => ev.preventDefault());
+        handle.addEventListener('mouseenter', () => li.setAttribute('draggable', 'true'));
+        handle.addEventListener('mouseleave', () => li.removeAttribute('draggable'));
+        
+        li.addEventListener('dragstart', ev => {
+            draggedItem = li;
+            ev.dataTransfer.effectAllowed = 'move';
+            ev.dataTransfer.setData('text/plain', key);
+            setTimeout(() => li.classList.add('dragging-item'), 0);
+        });
+        li.addEventListener('dragend', () => {
+            li.classList.remove('dragging-item');
+            document.querySelectorAll('.drag-item').forEach(el => el.style.borderTop = '');
+            draggedItem = null;
+        });
+        li.addEventListener('dragover', ev => {
+            ev.preventDefault();
+            ev.dataTransfer.dropEffect = 'move';
+            if(draggedItem !== li) li.style.borderTop = '3px solid var(--cor-secundaria)';
+        });
+        li.addEventListener('dragleave', ev => {
+            li.style.borderTop = '';
+        });
         li.addEventListener('drop', ev => {
-            ev.preventDefault(); const dragged = ev.dataTransfer.getData('text/plain');
+            ev.preventDefault(); li.style.borderTop = '';
+            const dragged = ev.dataTransfer.getData('text/plain');
             if (!dragged || dragged === key) return;
             const arr = [...document.querySelectorAll('#layout-list .drag-item[data-key]')].map(el => el.dataset.key);
-            arr.splice(arr.indexOf(dragged), 1); arr.splice(arr.indexOf(key), 0, dragged);
-            document.querySelectorAll('.custom-title').forEach(el => { if(!customTxt[el.dataset.key]) customTxt[el.dataset.key]={}; customTxt[el.dataset.key].title = el.value; });
-            document.querySelectorAll('.custom-sub').forEach(el => { if(!customTxt[el.dataset.key]) customTxt[el.dataset.key]={}; customTxt[el.dataset.key].sub = el.value; });
-            clientConfigCache.textos_customizados = JSON.stringify(customTxt);
-            renderLayoutBuilderMaster(arr);
+            const fromIndex = arr.indexOf(dragged); const toIndex = arr.indexOf(key);
+            if(fromIndex !== -1 && toIndex !== -1) {
+                arr.splice(fromIndex, 1); arr.splice(toIndex, 0, dragged);
+                let currentCustom = getCustomTxtFromDOM();
+                currentCustom.banner_config = customTxt.banner_config; 
+                clientConfigCache.textos_customizados = JSON.stringify(currentCustom);
+                renderLayoutBuilderMaster(arr);
+            }
         });
         list.appendChild(li);
     });
+}
+
+function getCustomTxtFromDOM() {
+    let customTxt = {};
+    try { customTxt = JSON.parse(clientConfigCache.textos_customizados || '{}'); } catch(e){}
+    document.querySelectorAll('.custom-title').forEach(el => { if(!customTxt[el.dataset.key]) customTxt[el.dataset.key]={}; customTxt[el.dataset.key].title = el.value; });
+    document.querySelectorAll('.custom-sub').forEach(el => { if(!customTxt[el.dataset.key]) customTxt[el.dataset.key]={}; customTxt[el.dataset.key].sub = el.value; });
+    return customTxt;
 }
 
 function lerArquivoCompress(fileInput) {
     return new Promise((resolve) => {
         const file = fileInput.files[0]; if(!file) return resolve('');
         if(!file.type.startsWith('image/')) {
-            if(file.size > 2 * 1024 * 1024) { alert("Arquivo muito pesado!"); return resolve(null); }
+            if(file.size > 2 * 1024 * 1024) { alert("Arquivo muito pesado! Máximo: 2MB."); return resolve(null); }
             const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.readAsDataURL(file); return;
         }
         const reader = new FileReader();
@@ -497,11 +627,11 @@ function lerArquivoCompress(fileInput) {
             const img = new Image();
             img.onload = () => {
                 const canvas = document.createElement('canvas'); let w = img.width, h = img.height;
-                const maxSize = 800; 
+                const maxSize = 1200; 
                 if(w > maxSize || h > maxSize) { if(w > h) { h = (maxSize/w)*h; w = maxSize; } else { w = (maxSize/h)*w; h = maxSize; } }
                 canvas.width = w; canvas.height = h;
                 const ctx = canvas.getContext('2d'); ctx.drawImage(img, 0, 0, w, h);
-                resolve(canvas.toDataURL('image/jpeg', 0.6)); 
+                resolve(canvas.toDataURL('image/jpeg', 0.7)); 
             };
             img.src = e.target.result;
         };
@@ -509,12 +639,41 @@ function lerArquivoCompress(fileInput) {
     });
 }
 
-async function salvarVisual() {
-    const arr = [...document.querySelectorAll('#layout-list .drag-item[data-key]')].map(el => el.dataset.key); arr.push('mod_intranet');
+async function salvarVisual(event) {
+    if(event) event.preventDefault();
+    const btnSalvar = event ? event.currentTarget : document.querySelector('.btn-primario'); 
+    const txtOriginal = btnSalvar ? btnSalvar.innerHTML : ''; 
+    if(btnSalvar) { btnSalvar.innerHTML = "<i class='ph-bold ph-spinner ph-spin'></i> Processando..."; btnSalvar.disabled = true; }
+
+    const arr = [...document.querySelectorAll('#layout-list .drag-item[data-key]')].map(el => el.dataset.key); 
+    if(!arr.includes('mod_intranet')) arr.push('mod_intranet');
+    
     clientConfigCache.layout_order = JSON.stringify(arr);
-    let customTxt = {};
-    document.querySelectorAll('.custom-title').forEach(el => { if(!customTxt[el.dataset.key]) customTxt[el.dataset.key]={}; customTxt[el.dataset.key].title = el.value; });
-    document.querySelectorAll('.custom-sub').forEach(el => { if(!customTxt[el.dataset.key]) customTxt[el.dataset.key]={}; customTxt[el.dataset.key].sub = el.value; });
+    
+    let customTxt = getCustomTxtFromDOM();
+    let oldCustom = {}; try{ oldCustom = JSON.parse(clientConfigCache.textos_customizados || '{}') }catch(e){}
+
+    const bannerType = document.getElementById('banner-tipo')?.value || 'fixo';
+    const bConfig = {
+        tipo: bannerType,
+        autoplay: document.getElementById('banner-auto')?.value === 'true',
+        loop: document.getElementById('banner-loop')?.value === 'true',
+        tempo: parseInt(document.getElementById('banner-tempo')?.value || '5'),
+        slides: oldCustom.banner_config?.slides || [{},{},{}]
+    };
+
+    for(let i=1; i<=3; i++) {
+        const tit = document.getElementById(`bld-c-tit${i}`);
+        if(tit) bConfig.slides[i-1].titulo = tit.value;
+        const sub = document.getElementById(`bld-c-sub${i}`);
+        if(sub) bConfig.slides[i-1].sub = sub.value;
+        const f = document.getElementById(`bld-c-img${i}`);
+        if(f && f.files[0]) {
+            const cRes = await lerArquivoCompress(f);
+            if(cRes) bConfig.slides[i-1].img = cRes;
+        }
+    }
+    customTxt.banner_config = bConfig;
     clientConfigCache.textos_customizados = JSON.stringify(customTxt);
     
     const contatos = { telefone: document.getElementById('bld-tel')?.value, email: document.getElementById('bld-email')?.value, whatsapp: document.getElementById('bld-wpp')?.value };
@@ -522,20 +681,24 @@ async function salvarVisual() {
     
     if(document.getElementById('bld-nome')) clientConfigCache.nome_empresa = document.getElementById('bld-nome').value;
     if(document.getElementById('bld-slogan')) clientConfigCache.slogan = document.getElementById('bld-slogan').value;
+    if(document.getElementById('bld-pdf-nome')) clientConfigCache.pdf_nome = document.getElementById('bld-pdf-nome').value;
+
+    const logoFile = document.getElementById('cfg-logo');
+    if(logoFile && logoFile.files[0]) { const lRes = await lerArquivoCompress(logoFile); if(lRes) clientConfigCache.logo_url = lRes; }
     
     const heroFile = document.getElementById('bld-hero-file');
     if(heroFile && heroFile.files[0]) {
         const hRes = await lerArquivoCompress(heroFile);
         if(hRes !== null) clientConfigCache.hero_imagem_url = hRes;
     }
-
-    clientConfigCache.cor_primaria = document.getElementById('cfg-cor-primaria').value;
-    clientConfigCache.cor_secundaria = document.getElementById('cfg-cor-secundaria').value;
+    const pdfFile = document.getElementById('bld-pdf-file');
+    if(pdfFile && pdfFile.files[0]) { const pRes = await lerArquivoCompress(pdfFile); if(pRes !== null) clientConfigCache.pdf_url = pRes; }
 
     try {
         await fetch(`${API_URL}/cliente/${clienteAtual}/config-site`, { method: 'PUT', headers: authHeaders(), body: JSON.stringify(clientConfigCache) });
         alert("Identidade e Textos Aplicados ao Cliente!");
-    } catch(e) { alert("Erro de salvamento."); }
+        if(btnSalvar) { btnSalvar.innerHTML = txtOriginal; btnSalvar.disabled = false; }
+    } catch(e) { alert("Erro de salvamento."); if(btnSalvar) { btnSalvar.innerHTML = txtOriginal; btnSalvar.disabled = false;} }
 }
 
 async function salvarCoresMaster() {
@@ -543,7 +706,7 @@ async function salvarCoresMaster() {
     const sec = document.getElementById('cfg-cor-secundaria').value;
     clientConfigCache.cor_primaria = prim;
     clientConfigCache.cor_secundaria = sec;
-    setSmartColors(prim); // Aplica visualmente na Master
+    setSmartColors(prim); 
     try {
         await fetch(`${API_URL}/cliente/${clienteAtual}/config-site`, { method: 'PUT', headers: authHeaders(), body: JSON.stringify(clientConfigCache) });
         alert("Cores Atualizadas!");
@@ -560,77 +723,93 @@ async function abrirPainelClienteSeguro() {
 // ================= LISTAS E PUBLICAÇÕES MASTER =================
 async function carregarListasEdicao() {
     try {
-        const rS = await fetch(`${API_URL}/cliente/${clienteAtual}/servicos_admin`, { headers: authHeaders() }); const s = await rS.json();
-        document.getElementById('master-lista-servicos').innerHTML = s.map(x => `<div class="lista-adm-item"><span><span class="status-badge status-${x.status}">${x.status}</span> <i class="ph ${x.icone}" style="color:#0284c7;"></i> <strong>${x.titulo}</strong></span><div class="lista-acoes"><button onclick="prepEditServ(${x.id}, '${textToJS(x.titulo)}', '${textToJS(x.descricao)}', '${x.status}')" class="btn-acao edit"><i class="ph-fill ph-pencil"></i></button><button onclick="excluirAPI('servicos', ${x.id})" class="btn-acao delete"><i class="ph-fill ph-trash"></i></button></div></div>`).join('');
+        const h = authHeaders();
+        const resS = await fetch(`${API_URL}/cliente/${clienteAtual}/servicos_admin`, { headers: h }); const s = await resS.json();
+        document.getElementById('master-lista-servicos').innerHTML = s.map(x => `<div class="lista-adm-item"><span><span class="status-badge status-${x.status}">${x.status}</span> <i class="ph-bold ${x.icone}" style="color:var(--cor-secundaria);"></i> <strong style="color:var(--cor-primaria); font-size:15px;">${x.titulo}</strong></span><div class="lista-acoes"><button onclick="prepEditServ(${x.id}, '${textToJS(x.titulo)}', '${textToJS(x.descricao)}', '${x.status}')" class="btn-acao edit" title="Editar Serviço"><i class="ph-bold ph-pencil-simple"></i></button><button onclick="excluirAPI('servicos', ${x.id})" class="btn-acao delete" title="Excluir Serviço"><i class="ph-bold ph-trash"></i></button></div></div>`).join('');
         
-        const rN = await fetch(`${API_URL}/cliente/${clienteAtual}/noticias_admin`, { headers: authHeaders() }); const n = await rN.json();
-        document.getElementById('master-lista-noticias').innerHTML = n.map(x => `<div class="lista-adm-item"><span style="max-width:60%; overflow:hidden; white-space:nowrap;"><span class="status-badge status-${x.status}">${x.status}</span> <strong>${x.titulo}</strong></span><div class="lista-acoes"><button onclick="prepEditNotic(${x.id}, '${textToJS(x.titulo)}', '${textToJS(x.conteudo)}', '${x.status}')" class="btn-acao edit"><i class="ph-fill ph-pencil"></i></button><button onclick="excluirAPI('noticias', ${x.id})" class="btn-acao delete"><i class="ph-fill ph-trash"></i></button></div></div>`).join('');
+        const resN = await fetch(`${API_URL}/cliente/${clienteAtual}/noticias_admin`, { headers: h }); const n = await resN.json();
+        document.getElementById('master-lista-noticias').innerHTML = n.map(x => `<div class="lista-adm-item"><span style="max-width:65%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"><span class="status-badge status-${x.status}">${x.status}</span> <strong style="color:var(--cor-primaria); font-size:15px;">${x.titulo}</strong></span><div class="lista-acoes"><button onclick="prepEditNotic(${x.id}, '${textToJS(x.titulo)}', '${textToJS(x.conteudo)}', '${x.status}')" class="btn-acao edit" title="Editar Mídia"><i class="ph-bold ph-pencil-simple"></i></button><button onclick="excluirAPI('noticias', ${x.id})" class="btn-acao delete" title="Excluir Mídia"><i class="ph-bold ph-trash"></i></button></div></div>`).join('');
         
-        const rT = await fetch(`${API_URL}/cliente/${clienteAtual}/transparencia_admin`, { headers: authHeaders() }); const t = await rT.json();
-        document.getElementById('master-lista-transparencia').innerHTML = t.map(x => `<div class="lista-adm-item"><span style="max-width:60%; overflow:hidden; white-space:nowrap;"><span class="status-badge status-${x.status}">${x.status}</span> <strong>${x.titulo}</strong></span><div class="lista-acoes"><button onclick="prepEditTransp(${x.id}, '${textToJS(x.titulo)}', '${x.status}')" class="btn-acao edit"><i class="ph-fill ph-pencil"></i></button><button onclick="excluirAPI('transparencia', ${x.id})" class="btn-acao delete"><i class="ph-fill ph-trash"></i></button></div></div>`).join('');
-        
+        const resT = await fetch(`${API_URL}/cliente/${clienteAtual}/transparencia_admin`, { headers: h }); const t = await resT.json();
+        document.getElementById('master-lista-transparencia').innerHTML = t.map(x => `<div class="lista-adm-item"><span style="max-width:65%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;"><span class="status-badge status-${x.status}">${x.status}</span> <strong style="color:var(--cor-primaria); font-size:15px;">${x.titulo}</strong></span><div class="lista-acoes"><button onclick="prepEditTransp(${x.id}, '${textToJS(x.titulo)}', '${x.status}')" class="btn-acao edit" title="Editar Arquivo"><i class="ph-bold ph-pencil-simple"></i></button><button onclick="excluirAPI('transparencia', ${x.id})" class="btn-acao delete" title="Excluir Arquivo"><i class="ph-bold ph-trash"></i></button></div></div>`).join('');
     } catch(e) {}
 }
 
-function prepEditServ(id, tit, desc, stat) { editServId = id; document.getElementById('master-serv-titulo').value=tit; document.getElementById('master-serv-desc').value=desc; document.getElementById('serv-status').value=stat; document.getElementById('btn-submit-serv').innerHTML="Salvar Edição"; }
-function prepEditNotic(id, tit, cont, stat) { editNoticId = id; document.getElementById('master-noticia-titulo').value=tit; document.getElementById('master-noticia-conteudo').value=cont; document.getElementById('post-status').value=stat; document.getElementById('btn-submit-noticia').innerHTML="Salvar Edição"; }
-function prepEditTransp(id, tit, stat) { editTranspId = id; document.getElementById('master-transparencia-titulo').value=tit; document.getElementById('transp-status').value=stat; document.getElementById('btn-submit-transp').innerHTML="Salvar Edição"; }
+function prepEditServ(id, tit, desc, stat) { editServId = id; document.getElementById('master-serv-titulo').value=tit; document.getElementById('master-serv-desc').value=desc; document.getElementById('serv-status').value=stat; document.getElementById('btn-submit-serv').innerHTML="<i class='ph-bold ph-floppy-disk'></i> Salvar Edição"; }
+function prepEditNotic(id, tit, cont, stat) { editNoticId = id; document.getElementById('post-titulo').value=tit; document.getElementById('post-conteudo').value=cont; document.getElementById('post-status').value=stat; document.getElementById('btn-submit-noticia').innerHTML="<i class='ph-bold ph-floppy-disk'></i> Salvar Edição"; }
+function prepEditTransp(id, tit, stat) { editTranspId = id; document.getElementById('master-transparencia-titulo').value=tit; document.getElementById('transp-status').value=stat; document.getElementById('btn-submit-transp').innerHTML="<i class='ph-bold ph-floppy-disk'></i> Salvar Edição"; }
 
 async function excluirAPI(rota, id) {
-    if(!confirm("Tem certeza que deseja apagar esse registro definitivamente?")) return;
-    try { await fetch(`${API_URL}/cliente/${clienteAtual}/${rota}/${id}?token=${adminToken}`, { method: 'DELETE' }); carregarListasEdicao(); } catch(e) { alert("Erro ao excluir"); }
+    if(!confirm("Atenção! Esta ação removerá o registro permanentemente.\n\nConfirma a exclusão?")) return;
+    try { await fetch(`${API_URL}/cliente/${clienteAtual}/${rota}/${id}?token=${adminToken}`, { method: 'DELETE' }); carregarListasEdicao(); } catch(e) { alert("Falha na exclusão."); }
 }
 
 async function publicarServicoMaster() {
-    const payload = { titulo: document.getElementById('master-serv-titulo').value, descricao: document.getElementById('master-serv-desc').value, icone: 'ph-check-circle', status: document.getElementById('serv-status').value };
-    if(!payload.titulo) return alert("Preencha título.");
+    const titulo = document.getElementById('master-serv-titulo').value;
+    const descricao = document.getElementById('master-serv-desc').value;
+    const stat = document.getElementById('serv-status').value;
+    if(!titulo) return alert("O título da solução é obrigatório.");
+
+    const btn = document.getElementById('btn-submit-serv'); 
+    btn.innerHTML = "<i class='ph-bold ph-spinner ph-spin'></i> Salvando..."; btn.disabled = true;
+
+    let imgBase64 = ''; 
+    const imgEl = document.getElementById('master-serv-imagem');
+    if(imgEl.files.length > 0) { 
+        imgBase64 = await lerArquivoCompress(imgEl); 
+        if(imgBase64 === null) { btn.disabled=false; btn.innerHTML=editServId ? "<i class='ph-bold ph-floppy-disk'></i> Salvar Edição" : "<i class='ph-bold ph-plus-circle'></i> Adicionar Serviço"; return; } 
+    }
+
+    const payload = { titulo, descricao, icone: 'ph-cpu', status: stat, imagem: imgBase64 };
     try {
         if(editServId) await fetch(`${API_URL}/cliente/${clienteAtual}/servicos/${editServId}?token=${adminToken}`, { method: 'PUT', headers: authHeaders(), body: JSON.stringify(payload) });
         else await fetch(`${API_URL}/cliente/${clienteAtual}/servicos?token=${adminToken}`, { method: 'POST', headers: authHeaders(), body: JSON.stringify(payload) });
-        editServId = null; document.getElementById('master-serv-titulo').value=''; document.getElementById('master-serv-desc').value=''; document.getElementById('btn-submit-serv').innerHTML="Adicionar Serviço";
-        carregarListasEdicao();
-    } catch(e) { alert("Erro de comunicação."); }
+        
+        editServId = null; document.getElementById('master-serv-titulo').value=''; document.getElementById('master-serv-desc').value=''; document.getElementById('master-serv-imagem').value='';
+        btn.innerHTML="<i class='ph-bold ph-plus-circle'></i> Adicionar Serviço"; carregarListasEdicao();
+    } catch(e) { alert("Erro de comunicação com o servidor."); btn.innerHTML="<i class='ph-bold ph-warning'></i> Tentar Novamente"; }
+    btn.disabled = false;
 }
 
 async function publicarFeedMaster() {
-    const titulo = document.getElementById('master-noticia-titulo').value; const conteudo = document.getElementById('master-noticia-conteudo').value; const stat = document.getElementById('post-status').value;
-    if(!titulo || !conteudo) return alert("Preencha título e conteúdo!");
-    const btn = document.getElementById('btn-submit-noticia'); btn.textContent = "Processando..."; btn.disabled = true;
+    const titulo = document.getElementById('post-titulo').value; const conteudo = document.getElementById('post-conteudo').value; const stat = document.getElementById('post-status').value;
+    if(!titulo || !conteudo) return alert("Preencha título e o conteúdo do artigo!");
+    const btn = document.getElementById('btn-submit-noticia'); btn.innerHTML = "<i class='ph-bold ph-spinner ph-spin'></i> Processando..."; btn.disabled = true;
     
-    let imgBase64 = ''; const imgEl = document.getElementById('master-noticia-imagem');
-    if(imgEl.files.length > 0) { imgBase64 = await lerArquivoCompress(imgEl); if(imgBase64 === null) { btn.disabled=false; btn.textContent="Postar Notícia"; return; } }
+    let imgBase64 = ''; const imgEl = document.getElementById('post-imagem');
+    if(imgEl.files.length > 0) { imgBase64 = await lerArquivoCompress(imgEl); if(imgBase64 === null) { btn.disabled=false; btn.innerHTML="<i class='ph-bold ph-paper-plane-right'></i> Postar Mídia"; return; } }
 
     const payload = { titulo, conteudo, imagem: imgBase64, status: stat };
     try {
         if(editNoticId) await fetch(`${API_URL}/cliente/${clienteAtual}/noticias/${editNoticId}?token=${adminToken}`, { method: 'PUT', headers: authHeaders(), body: JSON.stringify(payload) });
         else await fetch(`${API_URL}/cliente/${clienteAtual}/noticias?token=${adminToken}`, { method: 'POST', headers: authHeaders(), body: JSON.stringify(payload) });
-        editNoticId = null; document.getElementById('master-noticia-titulo').value=''; document.getElementById('master-noticia-conteudo').value=''; document.getElementById('master-noticia-imagem').value='';
-        btn.innerHTML="Postar Notícia"; carregarListasEdicao();
-    } catch(e) { alert("Erro na comunicação"); btn.innerHTML="Tentar Novamente"; }
+        editNoticId = null; document.getElementById('post-titulo').value=''; document.getElementById('post-conteudo').value=''; document.getElementById('post-imagem').value='';
+        btn.innerHTML="<i class='ph-bold ph-paper-plane-right'></i> Postar Notícia"; carregarListasEdicao();
+    } catch(e) { alert("Erro na comunicação"); btn.innerHTML="<i class='ph-bold ph-warning'></i> Tentar Novamente"; }
     btn.disabled = false;
 }
 
 async function publicarTransparenciaMaster() {
     const titulo = document.getElementById('master-transparencia-titulo').value; const stat = document.getElementById('transp-status').value;
-    if(!titulo) return alert("Preencha o nome do documento!");
+    if(!titulo) return alert("Informe o nome do documento.");
 
     let arqBase64 = ''; const arqEl = document.getElementById('master-transparencia-arquivo');
     if(arqEl.files.length > 0) { arqBase64 = await lerArquivoCompress(arqEl); if(arqBase64 === null) return; }
-    if(!editTranspId && !arqBase64) return alert("Selecione um arquivo para upload inicial.");
+    if(!editTranspId && !arqBase64) return alert("Selecione um arquivo PDF válido para realizar o upload inicial.");
 
-    const btn = document.getElementById('btn-submit-transp'); btn.textContent = "Salvando..."; btn.disabled = true;
+    const btn = document.getElementById('btn-submit-transp'); btn.innerHTML = "<i class='ph-bold ph-spinner ph-spin'></i> Subindo Arquivo..."; btn.disabled = true;
     try {
         if(editTranspId) await fetch(`${API_URL}/cliente/${clienteAtual}/transparencia/${editTranspId}?token=${adminToken}`, { method: 'PUT', headers: authHeaders(), body: JSON.stringify({ titulo, arquivo_url: arqBase64, status: stat }) });
         else await fetch(`${API_URL}/cliente/${clienteAtual}/transparencia?token=${adminToken}`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ titulo, arquivo_url: arqBase64, status: stat }) });
-        editTranspId = null; document.getElementById('master-transparencia-titulo').value=''; document.getElementById('master-transparencia-arquivo').value=''; btn.innerHTML="Adicionar Documento"; carregarListasEdicao();
-    } catch(e) { alert("Erro de comunicação."); btn.innerHTML="Tentar Novamente"; }
+        editTranspId = null; document.getElementById('master-transparencia-titulo').value=''; document.getElementById('master-transparencia-arquivo').value=''; btn.innerHTML="<i class='ph-bold ph-upload-simple'></i> Adicionar Documento"; carregarListasEdicao();
+    } catch(e) { alert("Falha no upload."); btn.innerHTML="<i class='ph-bold ph-warning'></i> Tentar Novamente"; }
     btn.disabled = false;
 }
 
 async function salvarFaqMaster() {
     const step = document.getElementById('chat-key').value; const msg = document.getElementById('chat-msg').value; const btnJson = document.getElementById('chat-botoes').value;
-    try { JSON.parse(btnJson); } catch(e) { return alert("JSON inválido! A sintaxe deve ser um array JSON exato."); }
-    try { await fetch(`${API_URL}/cliente/${clienteAtual}/chatbot/salvar_no?token=${adminToken}`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ step_key: step, mensagem: msg, botoes_json: btnJson }) }); alert("Fluxo salvo e em produção!"); carregarChatbotNodes(); } catch(e) { alert("Erro"); }
+    try { JSON.parse(btnJson); } catch(e) { return alert("Sintaxe JSON inválida! O formato correto é um Array. Ex: [{\"label\": \"Opção\", \"next_step\": \"step_2\"}]"); }
+    try { await fetch(`${API_URL}/cliente/${clienteAtual}/chatbot/salvar_no?token=${adminToken}`, { method: 'POST', headers: authHeaders(), body: JSON.stringify({ step_key: step, mensagem: msg, botoes_json: btnJson }) }); alert("Nó de conversação salvo e em produção!"); carregarChatbotNodes(); } catch(e) { alert("Erro ao salvar fluxo."); }
 }
 
 // INBOX E NPS MASTER
@@ -638,35 +817,35 @@ async function carregarInboxesMaster() {
     const headers = { 'Authorization': `Bearer ${adminToken}` };
     try {
         const resCont = await fetch(`${API_URL}/cliente/${clienteAtual}/mensagens_contato`, { headers });
-        document.getElementById('master-inbox-contato').innerHTML = (await resCont.json()).map(c => `<div class="inbox-card"><strong style="color:var(--cor-primaria);">${c.nome}</strong> <span style="color:#0284c7;">(${c.email})</span><br><small style="color:#64748b;">${c.data_envio}</small><p style="margin-top:5px; background:white; padding:8px; border-radius:6px; border:1px solid #e2e8f0; font-family:monospace;">${c.mensagem}</p></div>`).join('');
+        document.getElementById('master-inbox-contato').innerHTML = (await resCont.json()).map(c => `<div class="card-formulario" style="padding:20px; box-shadow:0 2px 5px rgba(0,0,0,0.02);"><strong style="color:var(--cor-primaria); font-size:16px;">${c.nome}</strong> <span style="color:var(--cor-secundaria); font-weight:600; font-size:14px;">(${c.email})</span><br><small style="color:#94a3b8; font-weight:600;">${c.data_envio}</small><p style="margin-top:10px; background:#f8fafc; padding:15px; border-radius:8px; border:1px solid #e2e8f0; font-size:14px; color:#334155;">${c.mensagem}</p></div>`).join('');
         
         const resOuv = await fetch(`${API_URL}/cliente/${clienteAtual}/ouvidoria`, { headers });
-        document.getElementById('master-inbox-ouvidoria').innerHTML = (await resOuv.json()).map(o => `<div class="inbox-card ouvidoria"><strong style="color:#e11d48;"><i class="ph ph-warning-circle"></i> Manifestação Anônima</strong><br><small style="color:#9f1239;">${o.data_envio}</small><p style="margin-top:5px; background:white; padding:8px; border-radius:6px; border:1px solid #fecdd3; color:#4c0519;">${o.mensagem}</p></div>`).join('');
+        document.getElementById('master-inbox-ouvidoria').innerHTML = (await resOuv.json()).map(o => `<div class="card-formulario" style="padding:20px; border-color:#fecdd3; background:#fff1f2;"><strong style="color:#e11d48; font-size:16px;"><i class="ph-fill ph-warning-circle"></i> Protocolo Confidencial</strong><br><small style="color:#be123c; font-weight:600;">${o.data_envio}</small><p style="margin-top:10px; background:white; padding:15px; border-radius:8px; border:1px solid #fecdd3; color:#881337; font-size:14px;">${o.mensagem}</p></div>`).join('');
         
         const resNps = await fetch(`${API_URL}/cliente/${clienteAtual}/nps_admin`, { headers });
         document.getElementById('master-inbox-nps').innerHTML = (await resNps.json()).map(n => {
-            const actBtn = (n.status==='pendente') ? `<button onclick="aprovarNps(${n.id})" class="btn-acao approve" title="Aprovar Exibição"><i class="ph-fill ph-check-circle"></i></button><button onclick="reprovarNps(${n.id})" class="btn-acao reject" title="Reprovar"><i class="ph-fill ph-x-circle"></i></button>` : (n.status === 'aprovado' ? `<span class="status-badge status-publicado">No Feed</span>` : `<span class="status-badge status-reprovado">Reprovado</span>`);
-            return `<div class="inbox-card" style="border-color:#fef08a; background:#fefce8;"><div style="display:flex; justify-content:space-between; align-items:center;"><strong style="color:#b45309;"><i class="ph-fill ph-star"></i> ${n.nota}/5 - ${n.nome_cliente}</strong><div class="lista-acoes">${actBtn}<button onclick="excluirNps(${n.id})" class="btn-acao delete"><i class="ph-fill ph-trash"></i></button></div></div><p style="margin-top:5px; background:white; padding:8px; border-radius:6px;">"${n.comentario}"</p></div>`;
+            const actBtn = (n.status==='pendente') ? `<button onclick="aprovarNps(${n.id})" class="btn-acao approve" title="Aprovar Exibição Pública"><i class="ph-bold ph-check"></i></button><button onclick="reprovarNps(${n.id})" class="btn-acao reject" title="Reprovar"><i class="ph-bold ph-x"></i></button>` : (n.status === 'aprovado' ? `<span class="status-badge status-publicado">No Feed Público</span>` : `<span class="status-badge status-reprovado">Reprovado</span>`);
+            return `<div class="card-formulario" style="border-color:#fde047; background:#fefce8; padding: 20px;"><div style="display:flex; justify-content:space-between; align-items:center;"><strong style="color:#b45309; font-size:16px;"><i class="ph-fill ph-star"></i> ${n.nota}/5 - ${n.nome_cliente}</strong><div class="lista-acoes">${actBtn}<button onclick="excluirNps(${n.id})" class="btn-acao delete" title="Apagar Avaliação"><i class="ph-bold ph-trash"></i></button></div></div><p style="margin-top:12px; background:white; padding:15px; border-radius:8px; font-size:14px; color:#78350f; border:1px solid #fef08a;">"${n.comentario}"</p><small style="display:block; margin-top:8px; color:#b45309; font-weight:600;">Enviado em: ${n.data_envio}</small></div>`;
         }).join('');
     } catch(e) {}
 }
 
 async function aprovarNps(id) { try { await fetch(`${API_URL}/cliente/${clienteAtual}/nps/${id}/aprovar?token=${adminToken}`, { method: 'PUT' }); carregarInboxesMaster(); } catch(e){} }
 async function reprovarNps(id) { try { await fetch(`${API_URL}/cliente/${clienteAtual}/nps/${id}/reprovar?token=${adminToken}`, { method: 'PUT' }); carregarInboxesMaster(); } catch(e){} }
-async function excluirNps(id) { if(confirm("Apagar avaliação?")) { try { await fetch(`${API_URL}/cliente/${clienteAtual}/nps/${id}?token=${adminToken}`, { method: 'DELETE' }); carregarInboxesMaster(); } catch(e){} } }
+async function excluirNps(id) { if(confirm("Tem certeza que deseja apagar permanentemente esta avaliação?")) { try { await fetch(`${API_URL}/cliente/${clienteAtual}/nps/${id}?token=${adminToken}`, { method: 'DELETE' }); carregarInboxesMaster(); } catch(e){} } }
 
 // CHATBOT ÁRVORE MASTER
 async function carregarChatbotNodes() {
     try {
         const res = await fetch(`${API_URL}/cliente/${clienteAtual}/chatbot`);
         const data = await res.json();
-        document.getElementById('lista-chat-nodes').innerHTML = data.fluxo.map(n => `<div class="lista-adm-item" style="flex-direction:column; align-items:start; position:relative;"><strong style="color:#0ea5e9;">Nó: ${n.step_key}</strong><button onclick="excluirChatNode('${n.step_key}')" style="position:absolute; top:10px; right:10px;" class="btn-acao delete"><i class="ph-fill ph-trash"></i></button><p style="font-size:12px; margin:5px 0;">${n.mensagem}</p><pre style="background:#f1f5f9; padding:5px; border-radius:4px; font-size:11px; width:100%; overflow-x:auto;">${n.botoes_json}</pre></div>`).join('');
+        document.getElementById('lista-chat-nodes').innerHTML = data.fluxo.map(n => `<div class="lista-adm-item" style="flex-direction:column; align-items:start; position:relative;"><strong style="color:#0ea5e9; font-size:15px;">Nó: ${n.step_key}</strong><button onclick="excluirChatNode('${n.step_key}')" style="position:absolute; top:15px; right:15px;" class="btn-acao delete" title="Excluir Nó"><i class="ph-bold ph-trash"></i></button><p style="font-size:13px; color:#475569; margin:8px 0; line-height:1.5;">${n.mensagem}</p><pre style="background:#f1f5f9; padding:10px; border-radius:6px; font-size:12px; width:100%; overflow-x:auto; color:#0f172a; border:1px solid #e2e8f0;">${n.botoes_json}</pre></div>`).join('');
     } catch(e) {}
 }
 
 async function excluirChatNode(step) {
-    if(step === 'inicio') return alert("O nó inicial não pode ser apagado.");
-    if(confirm("Apagar este nó de decisão?")) { try { await fetch(`${API_URL}/cliente/${clienteAtual}/chatbot/deletar_no/${step}?token=${adminToken}`, { method: 'DELETE' }); carregarChatbotNodes(); } catch(e){} }
+    if(step === 'inicio') return alert("Proteção de Sistema: O nó raiz ('inicio') não pode ser apagado, apenas editado.");
+    if(confirm("Confirmar a exclusão deste nó de decisão do Chatbot?")) { try { await fetch(`${API_URL}/cliente/${clienteAtual}/chatbot/deletar_no/${step}?token=${adminToken}`, { method: 'DELETE' }); carregarChatbotNodes(); } catch(e){} }
 }
 </script>
 </body>
