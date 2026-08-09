@@ -2,695 +2,963 @@
 <html lang="pt-BR">
 <head>
     <meta charset="UTF-8">
-    <title id="page-title">Advocacia Especializada</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="page-title">Corporate Solutions</title>
     <script src="https://unpkg.com/@phosphor-icons/web"></script>
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
-        body { background: #f8fafc; color: #334155; line-height: 1.6; }
+        /* VARIÁVEIS INTELIGENTES - SAAS */
+        :root { 
+            --cor-primaria: #0a192f; 
+            --cor-secundaria: #0ea5e9;
+            --text-on-primaria: #ffffff; /* Ajustado dinamicamente via JS */
+            --cor-fundo: #f8fafc;
+            --cor-texto: #334155;
+            --cor-texto-claro: #64748b;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Inter', system-ui, sans-serif; scroll-behavior: smooth; }
+        body { background: var(--cor-fundo); color: var(--cor-texto); line-height: 1.6; overflow-x: hidden; }
 
-        header { position: fixed; top: 0; left: 0; width: 100%; background: rgba(15, 23, 42, 0.96); z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 18px 40px; border-bottom: 1px solid rgba(255,255,255,0.1); backdrop-filter: blur(8px); }
-        .logo-area { color: white; font-size: 20px; font-weight: 700; display: flex; align-items: center; gap: 10px; }
-        .logo-area img { width: 42px; height: 42px; object-fit: cover; border-radius: 10px; background: rgba(255,255,255,0.08); }
-        .logo-area span { color: var(--cor-secundaria, #38bdf8); }
-        nav { display: flex; gap: 20px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
-        nav a { text-decoration: none; color: #cbd5e1; font-weight: 500; font-size: 14px; transition: 0.2s; }
-        nav a:hover { color: #38bdf8; }
-        #link-modo-admin { background: rgba(56,189,248,0.1); color: var(--cor-secundaria, #38bdf8); border: 1px solid var(--cor-secundaria, #38bdf8); padding: 6px 12px; border-radius: 6px; font-size: 13px; font-weight: bold; cursor: pointer; text-decoration: none; display: none; align-items: center; gap: 5px; }
+        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s ease-out; }
+        .reveal.active { opacity: 1; transform: translateY(0); }
 
-        .hero-carousel { background: linear-gradient(135deg, var(--cor-primaria, #0f172a) 0%, rgba(15,23,42,0.9) 100%); color: white; padding: 170px 40px 90px 40px; text-align: left; border-bottom: 4px solid var(--cor-secundaria, #38bdf8); background-size: cover; background-position: center; }
-        .hero-inner { max-width: 1180px; margin: 0 auto; display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 40px; align-items: center; }
-        .hero-carousel h1 { font-size: clamp(2.3rem, 5vw, 4rem); font-weight: 800; margin-bottom: 16px; line-height: 1.08; }
-        .hero-carousel .slogan { font-size: 18px; color: var(--cor-secundaria, #38bdf8); font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 18px; }
-        .hero-copy p { max-width: 600px; color: rgba(255,255,255,0.8); font-size: 18px; margin-bottom: 26px; }
-        .hero-actions { display: flex; gap: 16px; flex-wrap: wrap; }
-        .btn-cta, .btn-secondary { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 24px; border-radius: 10px; text-decoration: none; font-weight: 700; transition: 0.2s; }
-        .btn-cta { background-color: var(--cor-secundaria, #38bdf8); color: var(--cor-primaria, #0f172a); }
-        .btn-secondary { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.15); color: white; }
-        .hero-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; padding: 20px; border-radius: 16px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.1); }
-        .stat-box strong { display: block; font-size: 30px; color: var(--cor-secundaria, #38bdf8); }
-        .stat-box span { color: rgba(255,255,255,0.8); font-size: 13px; }
-        .carrossel-grid { display: grid; grid-template-columns: repeat(3, minmax(180px, 1fr)); gap: 20px; margin-top: 26px; }
-        .carrossel-item { border-radius: 12px; overflow: hidden; border: 1px solid rgba(255,255,255,0.2); background: rgba(15,23,42,0.5); }
-        .carrossel-item img { width: 100%; height: 180px; object-fit: cover; display: block; }
+        header { position: sticky; top: 0; width: 100%; background: rgba(255,255,255,0.92); z-index: 1000; display: flex; justify-content: space-between; align-items: center; padding: 18px 5%; box-shadow: 0 4px 30px rgba(0,0,0,0.04); backdrop-filter: blur(10px); transition: 0.3s; border-bottom: 1px solid rgba(0,0,0,0.05); }
+        .logo-area { display: flex; align-items: center; gap: 12px; font-size: 22px; font-weight: 900; color: var(--cor-primaria); letter-spacing: -0.5px; text-transform: uppercase; }
+        .logo-area img { width: 45px; height: 45px; object-fit: contain; border-radius: 8px; }
+        
+        .menu-toggle { display: none; font-size: 28px; cursor: pointer; color: var(--cor-primaria); background: none; border: none; }
+        nav { display: flex; gap: 28px; align-items: center; }
+        nav a { text-decoration: none; color: var(--cor-texto); font-weight: 600; font-size: 14px; transition: color 0.2s; position: relative; display: none; }
+        nav a.active-mod { display: inline-block; }
+        nav a:hover { color: var(--cor-secundaria); }
+        
+        /* BOTÕES MÁGICOS CONTRASTADOS */
+        .btn-cta, .btn-salvar-cms, .btn-primario { background-color: var(--cor-primaria); color: var(--text-on-primaria); padding: 16px 32px; border-radius: 6px; text-decoration: none; font-weight: 700; font-size: 16px; display: inline-flex; align-items: center; justify-content:center; gap: 10px; transition: filter 0.2s, transform 0.2s; border: none; cursor: pointer; }
+        .btn-cta:hover, .btn-salvar-cms:hover, .btn-primario:hover { filter: brightness(1.2); transform: translateY(-2px); }
+        .btn-cta:active, .btn-salvar-cms:active, .btn-primario:active { filter: brightness(0.9); transform: translateY(0); }
 
-        .container { max-width: 1180px; margin: 40px auto; padding: 0 20px; display: grid; gap: 28px; }
-        .card-secao { background: white; padding: 36px; border-radius: 18px; border: 1px solid #e2e8f0; box-shadow: 0 10px 30px rgba(15, 23, 42, 0.03); }
-        .card-secao h2 { font-size: clamp(1.5rem, 2vw, 2rem); color: #0f172a; margin-bottom: 18px; display: flex; align-items: center; gap: 10px; }
-        .card-secao h2 i { color: var(--cor-secundaria, #38bdf8); }
-        .section-grid { display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 24px; } 
-        .mini-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 22px; }
-        .mini-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 18px; }
-        .mini-card strong { display: block; color: #0f172a; margin-bottom: 8px; }
-        .mini-card span { color: #64748b; font-size: 14px; }
+        .btn-login-menu { background: transparent !important; color: var(--cor-primaria) !important; font-weight: 700 !important; border: 2px solid var(--cor-primaria); border-radius: 6px !important; padding: 8px 20px !important; display: inline-flex; align-items: center; gap: 8px; transition: 0.3s !important; }
+        .btn-login-menu:hover { background: var(--cor-primaria) !important; color: var(--text-on-primaria) !important; }
+        
+        #btn-meu-painel { background: #10b981 !important; color: white !important; border-radius: 6px !important; gap: 8px; font-weight: 700 !important; padding: 10px 20px !important; transition: 0.3s; box-shadow: 0 4px 15px rgba(16,185,129,0.3); border:none; display:none; align-items:center; cursor:pointer;}
+        
+        .hero-carousel { position: relative; width: 100%; min-height: 85vh; display: flex; align-items: center; padding: 0 5%; overflow: hidden; background: var(--cor-primaria); }
+        .hero-bg-slider { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background-size: cover; background-position: center; transition: background-image 1.5s ease-in-out; z-index: 0; opacity: 0.6; }
+        .hero-overlay { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(90deg, rgba(10,25,47,0.95) 0%, rgba(10,25,47,0.3) 100%); z-index: 1; }
+        .hero-inner { position: relative; z-index: 2; max-width: 1200px; margin: 0 auto; width: 100%; color: var(--text-on-primaria); display: flex; flex-direction: column; align-items: flex-start; }
+        
+        .hero-slogan { font-size: 14px; color: var(--cor-secundaria); font-weight: 800; letter-spacing: 4px; text-transform: uppercase; margin-bottom: 20px; border-left: 3px solid var(--cor-secundaria); padding-left: 15px; }
+        .hero-carousel h1 { font-size: clamp(3rem, 5vw, 5rem); font-weight: 900; margin-bottom: 25px; line-height: 1.1; letter-spacing: -1.5px; max-width: 800px; }
+        
+        .container { max-width: 1200px; margin: 0 auto; padding: 100px 5%; display: flex; flex-direction: column; gap: 100px; }
+        .card-secao { display: none; } .card-secao.active-mod { display: block; }
+        
+        .section-header { margin-bottom: 50px; }
+        .section-header h2 { font-size: 36px; color: var(--cor-primaria); font-weight: 800; letter-spacing: -1px; display: flex; align-items: center; gap: 15px; }
+        .section-header p { color: var(--cor-texto-claro); font-size: 18px; margin-top: 15px; max-width: 700px; }
+        .section-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; } 
 
-        .btn-pdf-download { display: inline-flex; align-items: center; gap: 10px; background: #0f172a; color: white; padding: 14px 24px; border-radius: 10px; text-decoration: none; font-weight: 600; margin-top: 15px; transition: 0.2s; }
-        .btn-pdf-download:hover { background: #1e293b; }
+        .grid-servicos { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .card-solucao { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.03); border: 1px solid rgba(0,0,0,0.04); transition: 0.4s; position: relative; overflow: hidden; z-index: 1; }
+        .card-solucao::before { content: ''; position: absolute; top: 0; left: 0; width: 4px; height: 100%; background: var(--cor-secundaria); transition: 0.4s; z-index: -1; }
+        .card-solucao:hover { transform: translateY(-10px); box-shadow: 0 20px 40px rgba(0,0,0,0.08); }
+        .card-solucao:hover::before { width: 100%; opacity: 0.05; }
+        .card-solucao h3 { font-size: 22px; color: var(--cor-primaria); margin-bottom: 15px; display:flex; align-items:center; gap:10px; }
+        .card-solucao p { color: var(--cor-texto-claro); font-size: 15px; line-height: 1.8; }
 
-        .grid-noticias { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 20px; margin-top: 18px; }
-        .noticia-card { background: linear-gradient(180deg, #ffffff, #f8fafc); border: 1px solid #e2e8f0; padding: 20px; border-radius: 14px; box-shadow: 0 4px 10px rgba(15,23,42,0.02); }
-        .noticia-card .tag { display: inline-block; background: rgba(56,189,248,0.12); color: var(--cor-primaria, #0f172a); padding: 6px 10px; border-radius: 999px; font-size: 11px; font-weight: 700; margin-bottom: 10px; }
-        .noticia-card h4 { color: #0f172a; margin-bottom: 8px; font-size: 18px; }
-        .noticia-card p { color: #475569; font-size: 14px; }
+        .noticias-wrapper { display: flex; gap: 30px; overflow-x: auto; padding-bottom: 20px; scroll-snap-type: x mandatory; }
+        .noticias-wrapper::-webkit-scrollbar { height: 8px; }
+        .noticias-wrapper::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+        .noticia-card { min-width: 350px; max-width: 350px; background: #fff; border: 1px solid #e2e8f0; border-radius: 12px; transition: 0.3s; overflow: hidden; display: flex; flex-direction: column; scroll-snap-align: start; }
+        .noticia-card:hover { transform: translateY(-5px); box-shadow: 0 15px 30px rgba(0,0,0,0.08); }
+        .noticia-img { width: 100%; height: 220px; object-fit: cover; border-bottom: 3px solid var(--cor-secundaria); }
+        .noticia-conteudo { padding: 30px; flex: 1; display: flex; flex-direction: column; }
 
-        .kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
-        .kpi-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 14px; padding: 22px 18px; text-align: center; }
-        .kpi-box strong { display: block; color: var(--cor-primaria, #0f172a); font-size: 28px; margin-bottom: 6px; }
-        .kpi-box span { color: #64748b; font-size: 13px; }
+        .grid-docs { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 30px; }
+        .doc-card { background: white; border-radius: 12px; overflow: hidden; border: 1px solid #e2e8f0; box-shadow: 0 4px 15px rgba(0,0,0,0.03); transition: 0.3s; display:flex; flex-direction:column; }
+        .doc-card:hover { transform: translateY(-5px); border-color: var(--cor-secundaria); }
+        .doc-capa { height: 180px; background: #f1f5f9; display: flex; align-items: center; justify-content: center; font-size: 48px; color: #94a3b8; }
+        .doc-capa img { width: 100%; height: 100%; object-fit: cover; }
+        .doc-info { padding: 25px; display:flex; flex-direction:column; flex:1; justify-content:space-between;}
+        .doc-actions { display:flex; gap:10px; margin-top:20px; }
+        .doc-actions a { flex:1; display:flex; align-items:center; justify-content:center; gap:5px; padding:10px; border-radius:6px; font-weight:700; font-size:12px; text-decoration:none; text-transform:uppercase; transition:0.3s; }
+        .doc-actions a.view { border: 2px solid var(--cor-secundaria); color: var(--cor-secundaria); }
+        .doc-actions a.view:hover { background: var(--cor-secundaria); color: white; }
+        .doc-actions a.down { background: var(--cor-primaria); color: var(--text-on-primaria); }
 
-        .feature-list { display: grid; gap: 12px; margin-top: 18px; }
-        .feature-item { display: flex; align-items: center; gap: 10px; background: #f8fafc; border: 1px solid #e2e8f0; padding: 12px 14px; border-radius: 10px; color: #334155; }
-        .feature-item i { color: #10b981; }
+        .avaliacoes-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .comentario-card { background: white; padding: 30px; border-radius: 12px; border: 1px solid #e2e8f0; display: flex; flex-direction: column; gap: 15px; position: relative; }
+        .comentario-card i.quote { position: absolute; top: 20px; right: 20px; font-size: 40px; color: #f1f5f9; }
+        .comentario-nome { font-weight: 800; color: var(--cor-primaria); font-size: 16px; display: flex; align-items: center; gap: 10px; z-index: 1; }
+        .comentario-nome img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; border: 2px solid var(--cor-secundaria); }
+        .comentario-estrelas { color: #f59e0b; font-size: 16px; letter-spacing: 2px; z-index: 1;}
 
-        .form-simples { display: grid; gap: 12px; }
-        .form-simples input, .form-simples textarea { width: 100%; padding: 12px 14px; border: 1px solid #cbd5e1; border-radius: 10px; font-size: 14px; }
-        .form-simples button { background: var(--cor-primaria, #0f172a); color: white; border: none; border-radius: 10px; padding: 12px 18px; font-weight: 700; cursor: pointer; }
+        .form-tech { background: white; padding: 40px; border-radius: 12px; box-shadow: 0 10px 40px rgba(0,0,0,0.04); border-top: 4px solid var(--cor-secundaria); display: flex; flex-direction: column; gap: 20px; }
+        .form-tech input, .form-tech textarea, .form-tech select { width: 100%; padding: 18px 20px; border: 1px solid #cbd5e1; border-radius: 6px; font-size: 15px; background: #f8fafc; outline: none; transition: 0.3s; }
+        .form-tech input:focus, .form-tech textarea:focus { border-color: var(--cor-secundaria); background: white; box-shadow: 0 0 0 4px rgba(14,165,233,0.1); }
+        
+        .rating { display: flex; flex-direction: row-reverse; justify-content: flex-end; gap: 5px; }
+        .rating input { display: none; }
+        .rating label { font-size: 32px; color: #cbd5e1; cursor: pointer; transition: 0.2s; }
+        .rating input:checked ~ label, .rating label:hover, .rating label:hover ~ label { color: #f59e0b; }
 
-        #painel-admin-cliente { display: none; background: #f1f5f9; min-height: 100vh; padding: 110px 20px 40px 20px; }
-        .admin-wrapper { max-width: 800px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
-        .admin-wrapper h2 { margin-bottom: 20px; color: #0f172a; font-size: 22px; border-bottom: 2px solid #f1f5f9; padding-bottom: 10px; }
-        .form-group { margin-bottom: 16px; }
-        .form-group label { display: block; font-weight: 600; font-size: 13px; color: #334155; margin-bottom: 6px; }
-        .form-group input, .form-group textarea { width: 100%; padding: 10px 14px; border-radius: 8px; border: 1px solid #cbd5e1; font-size: 14px; outline: none; }
-        .form-group textarea { height: 100px; resize: vertical; }
-        .btn-salvar-cms { background: #10b981; color: white; border: none; padding: 12px 24px; border-radius: 8px; font-weight: 700; cursor: pointer; width: 100%; font-size: 15px; margin-top: 10px; }
+        .chat-widget { position: fixed; bottom: 100px; right: 30px; width: 380px; background: white; border-radius: 12px; box-shadow: 0 15px 40px rgba(0,0,0,0.2); display: none; flex-direction: column; overflow: hidden; z-index: 998; border: 1px solid rgba(0,0,0,0.05); }
+        .chat-header { background: var(--cor-primaria); color: var(--text-on-primaria); padding: 20px; display: flex; justify-content: space-between; align-items: center; font-weight: 700; font-size: 16px; }
+        .chat-body { padding: 20px; height: 350px; overflow-y: auto; background: var(--cor-fundo); display: flex; flex-direction: column; gap: 12px; font-size: 14px; }
+        .chat-msg { padding: 14px 18px; border-radius: 12px; max-width: 85%; line-height: 1.5; }
+        .chat-msg.bot { background: white; color: var(--cor-texto); border: 1px solid #e2e8f0; align-self: flex-start; border-bottom-left-radius: 4px; }
+        .chat-msg.user { background: var(--cor-primaria); color: var(--text-on-primaria); align-self: flex-end; border-bottom-right-radius: 4px; }
+        .chat-option-btn { background: white; color: var(--cor-primaria); border: 1px solid var(--cor-secundaria); padding: 10px 14px; border-radius: 8px; font-size: 13px; font-weight: 700; cursor: pointer; text-align: left; transition: 0.2s; margin-top: 5px; }
+        .chat-option-btn:hover { background: var(--cor-secundaria); color: white; transform:translateX(5px);}
+        .chat-input-area { display: flex; border-top: 1px solid #e2e8f0; padding: 10px; background: white; }
+        .chat-input-area input { flex: 1; padding: 10px; border: 1px solid #cbd5e1; border-radius: 6px; outline: none; }
+        .chat-input-area button { background: var(--cor-primaria); color: var(--text-on-primaria); border: none; padding: 10px 15px; border-radius: 6px; margin-left: 5px; cursor: pointer; transition: filter 0.2s; }
+        .btn-chat-toggle { position: fixed; bottom: 30px; right: 110px; background: var(--cor-primaria); color: var(--text-on-primaria); width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 28px; cursor: pointer; z-index: 999; border: none; box-shadow: 0 10px 25px rgba(0,0,0,0.3); display: none; transition: 0.3s; }
+        .btn-chat-toggle:hover { filter: brightness(1.2); transform: scale(1.1); }
+        .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; z-index: 999; text-decoration: none; box-shadow: 0 10px 25px rgba(37,211,102,0.3); display:none; transition: 0.3s; }
+        .whatsapp-float:hover { transform: scale(1.1); }
 
-        .switch { position: relative; display: inline-block; width: 52px; height: 28px; }
-        .switch input { opacity: 0; width: 0; height: 0; }
-        .slider { position: absolute; cursor: pointer; top: 0; left: 0; right: 0; bottom: 0; background-color: #cbd5e1; transition: .3s; border-radius: 999px; }
-        .slider:before { position: absolute; content: ""; height: 20px; width: 20px; left: 4px; bottom: 4px; background-color: white; transition: .3s; border-radius: 50%; }
-        input:checked + .slider { background-color: var(--cor-secundaria, #38bdf8); }
-        input:checked + .slider:before { transform: translateX(24px); }
+        /* MODAL LOGIN E PAINEL CLIENTE */
+        .modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(10, 25, 47, 0.8); backdrop-filter: blur(10px); z-index: 9999; display: none; justify-content: center; align-items: center; opacity: 0; transition: opacity 0.3s; }
+        .modal-overlay.active { display: flex; opacity: 1; }
+        .modal-content { background: white; padding: 50px; border-radius: 12px; width: 100%; max-width: 450px; text-align: center; position: relative; transform: translateY(-30px); transition: transform 0.3s; }
+        .modal-overlay.active .modal-content { transform: translateY(0); }
+        .close-modal { position: absolute; top: 20px; right: 20px; background: none; border: none; font-size: 24px; color: #94a3b8; cursor: pointer; }
+        
+        #painel-admin-cliente { display: none; background: #f1f5f9; min-height: 100vh; padding: 110px 5% 60px 5%; }
+        .admin-wrapper { max-width: 1000px; margin: 0 auto; }
+        .cms-nav { display: flex; gap: 10px; margin-bottom: 30px; border-bottom: 2px solid #e2e8f0; padding-bottom: 10px; overflow-x: auto; }
+        .cms-tab-btn { background: none; border: none; font-weight: 700; color: #64748b; padding: 12px 20px; cursor: pointer; border-radius: 8px; transition: 0.2s; white-space: nowrap; font-size: 15px; display: none;}
+        .cms-tab-btn.active-tab { display: inline-block; }
+        .cms-tab-btn.active { background: var(--cor-primaria); color: var(--text-on-primaria); }
+        .cms-tab-content { display: none; }
+        .cms-tab-content.active { display: block; animation: fadein 0.3s; }
+        @keyframes fadein { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 
-        .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background: #25d366; color: white; width: 60px; height: 60px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 32px; z-index: 999; text-decoration: none; box-shadow: 0 4px 15px rgba(37,211,102,0.4); display:none; }
-        .chat-widget { position: fixed; bottom: 105px; right: 30px; width: 320px; background: white; border-radius: 12px; box-shadow: 0 5px 25px rgba(0,0,0,0.15); display: none; flex-direction: column; overflow: hidden; z-index: 998; }
-        .chat-header { background: #0f172a; color: white; padding: 14px; display: flex; justify-content: space-between; align-items: center; font-weight: 600; }
-        .chat-body { padding: 15px; height: 220px; overflow-y: auto; background: #f8fafc; display: flex; flex-direction: column; gap: 10px; font-size: 13px; }
-        .chat-footer { display: flex; padding: 10px; background: white; border-top: 1px solid #e2e8f0; gap: 8px; }
-        .chat-footer input { flex: 1; padding: 8px; border: 1px solid #cbd5e1; border-radius: 6px; outline: none; }
-        .chat-footer button { background: #0f172a; color: white; border: none; padding: 8px 14px; border-radius: 6px; font-weight: 600; cursor: pointer; }
-        .chat-sugestoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
-        .chat-sugestoes button { background: rgba(56,189,248,0.12); color: var(--cor-primaria, #0f172a); border: 1px solid rgba(56,189,248,0.2); border-radius: 999px; padding: 6px 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
-        .btn-chat-toggle { position: fixed; bottom: 30px; right: 105px; background: #0284c7; color: white; width: 50px; height: 50px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 24px; cursor: pointer; z-index: 999; border: none; display:none; }
+        .admin-box { background: white; padding: 35px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); margin-bottom: 30px; border: 1px solid #e2e8f0; }
+        .admin-box-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; font-weight: 700; font-size: 13px; color: #334155; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px; }
+        
+        /* PAGE BUILDER CMS ACCORDIONS */
+        .drag-list { list-style: none; display: flex; flex-direction: column; gap: 12px; margin-top: 20px; }
+        .drag-item { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; color: #0f172a; display: flex; flex-direction: column; transition: 0.2s; overflow: hidden; }
+        .drag-header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; font-weight: 700; font-size: 16px; background: white; cursor: default; }
+        .drag-handle { cursor: grab; font-size: 26px; color: #94a3b8; margin-right: 12px; transition: 0.2s; }
+        .btn-acc { background: none; border: none; cursor: pointer; color: #64748b; padding: 8px; transition: 0.3s; border-radius: 50%; display: flex; align-items:center; justify-content:center;}
+        .btn-acc i { transition: transform 0.3s ease; }
+        .btn-acc:hover { background: #f1f5f9; color: var(--cor-secundaria); }
+        .btn-acc.open i { transform: rotate(180deg); color: var(--cor-primaria); }
+        .drag-body { background: #f8fafc; max-height: 0; overflow: hidden; transition: max-height 0.3s ease, padding 0.3s ease; padding: 0 20px; border-top: 1px solid transparent; }
+        .drag-body.open { max-height: 1000px; padding: 20px; border-top-color: #e2e8f0; }
 
-        footer { background: #0f172a; color: #94a3b8; padding: 40px; text-align: center; margin-top: 60px; border-top: 1px solid rgba(255,255,255,0.1); }
+        .lista-adm-item { background:#f1f5f9; padding:12px 15px; border-radius:8px; display:flex; justify-content:space-between; align-items:center; margin-bottom:8px; font-size:14px; border:1px solid #cbd5e1;}
+        .lista-acoes { display:flex; gap:10px; }
+        .btn-editar, .btn-excluir { background:none; border:none; cursor:pointer; font-size:18px; transition:transform 0.2s; }
+        .btn-editar { color:#0ea5e9; } .btn-excluir { color:#ef4444; }
+        .btn-editar:hover, .btn-excluir:hover { transform:scale(1.2); }
+
+        footer { background: var(--cor-primaria); color: var(--text-on-primaria); padding: 60px 5%; text-align: center; border-top: 4px solid var(--cor-secundaria); }
+        .status-badge { padding: 4px 8px; border-radius: 4px; font-size: 11px; font-weight: 700; text-transform:uppercase; margin-right:10px; }
+        .status-publicado { background: #dcfce7; color: #166534; }
+        .status-rascunho { background: #e2e8f0; color: #475569; }
 
         @media (max-width: 900px) {
-            .hero-inner, .section-grid { grid-template-columns: 1fr; }
-            .kpi-grid, .mini-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-            header { padding: 18px 20px; }
-            nav { gap: 12px; }
-        }
-
-        @media (max-width: 620px) {
-            .kpi-grid, .mini-grid { grid-template-columns: 1fr; }
-            .hero-carousel { padding-left: 20px; padding-right: 20px; }
-            .card-secao { padding: 24px 20px; }
-            .carrossel-grid { grid-template-columns: 1fr; }
+            .section-grid { grid-template-columns: 1fr; }
+            .menu-toggle { display: block; }
+            nav { position: absolute; top: 75px; left: 0; width: 100%; background: white; flex-direction: column; padding: 20px; box-shadow: 0 15px 30px rgba(0,0,0,0.1); transform: translateY(-150%); opacity: 0; pointer-events: none; transition: 0.3s; border-bottom-left-radius: 12px; border-bottom-right-radius: 12px; }
+            nav.mobile-menu-active { transform: translateY(0); opacity: 1; pointer-events: all; }
+            nav a.active-mod { display: block; width: 100%; text-align: center; padding: 15px; border-bottom: 1px solid #f1f5f9; }
         }
     </style>
 </head>
 <body>
 
+    <div class="modal-overlay" id="modal-login">
+        <div class="modal-content">
+            <button class="close-modal" onclick="fecharModalLogin()"><i class="ph ph-x"></i></button>
+            <div style="width: 70px; height: 70px; background: rgba(14,165,233,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px auto;">
+                <i class="ph ph-shield-check" style="font-size: 36px; color: var(--cor-secundaria);"></i>
+            </div>
+            <h3 style="color: var(--cor-primaria); font-size: 24px; font-weight: 900; margin-bottom: 10px;">Acesso Corporativo</h3>
+            <p style="font-size: 15px; color: var(--cor-texto-claro); margin-bottom: 30px;">Autentique-se com sua senha segura para acessar as áreas exclusivas.</p>
+            <form class="form-tech" onsubmit="fazerLoginCliente(event)" style="padding: 0; background: transparent; border: none; box-shadow:none;">
+                <input type="password" id="senha-cliente-modal" placeholder="Senha do Sistema" style="text-align: center; letter-spacing: 2px;" required>
+                <button type="submit" style="width: 100%; margin-top: 5px;" class="btn-primario" id="btn-login-submit">Entrar no Sistema</button>
+            </form>
+        </div>
+    </div>
+
     <header>
         <div class="logo-area">
             <img id="logo-header" alt="Logo" style="display:none;">
-            <span id="view-nome">Escritório</span>
+            <span id="view-nome">Corporate</span>
         </div>
-        <nav>
-            <a href="#sobre">Quem Somos</a>
-            <a href="#portfolio">Portfólio / PDF</a>
+        <button class="menu-toggle" onclick="toggleMenu()"><i class="ph ph-list"></i></button>
+        <nav id="nav-menu">
+            <a href="#sobre" id="menu-sobre" class="active-mod">A Empresa</a>
+            <a href="#bloco-mod_servicos" id="menu-mod_servicos">Soluções</a>
+            <a href="#portfolio" id="menu-portfolio" class="active-mod">Portfólio</a>
+            <a href="#bloco-mod_noticias" id="menu-mod_noticias">Mídia</a>
+            <a href="#bloco-mod_transparencia" id="menu-mod_transparencia">Transparência</a>
+            <a href="#bloco-mod_trabalhe_conosco" id="menu-mod_trabalhe_conosco">Carreiras</a>
+            <a href="#bloco-mod_ouvidoria" id="menu-mod_ouvidoria">Ouvidoria</a>
+            <a href="#bloco-mod_nps" id="menu-mod_nps">Avaliações</a>
+            <a href="#contato" id="menu-contato" class="active-mod">Contato</a>
             
-            <a href="#bloco-mod_noticias" id="nav-mod_noticias" style="display:none;">Notícias</a>
-            <a href="#bloco-mod_transparencia" id="nav-mod_transparencia" style="display:none;">Transparência</a>
-            <a href="#bloco-mod_trabalhe_conosco" id="nav-mod_trabalhe_conosco" style="display:none;">Trabalhe Conosco</a>
-            <a href="#bloco-mod_ouvidoria" id="nav-mod_ouvidoria" style="display:none;">Ouvidoria</a>
-            <a href="#bloco-mod_nps" id="nav-mod_nps" style="display:none;">Avaliação</a>
-            <a href="#bloco-mod_intranet" id="nav-mod_intranet" style="display:none;">Intranet</a>
-            
-            <a href="#contato">Contato</a>
-            <a href="#" id="link-modo-admin" onclick="alternarPainelAdmin()"><i class="ph ph-gear"></i> Painel CMS</a>
+            <a href="#" id="btn-login-menu" class="btn-login-menu" onclick="abrirModalLogin(); toggleMenu();" style="display:none;"><i class="ph ph-user"></i> Acesso Corporativo</a>
+            <button id="btn-meu-painel" onclick="alternarPainelAdmin(); toggleMenu();" style="display:none; background: var(--cor-secundaria); color: white; border: none; border-radius: 6px; padding: 10px 20px; font-weight: 700; cursor: pointer;"><i class="ph ph-squares-four"></i> Meu Painel</button>
         </nav>
     </header>
 
-    <!-- SITE PÚBLICO -->
     <div id="site-publico">
         <section class="hero-carousel" id="hero-principal">
-            <div class="hero-inner">
+            <div id="hero-bg-slider" class="hero-bg-slider"></div>
+            <div class="hero-overlay"></div>
+            <div class="hero-inner reveal">
                 <div class="hero-copy">
-                    <div class="slogan" id="view-slogan">Defesa Jurídica Especializada</div>
-                    <h1 id="view-titulo">Nome do Escritório</h1>
-                    <p id="view-sobre-resumo">Estratégia, confiança e atendimento especializado para pessoas e negócios.</p>
+                    <span class="hero-slogan" id="view-slogan">Conectando o Futuro</span>
+                    <h1 id="view-titulo">Soluções Avançadas em Tecnologia</h1>
                     <div class="hero-actions">
-                        <a href="#contato" class="btn-cta">Fale com um especialista <i class="ph ph-arrow-right"></i></a>
-                        <a href="#portfolio" class="btn-secondary">Conheça nossos casos</a>
+                        <a href="#contato" class="btn-cta">Solicitar Consultoria <i class="ph ph-caret-right"></i></a>
                     </div>
-                </div>
-
-                <div class="hero-stats">
-                    <div class="stat-box">
-                        <strong>+12</strong>
-                        <span>Anos de experiência</span>
-                    </div>
-                    <div class="stat-box">
-                        <strong>96%</strong>
-                        <span>Satisfação</span>
-                    </div>
-                    <div class="stat-box">
-                        <strong>24/7</strong>
-                        <span>Atendimento</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="container" style="margin-top: 26px; margin-bottom: 0;">
-                <div class="carrossel-grid" id="carrossel-container" style="display:none; width: min(1000px, 100%); margin: 0 auto;">
-                    <div class="carrossel-item"><img id="carrossel-1" src="" alt="Imagem 1"></div>
-                    <div class="carrossel-item"><img id="carrossel-2" src="" alt="Imagem 2"></div>
-                    <div class="carrossel-item"><img id="carrossel-3" src="" alt="Imagem 3"></div>
                 </div>
             </div>
         </section>
 
-        <div class="container">
-            <div class="card-secao" id="sobre">
-                <h2><i class="ph ph-info"></i> Quem Somos</h2>
+        <div class="container" id="main-container-blocks">
+            
+            <div class="card-secao reveal active-mod" id="sobre" data-id="sobre">
+                <div class="section-header">
+                    <h2><i class="ph ph-buildings"></i> <span id="title-sobre">Quem Somos</span></h2>
+                </div>
+                <div class="card-solucao" style="padding:50px;">
+                    <p id="sub-sobre" style="font-size:18px;">Atuamos nos maiores projetos corporativos.</p>
+                </div>
+            </div>
+
+            <div class="card-secao reveal" id="bloco-mod_servicos" data-id="mod_servicos" style="background: transparent; box-shadow: none; border:none; padding:0;">
+                <div class="section-header">
+                    <h2><i class="ph ph-cpu"></i> <span id="title-mod_servicos">Nossas Soluções</span></h2>
+                    <p id="sub-mod_servicos">Arquitetura de rede e outsourcing de TI.</p>
+                </div>
+                <div class="grid-servicos" id="lista-servicos-publicos"></div>
+            </div>
+
+            <div class="card-secao reveal active-mod" id="portfolio" data-id="portfolio">
+                <div class="section-header">
+                    <h2><i class="ph ph-file-pdf"></i> <span id="title-portfolio">Material Institucional</span></h2>
+                    <p id="sub-portfolio">Conheça nossos serviços de Assessment e Gerenciamento.</p>
+                </div>
+                <a id="link-pdf-download" style="display:none;" download="documento.pdf" class="btn-pdf-download">
+                    <i class="ph ph-download-simple" style="font-size: 24px;"></i> <span id="view-pdf-nome">Download Portfólio</span>
+                </a>
+            </div>
+
+            <div class="card-secao reveal" id="bloco-mod_noticias" data-id="mod_noticias">
+                <div class="section-header">
+                    <h2><i class="ph ph-newspaper"></i> <span id="title-mod_noticias">Hub de Mídia</span></h2>
+                    <p id="sub-mod_noticias" style="display:none;"></p>
+                </div>
+                <div id="view-lista-noticias" class="noticias-wrapper"></div>
+            </div>
+
+            <div class="card-secao reveal" id="bloco-mod_transparencia" data-id="mod_transparencia">
+                <div class="section-header">
+                    <h2><i class="ph ph-chart-bar"></i> <span id="title-mod_transparencia">Portal de Transparência</span></h2>
+                    <p id="sub-mod_transparencia">Acesso irrestrito a relatórios públicos.</p>
+                </div>
+                <div class="grid-docs" id="lista-transparencia"></div>
+            </div>
+
+            <div class="card-secao reveal" id="bloco-mod_trabalhe_conosco" data-id="mod_trabalhe_conosco">
+                <div class="section-header">
+                    <h2><i class="ph ph-briefcase"></i> <span id="title-mod_trabalhe_conosco">Carreiras</span></h2>
+                    <p id="sub-mod_trabalhe_conosco">Envie seu currículo para nosso banco de talentos.</p>
+                </div>
+                <div class="section-grid">
+                    <form class="form-tech" onsubmit="enviarCurriculo(event)">
+                        <h3 style="color:var(--cor-primaria);">Envie seu Perfil</h3>
+                        <input type="text" id="rh-nome" placeholder="Nome Completo" required>
+                        <input type="email" id="rh-email" placeholder="E-mail profissional" required>
+                        <textarea id="rh-msg" placeholder="Link do LinkedIn ou resumo..." required style="height: 100px;"></textarea>
+                        <button type="submit" class="btn-primario"><i class="ph ph-paper-plane-tilt"></i> Enviar Candidatura</button>
+                    </form>
+                    <div><img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80" style="width:100%; border-radius:12px; box-shadow:0 10px 30px rgba(0,0,0,0.1);" alt="Equipe"></div>
+                </div>
+            </div>
+
+            <div class="card-secao reveal" id="bloco-mod_ouvidoria" data-id="mod_ouvidoria">
+                <div class="section-header">
+                    <h2><i class="ph ph-shield-check"></i> <span id="title-mod_ouvidoria">Ouvidoria</span></h2>
+                    <p id="sub-mod_ouvidoria">Canal direto, seguro e estritamente confidencial.</p>
+                </div>
+                <form class="form-tech" onsubmit="enviarOuvidoria(event)" style="max-width: 800px; border-top-color: #ef4444;">
+                    <textarea id="ouvidoria-msg" placeholder="Descreva sua denúncia de forma anônima e segura..." required style="height:150px;"></textarea>
+                    <button type="submit" style="background:#0f172a; color:white;"><i class="ph ph-lock-key"></i> Enviar Relato</button>
+                </form>
+            </div>
+
+            <div class="card-secao reveal" id="bloco-mod_nps" data-id="mod_nps">
+                <div class="section-header">
+                    <h2><i class="ph ph-star"></i> <span id="title-mod_nps">Avaliações de Clientes</span></h2>
+                    <p id="sub-mod_nps">A opinião dos nossos parceiros é o nosso maior ativo.</p>
+                </div>
+                <div class="section-grid">
+                    <div id="lista-avaliacoes" class="avaliacoes-grid" style="max-height: 500px; overflow-y: auto; padding-right:10px;"></div>
+                    <div>
+                        <form class="form-tech" onsubmit="enviarNPS(event)">
+                            <h3 style="color:var(--cor-primaria); text-align:center;">Avalie nossa solução</h3>
+                            <div class="rating" style="justify-content: center; margin: 10px 0;">
+                                <input type="radio" id="star5" name="rating" value="5" required><label for="star5" class="ph-fill ph-star"></label>
+                                <input type="radio" id="star4" name="rating" value="4"><label for="star4" class="ph-fill ph-star"></label>
+                                <input type="radio" id="star3" name="rating" value="3"><label for="star3" class="ph-fill ph-star"></label>
+                                <input type="radio" id="star2" name="rating" value="2"><label for="star2" class="ph-fill ph-star"></label>
+                                <input type="radio" id="star1" name="rating" value="1"><label for="star1" class="ph-fill ph-star"></label>
+                            </div>
+                            <input type="file" id="nps-foto" accept="image/*" title="Sua foto (opcional)">
+                            <input type="text" id="nps-nome" placeholder="Seu nome ou empresa" required>
+                            <textarea id="nps-comentario" placeholder="Deixe seu depoimento..." required style="height: 100px;"></textarea>
+                            <button type="submit" class="btn-primario">Publicar Avaliação</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-secao reveal active-mod" id="contato" data-id="contato">
+                <div class="section-header">
+                    <h2><i class="ph ph-envelope-simple"></i> <span id="title-contato">Central de Contato</span></h2>
+                    <p id="sub-contato">Estamos prontos para entender as necessidades do seu negócio.</p>
+                </div>
                 <div class="section-grid">
                     <div>
-                        <p id="view-sobre" style="white-space: pre-line; color: #475569; font-size: 16px;">Carregando...</p>
-                    </div>
-                    <div class="mini-grid">
-                        <div class="mini-card">
-                            <strong>Especialização</strong>
-                            <span>Estratégia jurídica com foco em resultado e segurança.</span>
+                        <div style="background: white; padding: 40px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid #f1f5f9;">
+                            <div style="display: flex; align-items: center; gap: 20px; margin-bottom: 30px;">
+                                <div style="width: 60px; height: 60px; background: rgba(14,165,233,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--cor-secundaria); font-size: 28px;"><i class="ph ph-phone"></i></div>
+                                <div>
+                                    <span style="display: block; font-size: 13px; color: #64748b; font-weight: 700; text-transform: uppercase;">Atendimento</span>
+                                    <strong id="view-telefone" style="font-size: 22px; color: var(--cor-primaria);">(00) 0000-0000</strong>
+                                </div>
+                            </div>
+                            <div style="display: flex; align-items: center; gap: 20px;">
+                                <div style="width: 60px; height: 60px; background: rgba(14,165,233,0.1); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: var(--cor-secundaria); font-size: 28px;"><i class="ph ph-envelope"></i></div>
+                                <div>
+                                    <span style="display: block; font-size: 13px; color: #64748b; font-weight: 700; text-transform: uppercase;">E-mail Eletrônico</span>
+                                    <span id="view-email-text" style="font-size: 18px; color: var(--cor-primaria); font-weight: 600;">contato@empresa.com</span>
+                                </div>
+                            </div>
                         </div>
-                        <div class="mini-card">
-                            <strong>Atendimento</strong>
-                            <span>Suporte próximo, ágil e orientado às necessidades do cliente.</span>
-                        </div>
-                        <div class="mini-card">
-                            <strong>Transparência</strong>
-                            <span>Comunicação clara, com decisões bem explicadas.</span>
-                        </div>
                     </div>
-                </div>
-            </div>
-
-            <div class="card-secao" id="portfolio">
-                <h2><i class="ph ph-file-pdf"></i> Portfólio & Documentos</h2>
-                <div class="section-grid">
-                    <div>
-                        <p>Conheça nossa expertise, casos de atuação e materiais institucionais em um só lugar.</p>
-                        <a id="link-pdf-download" href="#" target="_blank" class="btn-pdf-download">
-                            <i class="ph ph-download-simple" style="font-size: 20px;"></i> <span id="view-pdf-nome">Baixar Documento (PDF)</span>
-                        </a>
-                    </div>
-                    <div class="feature-list">
-                        <div class="feature-item"><i class="ph ph-check-circle"></i> Cases com foco em soluções práticas</div>
-                        <div class="feature-item"><i class="ph ph-check-circle"></i> Estratégia customizada por perfil e necessidade</div>
-                        <div class="feature-item"><i class="ph ph-check-circle"></i> Apoio em todos os momentos da relação</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card-secao" id="bloco-mod_noticias" style="display:none;">
-                <h2><i class="ph ph-newspaper"></i> Mural de Notícias</h2>
-                <div id="view-lista-noticias" class="grid-noticias"></div>
-            </div>
-
-            <div class="card-secao" id="bloco-mod_transparencia" style="display:none;">
-                <h2><i class="ph ph-chart-line-up"></i> Portal da Transparência</h2>
-                <div class="kpi-grid">
-                    <div class="kpi-box"><strong>48</strong><span>Relatórios emitidos</span></div>
-                    <div class="kpi-box"><strong>12</strong><span>Projetos em andamento</span></div>
-                    <div class="kpi-box"><strong>3.7k</strong><span>Atendimentos</span></div>
-                    <div class="kpi-box"><strong>98%</strong><span>Índice de satisfação</span></div>
-                </div>
-            </div>
-
-            <div class="card-secao" id="bloco-mod_trabalhe_conosco" style="display:none;">
-                <h2><i class="ph ph-users-three"></i> Trabalhe Conosco</h2>
-                <div class="section-grid">
-                    <div>
-                        <p>Se você quer fazer parte de uma equipe comprometida com excelência, ética e solução de problemas, conheça nossas oportunidades.</p>
-                        <div class="feature-list">
-                            <div class="feature-item"><i class="ph ph-check-circle"></i> Ambiente colaborativo e profissional</div>
-                            <div class="feature-item"><i class="ph ph-check-circle"></i> Desenvolvimento contínuo e crescimento</div>
-                            <div class="feature-item"><i class="ph ph-check-circle"></i> Processo seletivo claro e humanizado</div>
-                        </div>
-                    </div>
-                    <div class="form-simples">
-                        <input type="text" placeholder="Seu nome">
-                        <input type="email" placeholder="Seu e-mail">
-                        <textarea placeholder="Conte sobre sua experiência"></textarea>
-                        <button>Enviar candidatura</button>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card-secao" id="bloco-mod_ouvidoria" style="display:none;">
-                <h2><i class="ph ph-lock-key"></i> Ouvidoria Segura</h2>
-                <div class="section-grid">
-                    <div>
-                        <p>Canal de comunicação responsável, informado e protegido por boas práticas de privacidade e segurança.</p>
-                    </div>
-                    <div class="feature-list">
-                        <div class="feature-item"><i class="ph ph-shield-check"></i> Acesso protegido</div>
-                        <div class="feature-item"><i class="ph ph-file-lock"></i> Política de confidencialidade</div>
-                        <div class="feature-item"><i class="ph ph-chat-circle-text"></i> Resposta com atenção e segurança</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card-secao" id="bloco-mod_nps" style="display:none;">
-                <h2><i class="ph ph-star"></i> Avaliação de Atendimento</h2>
-                <div class="section-grid">
-                    <div>
-                        <p>Queremos melhorar cada experiência. Avalie nosso atendimento e compartilhe sua percepção.</p>
-                    </div>
-                    <div class="feature-list">
-                        <div class="feature-item"><i class="ph ph-star-fill"></i> 5 estrelas para excelência</div>
-                        <div class="feature-item"><i class="ph ph-hand-heart"></i> Atendimento humano e próximo</div>
-                        <div class="feature-item"><i class="ph ph-progress"></i> Melhorias baseadas no feedback</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card-secao" id="bloco-mod_intranet" style="display:none;">
-                <h2><i class="ph ph-desktop"></i> Intranet do Colaborador</h2>
-                <div class="section-grid">
-                    <div>
-                        <p>Área exclusiva para comunicação interna, materiais e processos corporativos.</p>
-                    </div>
-                    <div class="feature-list">
-                        <div class="feature-item"><i class="ph ph-folder-open"></i> Documentos e materiais internos</div>
-                        <div class="feature-item"><i class="ph ph-calendar-check"></i> Agenda e processos</div>
-                        <div class="feature-item"><i class="ph ph-lock"></i> Acesso restrito</div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="card-secao" id="contato">
-                <h2><i class="ph ph-phone"></i> Contato</h2>
-                <div class="section-grid">
-                    <div>
-                        <p>Fale conosco por telefone, WhatsApp ou mensagem direta para receber atendimento personalizado.</p>
-                        <p style="margin-top:12px;"><strong id="view-telefone">(00) 0000-0000</strong></p>
-                    </div>
-                    <div class="form-simples">
-                        <input type="text" placeholder="Seu nome">
-                        <input type="email" placeholder="Seu e-mail">
-                        <textarea placeholder="Como podemos ajudar?"></textarea>
-                        <button>Solicitar contato</button>
-                    </div>
+                    <form class="form-tech" onsubmit="enviarContatoSite(event, '[COMERCIAL]')">
+                        <input type="text" id="ct-nome" placeholder="Seu nome completo" required>
+                        <input type="email" id="ct-email" placeholder="E-mail corporativo" required>
+                        <textarea id="ct-msg" placeholder="Descreva sua necessidade de projeto..." required style="height: 120px;"></textarea>
+                        <button type="submit" class="btn-primario">Enviar Mensagem</button>
+                    </form>
                 </div>
             </div>
         </div>
-
         <footer>
-            <p>&copy; 2026 <span id="footer-nome">Escritório</span>. Todos os direitos reservados. Powered by <span>TSII SaaS</span>.</p>
+            <div style="max-width: 1200px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 15px;">
+                <h3 style="color:var(--text-on-primaria); font-weight:900; letter-spacing:1px; font-size:24px;" id="footer-nome">EMPRESA</h3>
+                <p style="color:var(--text-on-primaria); opacity:0.8;">Todos os direitos reservados à corporação &copy; 2026.</p>
+            </div>
         </footer>
     </div>
 
-    <!-- WIDGETS FLUTUANTES -->
+    <!-- WIDGETS CHAT IA -->
     <a id="whatsapp-float-btn" href="#" target="_blank" class="whatsapp-float"><i class="ph ph-whatsapp-logo"></i></a>
-
     <button id="btn-chat-toggle" class="btn-chat-toggle" onclick="toggleChat()"><i class="ph ph-chat-teardrop-text"></i></button>
     <div id="chat-widget" class="chat-widget">
-        <div class="chat-header"><span>Assistente Virtual IA</span><button onclick="toggleChat()" style="background:none;border:none;color:white;cursor:pointer;"><i class="ph ph-x"></i></button></div>
-        <div id="chat-body" class="chat-body"><div class="chat-msg bot" style="background:#e2e8f0; padding:8px; border-radius:6px; margin-bottom:5px;">Olá! Como posso ajudar em sua dúvida hoje?</div></div>
-        <div style="padding: 8px 12px 0 12px; background: #f8fafc;">
-            <div id="chat-sugestoes" class="chat-sugestoes"></div>
+        <div class="chat-header"><span>Assistente de IA</span><button onclick="toggleChat()" style="background:none;border:none;color:inherit;cursor:pointer;font-size:20px;"><i class="ph ph-x"></i></button></div>
+        <div id="chat-body" class="chat-body"></div>
+        <div class="chat-input-area">
+            <input type="text" id="chat-input" placeholder="Digite uma opção..." onkeypress="if(event.key === 'Enter') enviarRespostaChat()">
+            <button onclick="enviarRespostaChat()"><i class="ph-fill ph-paper-plane-right"></i></button>
         </div>
-    <!-- PAINEL CMS DO CLIENTE -->
+    </div>
+
+    <!-- PAINEL CMS CLIENTE (DASHBOARD CORPORATIVO) -->
     <div id="painel-admin-cliente">
         <div class="admin-wrapper">
-            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
-                <h2>Painel CMS do Cliente</h2>
-                <button onclick="alternarPainelAdmin()" style="background:#64748b; color:white; border:none; padding:6px 12px; border-radius:6px; cursor:pointer;">Ver o Site</button>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; background: white; padding: 25px 35px; border-radius: 12px; box-shadow: 0 10px 30px rgba(0,0,0,0.03); border: 1px solid #e2e8f0;">
+                <div>
+                    <h2 style="color: var(--cor-primaria); font-size: 26px; font-weight: 900; margin-bottom: 5px;"><i class="ph ph-squares-four" style="color: var(--cor-secundaria);"></i> Dashboard Administrativo</h2>
+                    <p style="color: #64748b; font-size: 14px;">Bem-vindo à área corporativa.</p>
+                </div>
+                <button onclick="alternarPainelAdmin()" class="btn-primario" style="width:auto; padding:12px 24px;"><i class="ph ph-arrow-left"></i> Voltar ao Site</button>
+            </div>
+            
+            <div class="cms-nav">
+                <button class="cms-tab-btn active-tab" onclick="mudarAbaCMS('cms-inbox', this)"><i class="ph ph-tray"></i> Recebidos (Inboxes)</button>
+                <button class="cms-tab-btn" id="tab-btn-builder" onclick="mudarAbaCMS('cms-builder', this)"><i class="ph ph-paint-brush"></i> Textos do Site</button>
+                <button class="cms-tab-btn" id="tab-btn-conteudo" onclick="mudarAbaCMS('cms-publicar', this)"><i class="ph ph-megaphone"></i> Gerenciador de Conteúdo</button>
             </div>
 
-            <div class="form-group"><label>Nome do Escritório / Empresa</label><input type="text" id="admin-nome"></div>
-            <div class="form-group"><label>Slogan (Carrossel)</label><input type="text" id="admin-slogan"></div>
-            <div class="form-group"><label>Texto "Quem Somos"</label><textarea id="admin-sobre"></textarea></div>
-            <div class="form-group"><label>Telefone de Contato</label><input type="text" id="admin-telefone"></div>
-            <div class="form-group"><label>Link do WhatsApp</label><input type="text" id="admin-whatsapp"></div>
-            <div class="form-group"><label>Imagem de Fundo do Hero / Banner</label><input type="text" id="admin-hero-imagem"></div>
-            <div class="form-group"><label>Imagem 1 do Carrossel</label><input type="text" id="admin-carrossel-1"></div>
-            <div class="form-group"><label>Imagem 2 do Carrossel</label><input type="text" id="admin-carrossel-2"></div>
-            <div class="form-group"><label>Imagem 3 do Carrossel</label><input type="text" id="admin-carrossel-3"></div>
-            <div class="form-group"><label>Link do PDF (Portfólio / Arquivo)</label><input type="text" id="admin-pdf-url"></div>
-            <div class="form-group"><label>Nome do Botão de PDF</label><input type="text" id="admin-pdf-nome"></div>
-            <div class="form-group"><label>Logo do cliente (URL ou upload)</label><input type="text" id="admin-logo-url" placeholder="https://... ou use arquivo"></div>
-            <div class="form-group"><label>Upload da logo</label><input type="file" id="admin-logo-upload" accept="image/*"></div>
-            <div class="form-group"><label>Cor primária</label><input type="color" id="admin-cor-primaria"></div>
-            <div class="form-group"><label>Cor secundária</label><input type="color" id="admin-cor-secundaria"></div>
-            <div class="form-group"><label>Mensagem de boas-vindas do Chatbot</label><textarea id="admin-chatbot-boas-vindas"></textarea></div>
-            <div class="form-group" style="display:flex; align-items:center; gap:12px;">
-                <label class="switch" style="margin:0;">
-                    <input type="checkbox" id="admin-chatbot-ativo" checked>
-                    <span class="slider"></span>
-                </label>
-                <label for="admin-chatbot-ativo" style="margin:0; font-weight:700;">Chatbot ativo</label>
-            </div>
-            <button class="btn-salvar-cms" onclick="salvarConfiguracoesCMS()">Salvar Modificações no Banco</button>
-
-            <div id="secao-noticia-admin" style="display:none;">
-                <hr style="margin: 30px 0; border:0; border-top:1px solid #e2e8f0;">
-                <h3>Publicar Notícia / Post</h3>
-                <div class="form-group" style="margin-top: 15px;"><label>Título</label><input type="text" id="noticia-titulo"></div>
-                <div class="form-group"><label>Conteúdo</label><textarea id="noticia-conteudo"></textarea></div>
-                <button class="btn-salvar-cms" style="background: #0284c7;" onclick="publicarNoticiaCMS()">Publicar Notícia</button>
+            <!-- INBOXES DO CLIENTE -->
+            <div id="cms-inbox" class="cms-tab-content active">
+                <div class="section-grid">
+                    <div class="admin-box">
+                        <h3 style="margin-bottom:15px; font-size: 18px; color: var(--cor-primaria);"><i class="ph ph-envelope-open" style="color: var(--cor-secundaria);"></i> Contatos / RH</h3>
+                        <div id="inbox-contato" style="max-height:400px; overflow-y:auto; display:flex; flex-direction:column; gap:12px; padding-right: 5px;"></div>
+                    </div>
+                    <div class="admin-box" style="border-top: 4px solid #ef4444; background: #fff;">
+                        <h3 style="margin-bottom:15px; font-size: 18px; color: #9f1239;"><i class="ph ph-lock-key"></i> Ouvidoria Confidencial</h3>
+                        <div id="inbox-ouvidoria" style="max-height:400px; overflow-y:auto; display:flex; flex-direction:column; gap:12px; padding-right: 5px;"></div>
+                    </div>
+                </div>
             </div>
 
-            <div style="margin-top: 30px;">
-                <hr style="margin: 30px 0; border:0; border-top:1px solid #e2e8f0;">
-                <h3>Respostas do Chatbot</h3>
-                <div class="form-group" style="margin-top: 15px;"><label>Pergunta</label><input type="text" id="faq-pergunta"></div>
-                <div class="form-group"><label>Resposta</label><textarea id="faq-resposta"></textarea></div>
-                <button class="btn-salvar-cms" style="background: #0284c7;" onclick="salvarFaqChatbot()">Salvar resposta do chatbot</button>
-                <div id="lista-faq-chatbot" style="margin-top: 15px; display:flex; flex-direction:column; gap:10px;"></div>
+            <!-- BUILDER DO CLIENTE -->
+            <div id="cms-builder" class="cms-tab-content">
+                <div class="admin-box" style="max-width: 800px; margin: 0 auto;">
+                    <div class="admin-box-header">
+                        <div>
+                            <h3 style="font-size: 20px; color: var(--cor-primaria);"><i class="ph ph-text-t" style="color: var(--cor-secundaria);"></i> Controle de Textos</h3>
+                            <p style="font-size:13px; color:#64748b; margin-top:5px;">Arraste para organizar a ordem da página e expanda a seta (<i class="ph ph-caret-down"></i>) para editar.</p>
+                        </div>
+                        <button class="btn-salvar-cms" onclick="salvarConstrutorCMS()" style="margin:0; width:auto; padding: 12px 24px;"><i class="ph ph-floppy-disk"></i> Aplicar ao Site</button>
+                    </div>
+                    <ul id="layout-list" class="drag-list"></ul>
+                </div>
             </div>
+
+            <!-- MÓDULOS DE CONTEÚDO DO CLIENTE -->
+            <div id="cms-publicar" class="cms-tab-content">
+                <div class="section-grid">
+                    <div class="admin-box">
+                        <h3 style="margin-bottom:20px; font-size: 18px; color: var(--cor-primaria);"><i class="ph ph-image" style="color: var(--cor-secundaria);"></i> Hub de Mídia (Notícias)</h3>
+                        <div class="form-group"><label>Status</label><select id="noticia-status"><option value="publicado">Publicado</option><option value="rascunho">Rascunho</option></select></div>
+                        <div class="form-group"><label>Foto (Otimizada via IA)</label><input type="file" id="noticia-imagem" accept="image/*"></div>
+                        <div class="form-group"><label>Título</label><input type="text" id="noticia-titulo"></div>
+                        <div class="form-group"><label>Conteúdo</label><textarea id="noticia-conteudo" style="height:100px;"></textarea></div>
+                        <button class="btn-salvar-cms" id="btn-submit-noticia" style="background: var(--cor-primaria);" onclick="publicarFeedCMS()">Publicar Notícia</button>
+                        <div id="cms-lista-noticias" style="margin-top: 15px; max-height: 250px; overflow-y: auto; display:flex; flex-direction:column; gap:10px;"></div>
+                    </div>
+
+                    <div style="display: flex; flex-direction: column; gap: 30px;">
+                        <div class="admin-box" style="margin-bottom: 0;">
+                            <h3 style="margin-bottom:20px; font-size: 18px; color: var(--cor-primaria);"><i class="ph ph-cpu" style="color: var(--cor-secundaria);"></i> Cadastrar Serviço</h3>
+                            <div class="form-group"><label>Status</label><select id="serv-status"><option value="publicado">Ativo</option><option value="rascunho">Inativo</option></select></div>
+                            <div class="form-group"><input type="text" id="serv-titulo" placeholder="Nome do Serviço (Ex: Cloud Sec)"></div>
+                            <div class="form-group"><textarea id="serv-desc" placeholder="Breve descrição" style="height:60px;"></textarea></div>
+                            <button class="btn-salvar-cms" id="btn-submit-serv" onclick="publicarServicoCMS()">Adicionar ao Catálogo</button>
+                            <div id="cms-lista-servicos" style="margin-top: 15px; max-height: 150px; overflow-y: auto; display:flex; flex-direction:column; gap:10px;"></div>
+                        </div>
+
+                        <div class="admin-box" style="margin-bottom: 0;">
+                            <h3 style="margin-bottom:20px; font-size: 18px; color: var(--cor-primaria);"><i class="ph ph-chart-bar" style="color: var(--cor-secundaria);"></i> Portal de Transparência</h3>
+                            <div class="form-group"><label>Status</label><select id="transp-status"><option value="publicado">Publicado</option><option value="rascunho">Rascunho</option></select></div>
+                            <div class="form-group"><input type="text" id="transparencia-titulo" placeholder="Nome do Documento"></div>
+                            <div class="form-group"><label>Descrição Pública</label><textarea id="doc-desc" style="height:60px;"></textarea></div>
+                            <div class="form-group"><label>Capa/Preview (Imagem)</label><input type="file" id="transparencia-capa" accept="image/*"></div>
+                            <div class="form-group"><label>Arquivo Final (PDF)</label><input type="file" id="transparencia-arquivo"></div>
+                            <button class="btn-salvar-cms" id="btn-submit-transp" style="background: var(--cor-secundaria);" onclick="publicarTransparencia()">Subir Documento</button>
+                            <div id="cms-lista-transparencia" style="margin-top: 15px; max-height: 150px; overflow-y: auto; display:flex; flex-direction:column; gap:10px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </div>
 
     <script>
         const params = new URLSearchParams(window.location.search);
         const CLIENTE_ID = params.get('cliente_id') || 1;
-        const TOKEN = params.get('token') || '';
         const API_URL = 'http://127.0.0.1:8002';
+        
+        let clientToken = sessionStorage.getItem('clientToken') || params.get('token') || '';
+        let cmsHabilitado = parseInt(sessionStorage.getItem('cmsHabilitado') || '1');
+        let chatNodes = []; let currentChatBotoes = []; 
+        let editServId = null; let editNoticId = null; let editTranspId = null;
+
+        const defaultTexts = {
+            sobre: { title: 'Nossa Empresa', sub: 'Experiência e Infraestrutura avançada.' },
+            mod_servicos: { title: 'Nossas Soluções', sub: 'Arquitetura de rede e outsourcing de TI.' },
+            portfolio: { title: 'Portfólio de Serviços', sub: 'Baixe nossa apresentação comercial completa.' },
+            mod_noticias: { title: 'Hub de Mídia', sub: 'Acompanhe as últimas inovações do setor.' },
+            mod_transparencia: { title: 'Transparência Corporativa', sub: 'Acesso irrestrito a relatórios e demonstrações.' },
+            mod_trabalhe_conosco: { title: 'Carreiras', sub: 'Faça parte do nosso time de especialistas.' },
+            mod_ouvidoria: { title: 'Ouvidoria Segura', sub: 'Seu relato é encriptado e recebido pela alta gestão.' },
+            mod_nps: { title: 'O que dizem sobre nós', sub: 'Nossa maior prova são nossos parceiros.' },
+            contato: { title: 'Fale com um Especialista', sub: 'Temos a arquitetura ideal para o seu negócio.' }
+        };
+
+        function authHeaders() { return { 'Authorization': `Bearer ${clientToken}`, 'Content-Type': 'application/json' }; }
+        function textToJS(str) { if (!str) return ''; return str.replace(/\\/g, '\\\\').replace(/'/g, "\\'").replace(/"/g, '&quot;').replace(/\n/g, '\\n').replace(/\r/g, ''); }
+
+        function setSmartColors(primaryHex) {
+            if(!primaryHex) primaryHex = '#0f172a';
+            document.documentElement.style.setProperty('--cor-primaria', primaryHex);
+            let r=0,g=0,b=0;
+            if(primaryHex.length === 7) { r=parseInt(primaryHex.substring(1,3),16); g=parseInt(primaryHex.substring(3,5),16); b=parseInt(primaryHex.substring(5,7),16); }
+            let yiq = ((r*299)+(g*587)+(b*114))/1000;
+            document.documentElement.style.setProperty('--text-on-primaria', (yiq >= 128) ? '#0f172a' : '#ffffff');
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const observer = new IntersectionObserver((entries) => { entries.forEach(entry => { if(entry.isIntersecting) entry.target.classList.add('active'); }); }, { threshold: 0.1 });
+            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+        });
+
+        function toggleMenu() { document.getElementById('nav-menu').classList.toggle('mobile-menu-active'); }
+        function toggleChat() { const w = document.getElementById('chat-widget'); w.style.display = w.style.display === 'flex' ? 'none' : 'flex'; }
+        function mudarAbaCMS(id, btn) { document.querySelectorAll('.cms-tab-content').forEach(el => el.classList.remove('active')); document.querySelectorAll('.cms-tab-btn').forEach(el => el.classList.remove('active')); document.getElementById(id).classList.add('active'); btn.classList.add('active'); }
+        
+        function abrirModalLogin() { 
+            if(clientToken) { alternarPainelAdmin(); return; } // Já logado
+            document.getElementById('modal-login').classList.add('active'); 
+        }
+        function fecharModalLogin() { document.getElementById('modal-login').classList.remove('active'); }
 
         async function initSite() {
             try {
-                // 1. CARREGA TEXTOS E LINKS DO CMS
-                const resConfig = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/config-site?token=${TOKEN}`);
-                const config = await resConfig.json();
+                const resConfig = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/config-site`);
+                if (resConfig.ok) {
+                    const config = await resConfig.json();
 
-                window.__CLIENT_CONFIG__ = config || {};
-                const isAdmEnabled = Boolean(config && (config.painel_adm_ativo == 1 || config.painel_adm_ativo === true));
-                const isAdmAuthorized = Boolean(config && config.admin_autorizado);
-
-                if (config) {
-                    document.documentElement.style.setProperty('--cor-primaria', config.cor_primaria || '#0f172a');
+                    setSmartColors(config.cor_primaria);
                     document.documentElement.style.setProperty('--cor-secundaria', config.cor_secundaria || '#38bdf8');
-                    const logoHeader = document.getElementById('logo-header');
-                    if (config.logo_url) {
-                        logoHeader.src = config.logo_url;
-                        logoHeader.style.display = 'block';
-                    } else {
-                        logoHeader.style.display = 'none';
-                    }
-                    document.getElementById('page-title').textContent = config.nome_empresa || 'Escritório';
-                    document.getElementById('view-nome').textContent = config.nome_empresa || 'Escritório';
-                    document.getElementById('view-titulo').textContent = config.nome_empresa || 'Nome da Empresa';
-                    document.getElementById('view-slogan').textContent = config.slogan || 'Slogan Oficial';
-                    document.getElementById('view-sobre').textContent = config.texto_sobre || 'Texto Institucional...';
-                    document.getElementById('view-telefone').textContent = config.telefone || '(00) 0000-0000';
-                    document.getElementById('footer-nome').textContent = config.nome_empresa || 'Empresa';
                     
+                    if (config.logo_url && config.logo_url.length > 10) { document.getElementById('logo-header').src = config.logo_url; document.getElementById('logo-header').style.display = 'block'; }
+                    document.getElementById('view-nome').innerText = config.nome_empresa || 'Corporate';
+                    document.getElementById('view-titulo').innerText = config.nome_empresa || 'Soluções Avançadas';
+                    document.getElementById('view-slogan').innerText = config.slogan || 'Conectando o Futuro';
+                    document.getElementById('footer-nome').innerText = config.nome_empresa || 'Empresa';
+                    
+                    const contatos = config.contatos_json ? JSON.parse(config.contatos_json) : {};
+                    document.getElementById('view-telefone').innerText = contatos.telefone || config.telefone || '(00) 0000-0000';
+                    document.getElementById('view-email-text').innerText = contatos.email || config.email_contato || 'contato@empresa.com';
+
+                    if (config.hero_imagem_url) document.getElementById('hero-bg-slider').style.backgroundImage = `url('${config.hero_imagem_url}')`;
+
                     const btnPdf = document.getElementById('link-pdf-download');
-                    if(config.pdf_url && config.pdf_url.trim() !== '') {
-                        btnPdf.href = config.pdf_url;
+                    if(config.pdf_url && config.pdf_url.startsWith('data:application/pdf')) { btnPdf.href = config.pdf_url; btnPdf.style.display = 'inline-flex'; }
+                    document.getElementById('view-pdf-nome').textContent = config.pdf_nome || 'Download Portfólio';
+
+                    let customTxt = {}; try { customTxt = JSON.parse(config.textos_customizados || '{}'); } catch(e){}
+                    Object.keys(defaultTexts).forEach(key => {
+                        const tEl = document.getElementById(`title-${key}`); const sEl = document.getElementById(`sub-${key}`); const mEl = document.getElementById(`menu-${key}`);
+                        const cTitle = customTxt[key]?.title || defaultTexts[key].title; const cSub = customTxt[key]?.sub || defaultTexts[key].sub;
+                        if(tEl) tEl.innerText = cTitle; if(sEl) { sEl.innerText = cSub; sEl.style.display = cSub ? 'block' : 'none'; } if(mEl) mEl.innerText = cTitle;
+                    });
+
+                    if(customTxt['sobre']?.sub) document.getElementById('sub-sobre').innerText = customTxt['sobre'].sub;
+
+                    if (config.layout_order) {
+                        try {
+                            const order = JSON.parse(config.layout_order);
+                            const containerBlocks = document.getElementById('main-container-blocks');
+                            order.forEach(id => { const el = containerBlocks.querySelector(`[data-id="${id}"]`); if (el) containerBlocks.appendChild(el); });
+                            
+                            // Prepara o construtor, mesmo que fique oculto
+                            renderLayoutBuilderCMS(order, customTxt, contatos, config);
+                        } catch(e) {}
                     }
-                    document.getElementById('view-pdf-nome').textContent = config.pdf_nome || 'Baixar Arquivo (PDF)';
 
-                    if (config.hero_imagem_url) {
-                        document.getElementById('hero-principal').style.backgroundImage = `linear-gradient(rgba(15,23,42,0.7), rgba(15,23,42,0.7)), url('${config.hero_imagem_url}')`;
-                    }
-
-                    if (config.carrossel_1) document.getElementById('carrossel-1').src = config.carrossel_1;
-                    if (config.carrossel_2) document.getElementById('carrossel-2').src = config.carrossel_2;
-                    if (config.carrossel_3) document.getElementById('carrossel-3').src = config.carrossel_3;
-                    const hasCarousel = [config.carrossel_1, config.carrossel_2, config.carrossel_3].some(v => v && v.trim() !== '');
-                    document.getElementById('carrossel-container').style.display = hasCarousel ? 'grid' : 'none';
-
-                    document.getElementById('admin-nome').value = config.nome_empresa || '';
-                    document.getElementById('admin-slogan').value = config.slogan || '';
-                    document.getElementById('admin-sobre').value = config.texto_sobre || '';
-                    document.getElementById('admin-telefone').value = config.telefone || '';
-                    document.getElementById('admin-whatsapp').value = config.whatsapp || '';
-                    document.getElementById('admin-hero-imagem').value = config.hero_imagem_url || '';
-                    document.getElementById('admin-carrossel-1').value = config.carrossel_1 || '';
-                    document.getElementById('admin-carrossel-2').value = config.carrossel_2 || '';
-                    document.getElementById('admin-carrossel-3').value = config.carrossel_3 || '';
-                    document.getElementById('admin-pdf-url').value = config.pdf_url || '';
-                    document.getElementById('admin-pdf-nome').value = config.pdf_nome || '';
-                    document.getElementById('admin-chatbot-boas-vindas').value = config.chatbot_boas_vindas || 'Olá! Como posso ajudar?';
-                    document.getElementById('admin-chatbot-ativo').checked = config.chatbot_ativo == 1 || config.chatbot_ativo === true;
-                    document.getElementById('admin-logo-url').value = config.logo_url || '';
-                    document.getElementById('admin-cor-primaria').value = config.cor_primaria || '#0f172a';
-                    document.getElementById('admin-cor-secundaria').value = config.cor_secundaria || '#38bdf8';
-
-                    if (isAdmEnabled && (isAdmAuthorized || window.location.search.includes('token='))) {
-                        document.getElementById('link-modo-admin').style.display = 'flex';
-                    } else if (isAdmEnabled) {
-                        document.getElementById('link-modo-admin').textContent = 'Painel ADM';
-                        document.getElementById('link-modo-admin').style.display = 'flex';
-                    }
+                    if (clientToken) { ativarModoLogado(cmsHabilitado); }
                 }
+            } catch (err) {}
 
-                // 2. APLICA A LÓGICA DO CAMALEÃO (PERMISSÕES DOS MÓDULOS)
+            try {
                 const resPerm = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/permissoes`);
-                const dataPerm = await resPerm.json();
-                await carregarFaqChatbot();
-                
-                if (dataPerm.modulos_liberados) {
+                if (resPerm.ok) {
+                    const dataPerm = await resPerm.json();
                     dataPerm.modulos_liberados.forEach(mod => {
                         const ativo = parseInt(mod.status_ativo) === 1;
-                        const navEl = document.getElementById(`nav-${mod.chave_tecnica}`);
-                        const blocoEl = document.getElementById(`bloco-${mod.chave_tecnica}`);
+                        const navEl = document.getElementById(`menu-${mod.chave_tecnica}`); const blocoEl = document.getElementById(`bloco-${mod.chave_tecnica}`);
+                        if (mod.chave_tecnica === 'mod_intranet') {
+                            const btnLogin = document.getElementById('btn-login-menu');
+                            if(btnLogin && !clientToken) btnLogin.style.display = ativo ? 'inline-flex' : 'none';
+                        } else {
+                            if (navEl) ativo ? navEl.classList.add('active-mod') : navEl.classList.remove('active-mod');
+                            if (blocoEl) ativo ? blocoEl.classList.add('active-mod') : blocoEl.classList.remove('active-mod');
+                        }
 
-                        // Força a exibição no HTML (display = block ou none)
-                        if (navEl) navEl.style.display = ativo ? 'inline-block' : 'none';
-                        if (blocoEl) blocoEl.style.display = ativo ? 'block' : 'none';
-
-                        // Tratamentos Especiais
-                        if (mod.chave_tecnica === 'mod_whatsapp') {
+                        if (mod.chave_tecnica === 'mod_servicos' && ativo) carregarServicosPublicos();
+                        if (mod.chave_tecnica === 'mod_noticias' && ativo) carregarFeedPublico();
+                        if (mod.chave_tecnica === 'mod_transparencia' && ativo) carregarTransparenciaPublica();
+                        if (mod.chave_tecnica === 'mod_nps' && ativo) carregarAvaliacoesPublicas();
+                        if (mod.chave_tecnica === 'mod_notificacoes' && ativo) carregarNotificacoesPublicas();
+                        if (mod.chave_tecnica === 'mod_chatbot' && ativo) carregarFluxosChatbot();
+                        if (mod.chave_tecnica === 'mod_whatsapp' && ativo) {
                             const wp = document.getElementById('whatsapp-float-btn');
-                            wp.href = config.whatsapp || '#';
-                            wp.style.display = ativo ? 'flex' : 'none';
-                        }
-                        if (mod.chave_tecnica === 'mod_chatbot') {
-                            document.getElementById('btn-chat-toggle').style.display = ativo ? 'flex' : 'none';
-                        }
-                        if (mod.chave_tecnica === 'mod_noticias') {
-                            document.getElementById('secao-noticia-admin').style.display = ativo ? 'block' : 'none';
-                            if (ativo) carregarNoticiasPublicas();
+                            if (window.__CLIENT_CONFIG__?.contatos_json) {
+                                try { const j = JSON.parse(window.__CLIENT_CONFIG__.contatos_json); if(j.whatsapp) wp.href = j.whatsapp; } catch(e){}
+                            }
+                            wp.style.display = 'flex';
                         }
                     });
                 }
-            } catch (err) { console.error("Erro geral de conexão:", err); }
+            } catch (err) {}
         }
 
-        async function carregarNoticiasPublicas() {
+        async function fazerLoginCliente(e) {
+            e.preventDefault();
+            const btn = document.getElementById('btn-login-submit'); btn.innerText = "Verificando..."; btn.disabled = true;
+            const senha = document.getElementById('senha-cliente-modal').value;
+            try {
+                const res = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/login-admin`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ senha }) });
+                const data = await res.json();
+                if (!data.ok) throw new Error(data.msg || "Senha Incorreta");
+                
+                clientToken = data.token;
+                cmsHabilitado = parseInt(data.cms_habilitado || 1);
+                sessionStorage.setItem('clientToken', clientToken);
+                sessionStorage.setItem('cmsHabilitado', cmsHabilitado);
+                
+                fecharModalLogin();
+                ativarModoLogado(cmsHabilitado);
+            } catch(e) { alert(e.message || 'Acesso Negado.'); }
+            btn.innerText = "Autenticar"; btn.disabled = false;
+        }
+
+        function ativarModoLogado(hasCMS) {
+            document.getElementById('btn-login-menu').style.display = 'none';
+            document.getElementById('btn-meu-painel').style.display = 'inline-flex';
+            
+            if (hasCMS === 0) {
+                document.getElementById('tab-btn-builder').style.display = 'none';
+                document.getElementById('tab-btn-conteudo').style.display = 'none';
+            } else {
+                document.getElementById('tab-btn-builder').style.display = 'inline-block';
+                document.getElementById('tab-btn-conteudo').style.display = 'inline-block';
+            }
+            carregarCaixasEntrada(); 
+            if(hasCMS === 1) carregarListasEdicaoCMS();
+            alternarPainelAdmin(); // Já abre o painel ao logar
+        }
+
+        function alternarPainelAdmin() {
+            const pub = document.getElementById('site-publico'); const adm = document.getElementById('painel-admin-cliente');
+            if(adm.style.display === 'block') { adm.style.display = 'none'; pub.style.display = 'block'; window.scrollTo(0, 0); } 
+            else { pub.style.display = 'none'; adm.style.display = 'block'; window.scrollTo(0, 0); }
+        }
+
+        // ================= FUNÇÕES PÚBLICAS =================
+        async function carregarNotificacoesPublicas() {
+            try {
+                const res = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/notificacoes`);
+                const notifs = await res.json();
+                if(notifs.length > 0) {
+                    const n = notifs[0];
+                    const el = document.getElementById('top-notification');
+                    document.getElementById('notif-icon').className = `ph-fill ${n.icone.split('|')[0]}`;
+                    document.getElementById('notif-title').innerText = n.titulo;
+                    document.getElementById('notif-msg-text').innerText = n.mensagem;
+                    if(n.tipo === 'warning') el.style.background = '#e11d48';
+                    if(n.tipo === 'success') el.style.background = '#d97706';
+                    el.style.display = 'flex';
+                }
+            } catch(e) {}
+        }
+
+        async function carregarServicosPublicos() {
+            try {
+                const res = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/servicos`);
+                const container = document.getElementById('lista-servicos-publicos'); container.innerHTML = '';
+                (await res.json()).forEach(s => container.innerHTML += `<div class="card-solucao"><h3><i class="ph-fill ${s.icone}"></i> ${s.titulo}</h3><p>${s.descricao}</p></div>`);
+            } catch(e) {}
+        }
+
+        async function carregarFeedPublico() {
             try {
                 const res = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/noticias`);
+                const container = document.getElementById('view-lista-noticias'); container.innerHTML = '';
                 const noticias = await res.json();
-                const container = document.getElementById('view-lista-noticias');
-                container.innerHTML = '';
+                if(noticias.length===0) return container.innerHTML = '<div class="noticia-card"><div class="noticia-conteudo"><h4>Em breve</h4><p>Novas publicações aparecerão aqui.</p></div></div>';
+                noticias.forEach((n) => {
+                    let imgHtml = n.imagem && n.imagem.length > 10 ? `<img src="${n.imagem}" class="noticia-img">` : '';
+                    container.innerHTML += `<div class="noticia-card">${imgHtml}<div class="noticia-conteudo"><h4>${n.titulo}</h4><p>${n.conteudo}</p></div></div>`;
+                });
+            } catch(e) {}
+        }
 
-                if (!noticias.length) {
-                    container.innerHTML = '<div class="noticia-card"><div class="tag">Atualizações</div><h4>Nenhuma notícia publicada ainda</h4><p>Assim que a empresa publicar novidades, elas aparecerão aqui com o mesmo padrão profissional do portal.</p></div>';
-                    return;
-                }
+        async function carregarTransparenciaPublica() {
+            try {
+                const res = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/transparencia`);
+                const container = document.getElementById('lista-transparencia'); container.innerHTML = '';
+                const docs = await res.json();
+                if(docs.length===0) return container.innerHTML = '<li style="color:#64748b;">Nenhum documento disponível no momento.</li>';
+                docs.forEach((d) => {
+                    let img = d.capa_url && d.capa_url.length > 10 ? `<img src="${d.capa_url}">` : `<i class="ph ph-file-pdf"></i>`;
+                    container.innerHTML += `<div class="doc-card"><div class="doc-capa">${img}</div><div class="doc-info"><h4 style="color:var(--cor-primaria); margin-bottom:10px;">${d.titulo}</h4><p style="font-size:14px; color:#64748b; margin-bottom:15px;">${d.descricao || ''}</p><div class="doc-actions"><a href="${d.arquivo_url}" target="_blank" class="view"><i class="ph ph-eye"></i> Visualizar</a><a href="${d.arquivo_url}" download="${d.titulo}" class="down"><i class="ph ph-download"></i> Baixar</a></div></div></div>`;
+                });
+            } catch(e) {}
+        }
 
-                noticias.forEach((n, index) => {
-                    const resumo = (n.conteudo || '').replace(/<[^>]+>/g, '').slice(0, 120);
-                    container.innerHTML += `
-                        <article class="noticia-card">
-                            <div class="tag">Notícia ${index + 1}</div>
-                            <h4>${n.titulo}</h4>
-                            <p>${resumo}${resumo.length >= 120 ? '...' : ''}</p>
-                        </article>
-                    `;
+        async function carregarAvaliacoesPublicas() {
+            try {
+                const res = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/nps`);
+                if(!res.ok) return;
+                const container = document.getElementById('lista-avaliacoes'); if(!container) return; container.innerHTML = '';
+                const avaliacoes = await res.json();
+                if (!avaliacoes.length) return container.innerHTML = '<p style="color:#64748b; font-style: italic;">Seja o primeiro a deixar um depoimento!</p>';
+                avaliacoes.forEach(av => {
+                    let estrelas = ''; for(let i=0; i<5; i++) { estrelas += i < av.nota ? '<i class="ph-fill ph-star"></i>' : '<i class="ph ph-star"></i>'; }
+                    let avatar = (av.foto_url && av.foto_url.length > 10) ? `<img src="${av.foto_url}">` : `<i class="ph-fill ph-user-circle" style="font-size:40px; color:#cbd5e1;"></i>`;
+                    container.innerHTML += `<div class="comentario-card"><i class="ph-fill ph-quotes quote"></i><div class="comentario-header"><span class="comentario-nome">${avatar} ${av.nome_cliente}</span></div><div class="comentario-estrelas">${estrelas}</div><div class="comentario-texto">"${av.comentario}"</div></div>`;
                 });
             } catch (e) {}
         }
 
-        async function carregarFaqChatbot() {
+        function lerArquivoCompress(fileInput) {
+            return new Promise((resolve) => {
+                const file = fileInput.files[0]; if(!file) return resolve('');
+                if(!file.type.startsWith('image/')) {
+                    if(file.size > 2 * 1024 * 1024) { alert("Arquivo muito pesado!"); return resolve(null); }
+                    const reader = new FileReader(); reader.onload = () => resolve(reader.result); reader.readAsDataURL(file); return;
+                }
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    const img = new Image(); img.onload = () => {
+                        const canvas = document.createElement('canvas'); let w = img.width, h = img.height;
+                        const maxSize = 800; 
+                        if(w > maxSize || h > maxSize) { if(w > h) { h = (maxSize/w)*h; w = maxSize; } else { w = (maxSize/h)*w; h = maxSize; } }
+                        canvas.width = w; canvas.height = h;
+                        const ctx = canvas.getContext('2d'); ctx.drawImage(img, 0, 0, w, h);
+                        resolve(canvas.toDataURL('image/jpeg', 0.6)); 
+                    }; img.src = e.target.result;
+                }; reader.readAsDataURL(file);
+            });
+        }
+
+        async function enviarNPS(e) {
+            e.preventDefault();
+            const nota = document.querySelector('input[name="rating"]:checked'); if(!nota) return alert("Selecione uma nota de estrelas!");
+            const fotoB64 = await lerArquivoCompress(document.getElementById('nps-foto'));
+            try {
+                await fetch(`${API_URL}/cliente/${CLIENTE_ID}/nps`, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({nota: nota.value, comentario: document.getElementById('nps-comentario').value, nome: document.getElementById('nps-nome').value, foto_url: fotoB64}) });
+                alert("Sua avaliação foi enviada e está aguardando aprovação!"); e.target.reset();
+            } catch(err) { alert("Erro de comunicação."); }
+        }
+
+        async function enviarCurriculo(e) {
+            e.preventDefault();
+            const payload = {nome: document.getElementById('rh-nome').value, email: document.getElementById('rh-email').value, mensagem: "[CURRÍCULO] " + document.getElementById('rh-msg').value};
+            try { await fetch(`${API_URL}/cliente/${CLIENTE_ID}/contato`, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload) }); alert("Candidatura enviada com sucesso!"); e.target.reset(); } catch(err) { alert("Erro."); }
+        }
+
+        async function enviarContatoSite(e, prefixo) {
+            e.preventDefault();
+            const payload = {nome: document.getElementById('ct-nome').value, email: document.getElementById('ct-email').value, mensagem: prefixo + " " + document.getElementById('ct-msg').value};
+            try { await fetch(`${API_URL}/cliente/${CLIENTE_ID}/contato`, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload) }); alert("Mensagem recebida com sucesso!"); e.target.reset(); } catch(err) { alert("Erro."); }
+        }
+
+        async function enviarOuvidoria(e) {
+            e.preventDefault();
+            try { await fetch(`${API_URL}/cliente/${CLIENTE_ID}/ouvidoria`, { method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify({mensagem: document.getElementById('ouvidoria-msg').value}) }); alert("Relato sigiloso enviado para a Ouvidoria."); e.target.reset(); } catch(err) { alert("Erro."); }
+        }
+
+        // ================= CHATBOT IA ÁRVORE =================
+        async function carregarFluxosChatbot() {
             try {
                 const res = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/chatbot`);
-                const data = await res.json();
-                const container = document.getElementById('lista-faq-chatbot');
-                const sugestoes = document.getElementById('chat-sugestoes');
-                const respostas = data.respostas || [];
-
-                if (container) {
-                    container.innerHTML = '';
-                    if (!respostas.length) {
-                        container.innerHTML = '<div style="padding:10px; background:#f8fafc; border-radius:8px; color:#64748b;">Nenhuma resposta cadastrada ainda.</div>';
-                    } else {
-                        respostas.forEach((item, index) => {
-                            container.innerHTML += `<div style="padding:12px; background:#f8fafc; border-radius:8px; border:1px solid #e2e8f0;"><strong>${index + 1}. ${item.pergunta}</strong><br><span style="color:#475569;">${item.resposta}</span></div>`;
-                        });
-                    }
-                }
-
-                if (sugestoes) {
-                    sugestoes.innerHTML = '';
-                    if (!respostas.length) {
-                        sugestoes.innerHTML = '<span style="color:#64748b; font-size:11px;">Sem sugestões ativas.</span>';
-                        return;
-                    }
-                    respostas.slice(0, 5).forEach((item, index) => {
-                        const button = document.createElement('button');
-                        button.type = 'button';
-                        button.textContent = `${index + 1}. ${item.pergunta}`;
-                        button.addEventListener('click', () => {
-                            const input = document.getElementById('chat-input');
-                            if (input) {
-                                input.value = item.pergunta;
-                                enviarChat();
-                            }
-                        });
-                        sugestoes.appendChild(button);
-                    });
-                }
-            } catch (err) {
-                console.error('FAQ falhou', err);
-            }
+                if(res.ok) { chatNodes = (await res.json()).fluxo; }
+                if(chatNodes.length > 0) { document.getElementById('btn-chat-toggle').style.display = 'flex'; renderChatNode('inicio'); }
+            } catch(e) {}
         }
-
-        function alternarPainelAdmin() {
-            const config = window.__CLIENT_CONFIG__ || {};
-            const admEnabled = Boolean(config.painel_adm_ativo == 1 || config.painel_adm_ativo === true);
-            const isAuthorized = Boolean(config.admin_autorizado) || Boolean(window.location.search.includes('token='));
-
-            if (!admEnabled) {
-                alert('O painel ADM está desativado pela central.');
-                return;
-            }
-
-            if (!isAuthorized) {
-                const senha = prompt('Digite a senha do painel ADM do cliente:');
-                if (!senha) return;
-                fetch(`${API_URL}/cliente/${CLIENTE_ID}/login-admin`, {
-                    method: 'POST',
-                    headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ senha })
-                }).then(async (res) => {
-                    const data = await res.json();
-                    if (!data.ok) {
-                        alert('Senha incorreta!');
-                        return;
-                    }
-                    window.location.search = `?cliente_id=${CLIENTE_ID}&token=${data.token}`;
-                });
-                return;
-            }
-
-            const pub = document.getElementById('site-publico');
-            const adm = document.getElementById('painel-admin-cliente');
-            if(adm.style.display === 'block') {
-                adm.style.display = 'none';
-                pub.style.display = 'block';
-            } else {
-                pub.style.display = 'none';
-                adm.style.display = 'block';
-            }
-        }
-
-        async function salvarConfiguracoesCMS() {
-            const payload = {
-                nome_empresa: document.getElementById('admin-nome').value || "",
-                slogan: document.getElementById('admin-slogan').value || "",
-                texto_sobre: document.getElementById('admin-sobre').value || "",
-                telefone: document.getElementById('admin-telefone').value || "",
-                whatsapp: document.getElementById('admin-whatsapp').value || "",
-                instagram: "", linkedin: "",
-                pdf_url: document.getElementById('admin-pdf-url').value || "",
-                pdf_nome: document.getElementById('admin-pdf-nome').value || "",
-                logo_url: document.getElementById('admin-logo-url').value || "",
-                cor_primaria: document.getElementById('admin-cor-primaria').value || '#0f172a',
-                cor_secundaria: document.getElementById('admin-cor-secundaria').value || '#38bdf8',
-                hero_imagem_url: document.getElementById('admin-hero-imagem').value || "",
-                carrossel_1: document.getElementById('admin-carrossel-1').value || "",
-                carrossel_2: document.getElementById('admin-carrossel-2').value || "",
-                carrossel_3: document.getElementById('admin-carrossel-3').value || "",
-                chatbot_boas_vindas: document.getElementById('admin-chatbot-boas-vindas').value || 'Olá! Como posso ajudar?',
-                chatbot_ativo: document.getElementById('admin-chatbot-ativo').checked,
-                tema: "tema-moderno"
-            };
-
-            const res = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/config-site`, {
-                method: 'PUT', headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify(payload)
-            });
-
-            if(res.ok) {
-                alert("Salvo com sucesso!");
-                if (window.__CLIENT_CONFIG__) {
-                    window.__CLIENT_CONFIG__.logo_url = payload.logo_url || window.__CLIENT_CONFIG__.logo_url;
-                    window.__CLIENT_CONFIG__.cor_primaria = payload.cor_primaria;
-                    window.__CLIENT_CONFIG__.cor_secundaria = payload.cor_secundaria;
-                }
-                location.reload();
-            } else {
-                alert("Erro ao salvar. Verifique se o main.py está rodando.");
-            }
-        }
-
-        async function publicarNoticiaCMS() {
-            const titulo = document.getElementById('noticia-titulo').value;
-            const conteudo = document.getElementById('noticia-conteudo').value;
-            if(!titulo || !conteudo) return alert("Preencha todos os campos!");
-
-            await fetch(`${API_URL}/cliente/${CLIENTE_ID}/noticias`, {
-                method: 'POST', headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({ titulo, conteudo })
-            });
-
-            alert("Notícia Publicada!");
-            document.getElementById('noticia-titulo').value = '';
-            document.getElementById('noticia-conteudo').value = '';
-            carregarNoticiasPublicas();
-        }
-
-        async function salvarFaqChatbot() {
-            const pergunta = document.getElementById('faq-pergunta').value.trim();
-            const resposta = document.getElementById('faq-resposta').value.trim();
-            if(!pergunta || !resposta) return alert('Preencha pergunta e resposta do chatbot!');
-
-            const res = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/chatbot`, {
-                method: 'POST', headers: {'Content-Type': 'application/json'},
-                body: JSON.stringify({ pergunta, resposta })
-            });
-
-            if (res.ok) {
-                document.getElementById('faq-pergunta').value = '';
-                document.getElementById('faq-resposta').value = '';
-                alert('Resposta salva no chatbot!');
-                await carregarFaqChatbot();
-            }
-        }
-
-        function toggleChat() {
-            const w = document.getElementById('chat-widget');
-            w.style.display = w.style.display === 'flex' ? 'none' : 'flex';
-        }
-
-        async function enviarChat() {
-            const input = document.getElementById('chat-input');
+        function renderChatNode(nodeKey) {
             const corpo = document.getElementById('chat-body');
-            const pergunta = input.value.trim();
-            if(!pergunta) return;
+            document.querySelectorAll('.chat-option-btn').forEach(b => b.style.display = 'none');
+            const node = chatNodes.find(n => n.step_key === nodeKey);
+            if(!node) {
+                corpo.innerHTML += `<div class="chat-msg bot">Desculpe, não entendi. Vamos recomeçar?</div>`;
+                setTimeout(() => renderChatNode('inicio'), 1000); return;
+            }
+            corpo.innerHTML += `<div class="chat-msg bot">${node.mensagem}</div>`;
+            currentChatBotoes = [];
+            try {
+                currentChatBotoes = JSON.parse(node.botoes_json);
+                currentChatBotoes.forEach(b => {
+                    const btnEl = document.createElement('button'); btnEl.className = 'chat-option-btn'; btnEl.textContent = b.label;
+                    btnEl.onclick = () => { corpo.innerHTML += `<div class="chat-msg user">${b.label}</div>`; setTimeout(() => renderChatNode(b.next_step), 500); };
+                    corpo.appendChild(btnEl);
+                });
+            } catch(e) {}
+            corpo.scrollTop = corpo.scrollHeight;
+        }
 
-            const respostaPadrao = 'Olá! Posso ajudar com informações sobre o escritório. Envie sua dúvida e em breve responderemos.';
+        function enviarRespostaChat() {
+            const input = document.getElementById('chat-input');
+            const userText = input.value.trim();
+            if(!userText) return;
+            const corpo = document.getElementById('chat-body');
+            corpo.innerHTML += `<div class="chat-msg user">${userText}</div>`;
+            input.value = '';
+            
+            const matchedBtn = currentChatBotoes.find(b => b.label.toLowerCase().includes(userText.toLowerCase()));
+            if(matchedBtn) {
+                setTimeout(() => renderChatNode(matchedBtn.next_step), 500);
+            } else {
+                setTimeout(() => {
+                    corpo.innerHTML += `<div class="chat-msg bot">Não consegui entender sua solicitação. 😕 Por favor, escolha uma opção abaixo:</div>`;
+                    currentChatBotoes.forEach(b => {
+                        const btnEl = document.createElement('button'); btnEl.className = 'chat-option-btn'; btnEl.textContent = b.label;
+                        btnEl.onclick = () => { corpo.innerHTML += `<div class="chat-msg user">${b.label}</div>`; setTimeout(() => renderChatNode(b.next_step), 500); };
+                        corpo.appendChild(btnEl);
+                    });
+                    corpo.scrollTop = corpo.scrollHeight;
+                }, 800);
+            }
+        }
 
-            corpo.innerHTML += `<div style="background:#38bdf8; color:white; padding:8px; border-radius:6px; margin-bottom:5px; text-align:right;">${pergunta}</div>`;
-            input.value = "";
+        // ================= CMS CLIENTE =================
+        function toggleAccordion(btn) {
+            const item = btn.closest('.drag-item'); const body = item.querySelector('.drag-body'); const icon = btn.querySelector('i');
+            if(body.classList.contains('open')) { body.classList.remove('open'); icon.style.transform = 'rotate(0deg)'; } 
+            else { body.classList.add('open'); icon.style.transform = 'rotate(180deg)'; }
+        }
+
+        function renderLayoutBuilderCMS(order, customTxt, contatos, config) {
+            const list = document.getElementById('layout-list'); list.innerHTML = '';
+            const fixedLi = document.createElement('li'); fixedLi.className = 'drag-item'; fixedLi.style.borderColor = '#38bdf8'; fixedLi.style.borderWidth = '2px'; fixedLi.style.background = '#f0f9ff';
+            fixedLi.innerHTML = `<div class="drag-header"><div style="display:flex; align-items:center; gap:10px;"><i class="ph ph-image" style="color:var(--cor-secundaria); font-size:20px;"></i> <span>Banner Principal (Fixo)</span></div><button type="button" class="btn-acc" onclick="toggleAccordion(this)"><i class="ph ph-caret-down" style="font-size:20px;"></i></button></div>
+                <div class="drag-body"><div class="form-group" style="margin:0;"><label>Nome Oficial</label><input type="text" id="bld-nome" value="${config.nome_empresa || ''}"></div><div class="form-group" style="margin:10px 0 0 0;"><label>Slogan do Banner</label><input type="text" id="bld-slogan" value="${config.slogan || ''}"></div><div class="form-group" style="margin:10px 0 0 0;"><label>Trocar Imagem de Fundo (Vazio = Manter)</label><input type="file" id="bld-hero-file" accept="image/*"></div></div>`;
+            list.appendChild(fixedLi);
+
+            order.forEach((key) => {
+                if(key === 'mod_intranet' || !defaultTexts[key]) return;
+                const cTitle = customTxt[key]?.title || defaultTexts[key].title;
+                const cSub = customTxt[key]?.sub || defaultTexts[key].sub;
+
+                const li = document.createElement('li'); li.className = 'drag-item'; li.dataset.key = key;
+                let extraFields = '';
+                if(key === 'portfolio') extraFields = `<div class="form-group" style="margin-top:10px;"><label>Botão PDF</label><input type="text" id="bld-pdf-nome" value="${config.pdf_nome || 'Download Portfólio'}"></div><div class="form-group" style="margin-top:10px;"><label>Novo PDF (Vazio = Manter)</label><input type="file" id="bld-pdf-file" accept="application/pdf"></div>`;
+                if(key === 'contato') extraFields = `<div class="form-group" style="margin-top:10px;"><label>Telefone Oficial</label><input type="text" id="bld-tel" value="${contatos?.telefone || config.telefone || ''}"></div><div class="form-group" style="margin-top:10px;"><label>E-mail Corporativo</label><input type="text" id="bld-email" value="${contatos?.email || config.email_contato || ''}"></div><div class="form-group" style="margin-top:10px;"><label>WhatsApp Link</label><input type="text" id="bld-wpp" value="${contatos?.whatsapp || config.whatsapp || ''}"></div>`;
+
+                li.innerHTML = `<div class="drag-header"><div style="display:flex; align-items:center; gap:10px;"><i class="ph ph-dots-six-vertical drag-handle"></i><span><strong class="display-title">${cTitle}</strong></span></div><button type="button" class="btn-acc" onclick="toggleAccordion(this)"><i class="ph ph-caret-down" style="font-size:20px;"></i></button></div>
+                    <div class="drag-body"><div class="form-group" style="margin:0;"><label>Título da Seção</label><input type="text" class="custom-title" data-key="${key}" value="${cTitle}" onkeyup="this.closest('.drag-item').querySelector('.display-title').innerText = this.value"></div><div class="form-group" style="margin-top:10px;"><label>Texto / Subtítulo</label><textarea class="custom-sub" data-key="${key}" style="height:60px;">${cSub}</textarea></div>${extraFields}</div>`;
+
+                const handle = li.querySelector('.drag-handle');
+                handle.addEventListener('mousedown', () => li.draggable = true); handle.addEventListener('mouseup', () => li.draggable = false); li.addEventListener('dragend', () => li.draggable = false);
+                li.addEventListener('dragstart', ev => ev.dataTransfer.setData('text/plain', key));
+                li.addEventListener('dragover', ev => ev.preventDefault());
+                li.addEventListener('drop', ev => {
+                    ev.preventDefault(); const dragged = ev.dataTransfer.getData('text/plain');
+                    if (!dragged || dragged === key) return;
+                    const arr = [...document.querySelectorAll('#layout-list .drag-item[data-key]')].map(el => el.dataset.key);
+                    arr.splice(arr.indexOf(dragged), 1); arr.splice(arr.indexOf(key), 0, dragged);
+                    renderLayoutBuilderCMS(arr, getCustomTxtFromDOM(), contatos, config);
+                });
+                list.appendChild(li);
+            });
+        }
+
+        function getCustomTxtFromDOM() {
+            let customTxt = {};
+            document.querySelectorAll('.custom-title').forEach(el => { if(!customTxt[el.dataset.key]) customTxt[el.dataset.key]={}; customTxt[el.dataset.key].title = el.value; });
+            document.querySelectorAll('.custom-sub').forEach(el => { if(!customTxt[el.dataset.key]) customTxt[el.dataset.key]={}; customTxt[el.dataset.key].sub = el.value; });
+            return customTxt;
+        }
+
+        async function salvarConstrutorCMS() {
+            const arr = [...document.querySelectorAll('#layout-list .drag-item[data-key]')].map(el => el.dataset.key); arr.push('mod_intranet');
+            const payload = { layout_order: JSON.stringify(arr), textos_customizados: JSON.stringify(getCustomTxtFromDOM()) };
+            
+            const contatos = { telefone: document.getElementById('bld-tel')?.value, email: document.getElementById('bld-email')?.value, whatsapp: document.getElementById('bld-wpp')?.value };
+            payload.contatos_json = JSON.stringify(contatos);
+
+            if(document.getElementById('bld-nome')) payload.nome_empresa = document.getElementById('bld-nome').value;
+            if(document.getElementById('bld-slogan')) payload.slogan = document.getElementById('bld-slogan').value;
+            if(document.getElementById('bld-pdf-nome')) payload.pdf_nome = document.getElementById('bld-pdf-nome').value;
+
+            const btnSalvar = event.target; btnSalvar.innerHTML = "Processando..."; btnSalvar.disabled = true;
+
+            const heroFile = document.getElementById('bld-hero-file');
+            if(heroFile && heroFile.files[0]) { const hRes = await lerArquivoCompress(heroFile); if(hRes !== null) payload.hero_imagem_url = hRes; }
+            const pdfFile = document.getElementById('bld-pdf-file');
+            if(pdfFile && pdfFile.files[0]) { const pRes = await lerArquivoCompress(pdfFile); if(pRes !== null) payload.pdf_url = pRes; }
 
             try {
-                const res = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/chatbot`, {
-                    method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ pergunta })
-                });
-                const data = await res.json();
-                const resposta = data && data.resposta ? data.resposta : respostaPadrao;
-                corpo.innerHTML += `<div style="background:#e2e8f0; color:#0f172a; padding:8px; border-radius:6px; margin-bottom:5px;">${resposta}</div>`;
-            } catch (err) {
-                corpo.innerHTML += `<div style="background:#e2e8f0; color:#0f172a; padding:8px; border-radius:6px; margin-bottom:5px;">${respostaPadrao}</div>`;
-            }
+                const res = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/config-site?token=${clientToken}`, { method: 'PUT', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(payload) });
+                if(res.ok) { alert("Layout salvo com sucesso!"); location.reload(); } else throw new Error();
+            } catch(e) { alert("Erro de Autorização. Tente logar novamente."); btnSalvar.innerHTML = "Aplicar ao Site"; btnSalvar.disabled = false; }
+        }
 
-            corpo.scrollTop = corpo.scrollHeight;
+        async function carregarCaixasEntrada() {
+            try {
+                const h = { 'Authorization': `Bearer ${clientToken}` };
+                const rC = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/mensagens_contato`, { headers: h });
+                document.getElementById('inbox-contato').innerHTML = (await rC.json()).map(c => `<div style="background:#fff; padding:15px; border-radius:8px; border:1px solid #cbd5e1; font-size:14px;"><strong style="color:var(--cor-primaria);">${c.nome}</strong> <span style="color:var(--cor-secundaria);">(${c.email})</span><p style="margin-top:5px;">${c.mensagem}</p></div>`).join('');
+                const rO = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/ouvidoria`, { headers: h });
+                document.getElementById('inbox-ouvidoria').innerHTML = (await rO.json()).map(o => `<div style="background:#fff; padding:15px; border-radius:8px; border:1px solid #fecdd3; font-size:14px;"><strong style="color:#e11d48;"><i class="ph-fill ph-warning-circle"></i> Denúncia</strong><p style="margin-top:5px; color:#9f1239;">${o.mensagem}</p></div>`).join('');
+            } catch(e) {}
+        }
+
+        async function carregarListasEdicaoCMS() {
+            try {
+                const resS = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/servicos_admin?token=${clientToken}`);
+                document.getElementById('cms-lista-servicos').innerHTML = (await resS.json()).map(s => `<div class="lista-adm-item"><span><span class="status-badge status-${s.status}">${s.status}</span> <i class="ph ${s.icone}" style="color:var(--cor-secundaria);"></i> <strong>${s.titulo}</strong></span><div class="lista-acoes"><button onclick="prepEditServ(${s.id}, '${textToJS(s.titulo)}', '${textToJS(s.descricao)}', '${s.status}')" class="btn-editar"><i class="ph-fill ph-pencil"></i></button><button onclick="excluirAPI('servicos', ${s.id})" class="btn-excluir"><i class="ph-fill ph-trash"></i></button></div></div>`).join('');
+                
+                const resN = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/noticias_admin?token=${clientToken}`);
+                document.getElementById('cms-lista-noticias').innerHTML = (await resN.json()).map(n => `<div class="lista-adm-item"><span style="max-width:60%; overflow:hidden; white-space:nowrap;"><span class="status-badge status-${n.status}">${n.status}</span> <strong>${n.titulo}</strong></span><div class="lista-acoes"><button onclick="prepEditNotic(${n.id}, '${textToJS(n.titulo)}', '${textToJS(n.conteudo)}', '${n.status}')" class="btn-editar"><i class="ph-fill ph-pencil"></i></button><button onclick="excluirAPI('noticias', ${n.id})" class="btn-excluir"><i class="ph-fill ph-trash"></i></button></div></div>`).join('');
+                
+                const resT = await fetch(`${API_URL}/cliente/${CLIENTE_ID}/transparencia_admin?token=${clientToken}`);
+                document.getElementById('cms-lista-transparencia').innerHTML = (await resT.json()).map(d => `<div class="lista-adm-item"><span style="max-width:60%; overflow:hidden; white-space:nowrap;"><span class="status-badge status-${d.status}">${d.status}</span> <strong>${d.titulo}</strong></span><div class="lista-acoes"><button onclick="prepEditTransp(${d.id}, '${textToJS(d.titulo)}', '${textToJS(d.descricao)}', '${d.status}')" class="btn-editar"><i class="ph-fill ph-pencil"></i></button><button onclick="excluirAPI('transparencia', ${d.id})" class="btn-excluir"><i class="ph-fill ph-trash"></i></button></div></div>`).join('');
+            } catch(e) {}
+        }
+
+        function prepEditServ(id, tit, desc, stat) { editServId = id; document.getElementById('serv-titulo').value=tit; document.getElementById('serv-desc').value=desc; document.getElementById('serv-status').value=stat; document.getElementById('btn-submit-serv').innerHTML="Salvar Edição"; }
+        function prepEditNotic(id, tit, cont, stat) { editNoticId = id; document.getElementById('noticia-titulo').value=tit; document.getElementById('noticia-conteudo').value=cont; document.getElementById('noticia-status').value=stat; document.getElementById('btn-submit-noticia').innerHTML="Salvar Alterações"; }
+        function prepEditTransp(id, tit, desc, stat) { editTranspId = id; document.getElementById('transparencia-titulo').value=tit; document.getElementById('doc-desc').value=desc; document.getElementById('transp-status').value=stat; document.getElementById('btn-submit-transp').innerHTML="Atualizar Documento"; }
+
+        async function excluirAPI(rota, id) {
+            if(!confirm("Remover este registro definitivamente?")) return;
+            try {
+                await fetch(`${API_URL}/cliente/${CLIENTE_ID}/${rota}/${id}?token=${clientToken}`, { method: 'DELETE' });
+                carregarListasEdicaoCMS(); if(rota==='servicos') carregarServicosPublicos(); if(rota==='noticias') carregarFeedPublico(); if(rota==='transparencia') carregarTransparenciaPublica();
+            } catch(e) { alert("Erro de exclusão.") }
+        }
+
+        async function publicarServicoCMS() {
+            const payload = { titulo: document.getElementById('serv-titulo').value, descricao: document.getElementById('serv-desc').value, icone: 'ph-check-circle', status: document.getElementById('serv-status').value };
+            if(!payload.titulo) return;
+            try {
+                if(editServId) await fetch(`${API_URL}/cliente/${CLIENTE_ID}/servicos/${editServId}?token=${clientToken}`, { method: 'PUT', headers: authHeaders(), body: JSON.stringify(payload) });
+                else await fetch(`${API_URL}/cliente/${CLIENTE_ID}/servicos?token=${clientToken}`, { method: 'POST', headers: authHeaders(), body: JSON.stringify(payload) });
+                editServId = null; document.getElementById('serv-titulo').value=''; document.getElementById('serv-desc').value=''; document.getElementById('btn-submit-serv').innerHTML="Adicionar ao Catálogo";
+                carregarListasEdicaoCMS(); carregarServicosPublicos();
+            } catch(e) { alert("Erro de conexão."); }
+        }
+
+        async function publicarFeedCMS() {
+            const titulo = document.getElementById('noticia-titulo').value; const conteudo = document.getElementById('noticia-conteudo').value; const stat = document.getElementById('noticia-status').value;
+            if(!titulo || !conteudo) return;
+            let imgBase64 = ''; const imgEl = document.getElementById('noticia-imagem');
+            if(imgEl.files.length > 0) { imgBase64 = await lerArquivoCompress(imgEl); if(imgBase64 === null) return; }
+
+            const btn = document.getElementById('btn-submit-noticia'); btn.textContent = "Processando..."; btn.disabled = true;
+            const payload = { titulo, conteudo, imagem: imgBase64, status: stat };
+
+            try {
+                if(editNoticId) await fetch(`${API_URL}/cliente/${CLIENTE_ID}/noticias/${editNoticId}?token=${clientToken}`, { method: 'PUT', headers: authHeaders(), body: JSON.stringify(payload) });
+                else await fetch(`${API_URL}/cliente/${CLIENTE_ID}/noticias?token=${clientToken}`, { method: 'POST', headers: authHeaders(), body: JSON.stringify(payload) });
+                editNoticId = null; document.getElementById('noticia-titulo').value=''; document.getElementById('noticia-conteudo').value=''; document.getElementById('noticia-imagem').value=''; document.getElementById('btn-submit-noticia').innerHTML="Publicar Notícia";
+                carregarListasEdicaoCMS(); carregarFeedPublico();
+            } catch(e) { alert("Erro de Permissão."); }
+            btn.disabled = false;
+        }
+
+        async function publicarTransparencia() {
+            const titulo = document.getElementById('transparencia-titulo').value; const descricao = document.getElementById('doc-desc').value; const stat = document.getElementById('transp-status').value;
+            if(!titulo) return alert("Preencha o nome do documento!");
+
+            let arqBase64 = ''; let capaBase64 = '';
+            const arqEl = document.getElementById('transparencia-arquivo'); const capaEl = document.getElementById('transparencia-capa');
+            if(arqEl.files.length > 0) { arqBase64 = await lerArquivoCompress(arqEl); if(arqBase64 === null) return; }
+            if(capaEl.files.length > 0) { capaBase64 = await lerArquivoCompress(capaEl); if(capaBase64 === null) return; }
+
+            const btn = document.getElementById('btn-submit-transp'); btn.textContent = "Salvando..."; btn.disabled = true;
+            const payload = { titulo, descricao, arquivo_url: arqBase64, capa_url: capaBase64, status: stat };
+
+            try {
+                if(editTranspId) await fetch(`${API_URL}/cliente/${CLIENTE_ID}/transparencia/${editTranspId}?token=${clientToken}`, { method: 'PUT', headers: authHeaders(), body: JSON.stringify(payload) });
+                else await fetch(`${API_URL}/cliente/${CLIENTE_ID}/transparencia?token=${clientToken}`, { method: 'POST', headers: authHeaders(), body: JSON.stringify(payload) });
+                editTranspId = null; document.getElementById('transparencia-titulo').value=''; document.getElementById('doc-desc').value=''; document.getElementById('btn-submit-transp').innerHTML="Subir Documento";
+                carregarListasEdicaoCMS(); carregarTransparenciaPublica();
+            } catch(e) { alert("Erro de Permissão."); }
+            btn.disabled = false;
         }
 
         initSite();
